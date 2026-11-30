@@ -313,6 +313,16 @@ window.BOLLA = {
         { src: "assets/locandine/2026-11-27-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 27 novembre 2026", en: "Poster of the 27 November 2026 night" } },
         { src: "assets/locandine/2026-11-27-psimposio.jpg", formato: "4:5", alt: { it: "Locandina dello psicoaperitivo Stare in Bolla a cura di PSI.MPOSIO", en: "Poster of the Stare in Bolla psycho-aperitivo by PSI.MPOSIO" } }
       ],
+      // foto e video per la pagina Vibes (vibes.html#2026-11-27), file in assets/vibes/2026-11-27/ (richiesta dell'utente, 30.11):
+      // un video per momento, stabilizzati e schiariti con tools/video/stabilizza (720x1280, 30 fps)
+      vibes: [
+        { tipo: "video", src: "assets/vibes/2026-11-27/workshop.mp4", poster: "assets/vibes/2026-11-27/workshop.jpg", formato: "9:16",
+          alt: { it: "Lo psicoaperitivo di Psi.mposio: il pubblico applaude, le psicoterapeute e i tavoli", en: "Psi.mposio's psycho-aperitivo: the audience applauding, the psychotherapists and the tables" } },
+        { tipo: "video", src: "assets/vibes/2026-11-27/live.mp4", poster: "assets/vibes/2026-11-27/live.jpg", formato: "9:16",
+          alt: { it: "Un bicchiere che si apre sul palco: il live di Officina Tropicale", en: "A glass opening onto the stage: Officina Tropicale live" } },
+        { tipo: "video", src: "assets/vibes/2026-11-27/dj-set.mp4", poster: "assets/vibes/2026-11-27/dj-set.jpg", formato: "9:16",
+          alt: { it: "Si balla durante il DJ set sotto le bolle", en: "Dancing during the DJ set under the bubbles" } }
+      ],
       orario: { inizio: "19:00", fine: null },
       senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
       luogo: {
