@@ -200,22 +200,19 @@
 
   // voci con "dettagli": si aprono e chiudono con un clic (details/summary, accessibile da tastiera)
   bind("lineup", function (n) {
-    // programmaPubblico: false = al posto dei nomi una sola riga "TO BE ANNOUNCED", finché non esce la locandina
-    if (serata.programmaPubblico === false) {
-      var tba = el("li");
-      tba.setAttribute("data-ora", "");
-      tba.appendChild(el("span", "lineup__name", "TO BE ANNOUNCED"));
-      n.appendChild(tba);
-      return;
-    }
+    // programmaPubblico: false = al posto dei nomi una riga "TO BE ANNOUNCED", finché non esce la locandina;
+    // sopra, solo le voci già annunciate (annunciato: true, es. il workshop del 4.12)
+    var voci = serata.programmaPubblico === false
+      ? serata.lineup.filter(function (a) { return a.annunciato; })
+      : serata.lineup;
     // line-up vuota: niente titolo "Line-up" e niente lista
-    if (!serata.lineup.length) {
+    if (serata.programmaPubblico !== false && !voci.length) {
       n.hidden = true;
       var titolo = n.previousElementSibling;
       if (titolo && titolo.classList.contains("section-title")) titolo.hidden = true;
       return;
     }
-    serata.lineup.forEach(function (a) {
+    voci.forEach(function (a) {
       var li = el("li", [a.minore ? "is-minore" : "", a.dettagli ? "ha-dettagli" : ""].join(" ").trim() || null);
       li.setAttribute("data-ora", a.ora || "");
       var riga = li;
@@ -235,6 +232,12 @@
       if (a.dettagli) riga.appendChild(el("span", "lineup__toggle"));
       n.appendChild(li);
     });
+    if (serata.programmaPubblico === false) {
+      var tba = el("li");
+      tba.setAttribute("data-ora", "");
+      tba.appendChild(el("span", "lineup__name", "TO BE ANNOUNCED"));
+      n.appendChild(tba);
+    }
   });
 
   function dettagliArtista(d, prenota) {

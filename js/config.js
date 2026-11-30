@@ -394,7 +394,7 @@ window.BOLLA = {
       id: "2026-12-04",
       data: "2026-12-04",
       sfera: { src: "assets/sfera-04-12.webp", ombra: "rgba(232, 92, 52, .35)" },
-      programmaPubblico: false,    // line-up work in progress: una riga "TO BE ANNOUNCED"
+      programmaPubblico: false,    // line-up work in progress: solo le voci con annunciato: true, poi "TO BE ANNOUNCED"
       pass: false,                 // niente scheda pass finché non si decide
       orario: null,                // "Orario in arrivo"
       ingresso: false,             // niente riga Ingresso
@@ -403,7 +403,29 @@ window.BOLLA = {
         indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
         mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
       },
-      lineup: []
+      lineup: [
+        {
+          // workshop STEREOCOOL in home (richiesta dell'utente, 30.11): annunciato anche con il resto della line-up ancora "TO BE ANNOUNCED"
+          nome: { it: "Dall’idea al suono", en: "From idea to sound" }, ora: "19:30", tag: "Workshop",
+          note: { it: "con STEREOCOOL", en: "with STEREOCOOL" },
+          attivita: "stereocool-2026-12-04",
+          annunciato: true,
+          dettagli: {
+            testo: [
+              { it: "Fare musica con le proprie orecchie: un workshop di produzione che unisce estetica e tecnica, per portare da soli un’idea fino al brano finito. Ogni età, ogni DAW.",
+                en: "Making music with your own ears: a production workshop that brings aesthetics and technique together, to take an idea all the way to a finished track on your own. Any age, any DAW." },
+              { it: "Contributo 8€, posti limitati, prenotazione richiesta.",
+                en: "€8 contribution, limited places, booking required." }
+            ],
+            persone: [
+              { nome: "Andrea Cipria (STEREOCOOL)", foto: "assets/artisti/2026-12-04/stereocool.jpg",
+                ruolo: { it: "producer, musicista e DJ", en: "producer, musician and DJ" },
+                testo: { it: "Producer, musicista e DJ di lungo corso: il mestiere lo pratica e lo insegna, anche in scuole come la NAM di Milano, con allievi dai 14 ai 60 anni. Instagram: @stereocool.",
+                  en: "A long-standing producer, musician and DJ who both practises and teaches the craft, including at schools such as NAM in Milan, with students aged 14 to 60. Instagram: @stereocool." } }
+            ]
+          }
+        }
+      ]
     }
   ],
 
