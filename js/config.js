@@ -387,6 +387,23 @@ window.BOLLA = {
         },
         { nome: "MONAMOUR", tag: { it: "Cucina dalle 19 alle 23", en: "Kitchen 7–11 pm" }, minore: true }
       ]
+    },
+    {
+      // 4.12 (richiesta dell'utente, 30.11): in home la bolla della serata (grafica dell'utente + logo bianco),
+      // line-up in lavorazione ("TO BE ANNOUNCED"); pass, orario e ingresso da decidere
+      id: "2026-12-04",
+      data: "2026-12-04",
+      sfera: { src: "assets/sfera-04-12.webp", ombra: "rgba(232, 92, 52, .35)" },
+      programmaPubblico: false,    // line-up work in progress: una riga "TO BE ANNOUNCED"
+      pass: false,                 // niente scheda pass finché non si decide
+      orario: null,                // "Orario in arrivo"
+      ingresso: false,             // niente riga Ingresso
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      lineup: []
     }
   ],
 
