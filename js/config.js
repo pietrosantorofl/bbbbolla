@@ -595,7 +595,7 @@ window.BOLLA = {
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
       contributo: { it: "contributo 8€", en: "€8 contribution" },
       email: true,                  // email obbligatoria + conferma via email con il contributo (come Psi.mposio 27.11)
-      locandina: "assets/artisti/2026-12-04/stereocool.jpg",
+      locandina: "assets/locandine/2026-12-04-workshop.jpg",   // locandina del 30.11 (Drive, Social/2026-12-04 — Workshop STEREOCOOL/Locandine), al posto della foto
       locandinaPrima: true,
       locandinaFormato: "4:5",
       conduttori: [
