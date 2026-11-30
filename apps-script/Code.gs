@@ -446,6 +446,26 @@ function aggiornamentiUnaTantum_() {
         serata_(db, ev.serata), { prefisso: '[Prova] ' });
       PropertiesService.getScriptProperties().setProperty('PSIMPOSIO_PROVA_ESITO', new Date().toISOString().slice(0, 16) + ' inviata con ' + canale);
     } },
+    // serata del 4.12 (serve al workshop STEREOCOOL: luogo nella mail di conferma). Solo se manca: capienza 300,
+    // automazioni spente come CONFIG.nuovaSerata. Pass, orario e ingresso si decidono dopo, a mano nel foglio Serate.
+    { id: 'serata-2026-12-04', fai: function () {
+      var db = carica_(['Serate']);
+      if (trova_(db.Serate, 'id', '2026-12-04')) return;
+      var n = CONFIG.nuovaSerata;
+      appendi_('Serate', { id: '2026-12-04', titolo: 'bolla®', data: '2026-12-04', capienza: 300, aperta: 'TRUE',
+        promemoria: n.promemoria, solleciti: n.solleciti, regalo: n.regalo });
+    } },
+    // workshop "Dall'idea al suono" con STEREOCOOL, 4.12 alle 19:30 (richiesta dell'utente, 30.11):
+    // pagina prenota.html?e=stereocool-2026-12-04 (link scritto dalla sveglia), 30 posti, una persona per prenotazione,
+    // email obbligatoria con conferma, contributo 8€, prenotazioni fino alle 19:30 del 4.12, avviso solo a Pietro.
+    { id: 'stereocool-2026-12-04', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var campi = { serata: '2026-12-04', tipo: 'workshop', titolo: "Workshop Dall'idea al suono — STEREOCOOL", inizio: "'19:30",
+        prenotazione: true, posti: 30, max_persone: '', attivo: 'TRUE', avvisa: 'pietrosantoro90@gmail.com', email: true, contributo: '8€' };
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'stereocool-2026-12-04');
+      if (e) aggiorna_(db[FOGLIO_ATTIVITA], e, campi);
+      else appendi_(FOGLIO_ATTIVITA, Object.assign({ id: 'stereocool-2026-12-04' }, campi));
+    } },
     // serata del 27.11 con i pass gratuiti (richiesta dell'utente, 19.11): capienza 300, automazioni spente come CONFIG.nuovaSerata
     // (senza pass 5€ dopo le 22:30 è il valore di sempre, scritto solo sul sito). Dopo, la riga si cambia a mano nel foglio Serate.
     { id: 'serata-2026-11-27', fai: function () {

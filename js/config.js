@@ -558,6 +558,42 @@ window.BOLLA = {
         { it: "Contributo per partecipare: 6€. Posti limitati: è richiesta la prenotazione.",
           en: "Contribution to take part: €6. Limited places: booking required." }
       ]
+    },
+    {
+      // bbbbolla.it/prenota.html?e=stereocool-2026-12-04 — workshop di produzione musicale con STEREOCOOL (richiesta dell'utente, 30.11):
+      // testi dalla presentazione dell'utente, foto 4:5 dell'utente (ritaglio senza la scritta Meta AI), contributo 8€, inizio 19:30
+      id: "stereocool-2026-12-04",
+      tipo: "workshop",
+      etichetta: "Workshop",
+      serata: "2026-12-04",
+      ora: "19:30",
+      durata: 2,
+      titolo: { it: "Dall’idea al suono", en: "From idea to sound" },
+      sottotitolo: { it: "Fare musica con le proprie orecchie — con STEREOCOOL", en: "Making music with your own ears — with STEREOCOOL" },
+      bottone: { it: "Prenota il workshop", en: "Book the workshop" },
+      contributo: { it: "contributo 8€", en: "€8 contribution" },
+      email: true,                  // email obbligatoria + conferma via email con il contributo (come Psi.mposio 27.11)
+      locandina: "assets/artisti/2026-12-04/stereocool.jpg",
+      locandinaPrima: true,
+      locandinaFormato: "4:5",
+      conduttori: [
+        { nome: "Andrea Cipria (STEREOCOOL)", ruolo: { it: "producer, musicista e DJ", en: "producer, musician and DJ" },
+          instagram: "stereocool" }   // link al profilo Instagram nel riquadro "Con" (richiesta dell'utente, 30.11)
+      ],
+      testo: [
+        { it: "Tra un’idea in testa e un brano finito c’è una distanza che si colma solo capendo come funziona la musica. Questo workshop nasce per accorciare quella distanza.",
+          en: "Between an idea in your head and a finished track there is a gap you can only close by understanding how music works. This workshop is here to shorten that gap." },
+        { it: "Unisce estetica e tecnica: una parte teorica insegna a scegliere il perché prima del come, poi si imparano tecniche consolidate che reggono alla prova del tempo e metodi che funzionano per trasformare i pensieri in suoni.",
+          en: "It brings aesthetics and technique together: a theory part teaches you to choose the why before the how, then you learn proven techniques that stand the test of time and working methods to turn thoughts into sounds." },
+        { it: "Non c’è un’età giusta per cominciare e non c’è una DAW di riferimento. Ogni tecnica viaggia da un programma all’altro: ognuno può lavorare nel software che sente già suo.",
+          en: "There is no right age to start and no reference DAW. Every technique travels from one program to another: everyone can work in the software that already feels like their own." },
+        { it: "L’obiettivo finale è l’autosufficienza. Con ascolto attivo, analisi e comprensione del metodo, impari a portare da solo un’idea fino alla realizzazione, senza aspettare che qualcuno lo faccia al posto tuo.",
+          en: "The final goal is self-sufficiency. Through active listening, analysis and understanding the method, you learn to take an idea all the way to the finished result on your own, without waiting for someone to do it for you." },
+        { it: "A guidarti c’è Andrea Cipria, in arte STEREOCOOL: producer, musicista e DJ di lungo corso, che il mestiere lo pratica e lo insegna, anche in scuole prestigiose come la NAM di Milano, con allievi dai 14 ai 60 anni.",
+          en: "Your guide is Andrea Cipria, aka STEREOCOOL: a long-standing producer, musician and DJ who both practises and teaches the craft, including at renowned schools such as NAM in Milan, with students aged 14 to 60." },
+        { it: "Contributo per partecipare: 8€. Posti limitati: è richiesta la prenotazione.",
+          en: "Contribution to take part: €8. Limited places: booking required." }
+      ]
     }
   ],
 

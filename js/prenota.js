@@ -65,6 +65,14 @@
       if (i) n.appendChild(document.createElement("br"));
       n.appendChild(el("strong", null, c.nome));
       n.appendChild(document.createTextNode(" · " + L(c.ruolo)));
+      // instagram: nome del profilo senza @ (es. STEREOCOOL 4.12): link "@profilo" sotto il nome
+      if (c.instagram) {
+        n.appendChild(document.createElement("br"));
+        var ig = el("a", null, "@" + c.instagram);
+        ig.href = "https://www.instagram.com/" + encodeURIComponent(c.instagram) + "/";
+        ig.target = "_blank"; ig.rel = "noopener";
+        n.appendChild(ig);
+      }
     });
   });
   bind("testo", function (n) { (W.testo || []).forEach(function (t) { n.appendChild(el("p", null, L(t))); }); });
