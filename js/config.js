@@ -433,7 +433,9 @@ window.BOLLA = {
         { nome: "LIOTRU AFRO BEAT", tag: "Live & impro", main: true },
         {
           nome: "Poliritmia · Kabir · Cape Coral", tag: "DJ set",
-          artisti: [{ nome: "Poliritmia" }, { nome: "Kabir" }, { nome: "Cape Coral" }]
+          artisti: [{ nome: "Poliritmia", link: "https://www.instagram.com/poliritmia/" },
+            { nome: "Kabir", link: "https://www.instagram.com/pierlupunto/" },
+            { nome: "Cape Coral", link: "https://www.instagram.com/_cutra" }]
         },
         { nome: "MONAMOUR", tag: { it: "Cucina dalle 19 alle 23", en: "Kitchen 7–11 pm" }, minore: true }
       ]
