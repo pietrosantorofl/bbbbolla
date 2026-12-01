@@ -151,6 +151,16 @@
       db.props = db.props || {};
       save();
     }
+    // pass singoli (passSingolo in config.js = colonna pass_singolo del foglio Serate), riallineati a ogni apertura
+    var serHead = db.sheets.Serate[0];
+    if (serHead.indexOf("pass_singolo") < 0) serHead.push("pass_singolo");
+    var colSingolo = serHead.indexOf("pass_singolo");
+    db.sheets.Serate.slice(1).forEach(function (r) {
+      var c = window.BOLLA.serate.filter(function (s) { return s.id === r[0]; })[0];
+      while (r.length < serHead.length) r.push("");
+      r[colSingolo] = c && c.passSingolo ? "TRUE" : "";
+    });
+    save();
     // attività del sito (prenota.html?demo&e=<id>): posti e chiusura di prova, come le righe del foglio Attività
     if (!db.sheets["Attività"] || db.sheets["Attività"].length <= 1) {
       api.setup();

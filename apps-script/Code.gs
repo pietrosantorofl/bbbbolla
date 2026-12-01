@@ -11,7 +11,8 @@
  *
  * Fogli (creati da setup()):
  *   Serate  id | titolo | data | capienza | aperta | orario | luogo | senza_pass | chiusura_pass | chiusura_gruppi |
- *           promemoria | solleciti | regalo        (vedi "Serate e automazioni")
+ *           promemoria | solleciti | regalo | pass_singolo   (vedi "Serate e automazioni";
+ *           pass_singolo TRUE = niente gruppi: ognuno chiede il suo pass dal sito, azione singolo)
  *   Inviti  token | etichetta | serata | max | scadenza | attivo | creato   (ogni invito vale per tutte le serate:
  *           la colonna serata non conta più; max = pass per serata)
  *   Gruppi  id | serata | creato | scadenza | capogruppo | stato | completato | confermati
@@ -24,7 +25,7 @@
  *   Collegamenti: Serate.id ← Pass/Gruppi/Attesa.serata · Serate.id ← Attività.serata · Attività.id ← Prenotazioni.attivita
  *   Archivio …: le righe delle serate passate, spostate dalla sveglia (vedi "Archivio")
  *
- * Web App: POST body JSON { action, ... } con action = stato | crea_gruppo | unisciti | invito | pass
+ * Web App: POST body JSON { action, ... } con action = stato | crea_gruppo | unisciti | invito | singolo | pass
  */
 
 var CONFIG = {
@@ -75,7 +76,7 @@ var CONFIG = {
 var TZ = 'Europe/Rome';
 var COLONNE = {
   Serate: ['id', 'titolo', 'data', 'capienza', 'aperta', 'orario', 'luogo', 'senza_pass', 'chiusura_pass', 'chiusura_gruppi',
-    'promemoria', 'solleciti', 'regalo'],
+    'promemoria', 'solleciti', 'regalo', 'pass_singolo'],
   Inviti: ['token', 'etichetta', 'serata', 'max', 'scadenza', 'attivo', 'creato'],
   Gruppi: ['id', 'serata', 'creato', 'scadenza', 'capogruppo', 'stato', 'completato', 'confermati'],
   Pass: ['creato', 'serata', 'tipo', 'rif', 'nome', 'cognome', 'email', 'email_norm', 'chiave', 'codice', 'stato', 'confermato', 'checkin', 'newsletter', 'checkin_da'],
@@ -260,6 +261,7 @@ function doPost(e) {
       case 'crea_gruppo': return json_(azioneCreaGruppo_(d));
       case 'unisciti': return json_(azioneUnisciti_(d));
       case 'invito': return json_(azioneInvito_(d));
+      case 'singolo': return json_(azioneSingolo_(d));
       case 'pass': return json_(azionePass_(d));
       case 'lista_attesa': return json_(azioneListaAttesa_(d));
       case 'staff_lista': return json_(azioneStaffLista_(d));
@@ -445,6 +447,16 @@ function aggiornamentiUnaTantum_() {
       var canale = emailConfermaAttivita_(ev, { nome: 'Pietro', cognome: 'Santoro', telefono: '+39 333 123 4567', email: 'pietrosantoro90@gmail.com', persone: '' },
         serata_(db, ev.serata), { prefisso: '[Prova] ' });
       PropertiesService.getScriptProperties().setProperty('PSIMPOSIO_PROVA_ESITO', new Date().toISOString().slice(0, 16) + ' inviata con ' + canale);
+    } },
+    // 4.12 senza gruppi (richiesta dell'utente, 01.12): colonna pass_singolo nel foglio Serate, TRUE per il 4.12;
+    // ognuno chiede il suo pass dal sito. Svuota la cache dello stato, così il sito lo vede subito.
+    { id: 'pass-singolo-2026-12-04', fai: function () {
+      assicuraColonne_('Serate');
+      var db = carica_(['Serate']);
+      var r = trova_(db.Serate, 'id', '2026-12-04');
+      if (!r) throw new Error('serata 2026-12-04 non trovata');
+      aggiorna_(db.Serate, r, { pass_singolo: 'TRUE' });
+      CacheService.getScriptCache().remove('stato:2026-12-04');
     } },
     // serata del 4.12 (serve al workshop STEREOCOOL: luogo nella mail di conferma). Solo se manca: capienza 300,
     // automazioni spente come CONFIG.nuovaSerata. Pass, orario e ingresso si decidono dopo, a mano nel foglio Serate.
@@ -638,7 +650,7 @@ function azioneStato_(d) {
   // capienza e posti rimasti non escono mai dal backend: solo se c'è posto per un gruppo o per una persona
   var liberi = disponibili_(db, s);
   var out = { ok: true, modulo: tokenModulo_(), dimensioneGruppo: CONFIG.dimensioneGruppo,
-    serata: { aperta: serataAperta_(s), postiGruppo: liberi >= CONFIG.dimensioneGruppo, postiSingolo: liberi >= 1 } };
+    serata: { aperta: serataAperta_(s), postiGruppo: liberi >= CONFIG.dimensioneGruppo, postiSingolo: liberi >= 1, singolo: passSingolo_(s) } };
   cache.put(kSerata, JSON.stringify(out.serata), 60);
   if (d.invito) {
     var inv = invito_(db, d.invito, s);
@@ -660,6 +672,7 @@ function azioneCreaGruppo_(d) {
     var chiusa = controllaSerata_(s);
     if (chiusa) return chiusa;
     if (passChiusi_(s)) return errorePassChiusi_();
+    if (passSingolo_(s)) return errore_('singolo', 'Per questa serata non servono gruppi: ricarica la pagina e chiedi il tuo pass.');
     if (new Date() > scadenzaGruppi_(s)) return erroreGruppiChiusi_(s);
     var dup = duplicato_(db, s, p);
     if (dup) return dup;
@@ -695,6 +708,34 @@ function azioneUnisciti_(d) {
     var pass = nuovoPass_(db, s, p, 'gruppo', g.id, 'da_confermare');
     appendi_('Pass', pass);
     return { ok: true, _email: function () { emailConferma_(pass, s, g, false); } };
+  });
+}
+
+// Pass singolo dal sito (serata con pass_singolo TRUE, richiesta dell'utente 01.12): niente gruppo, ognuno chiede il suo.
+// Stesso percorso del pass su invito: pass personale confermato, il QR arriva solo via email (così chi lo usa
+// possiede davvero quell'indirizzo). Nel foglio Pass: tipo 'invito', rif 'senza-invito', così capienza, check-in,
+// staff e dashboard lo trattano come un pass su invito.
+var RIF_SINGOLO = 'senza-invito';
+function passSingolo_(s) { return !!s && vero_(s.pass_singolo); }
+
+function azioneSingolo_(d) {
+  return registrazione_(d, function (p) {
+    var db = carica_(['Serate', 'Pass', 'Gruppi', 'Contatti']);
+    var s = serata_(db, d.serata);
+    var chiusa = controllaSerata_(s);
+    if (chiusa) return chiusa;
+    if (passChiusi_(s)) return errorePassChiusi_();
+    if (!passSingolo_(s)) return errore_('singolo', 'Per questa serata il pass gratuito è di gruppo: ricarica la pagina.');
+    var dup = duplicato_(db, s, p);
+    if (dup) return dup;
+    if (disponibili_(db, s) < 1) return errore_('esaurito', 'Pass esauriti. Seguici per le prossime serate.');
+    if (!quotaOk_()) return erroreQuota_();
+
+    var pass = nuovoPass_(db, s, p, 'invito', RIF_SINGOLO, 'confermato');
+    pass.confermato = new Date();
+    appendi_('Pass', pass);
+    contatto_(db, pass);
+    return { ok: true, _email: function () { emailPass_(pass, s); } };
   });
 }
 
@@ -810,7 +851,7 @@ function azionePass_(d) {
       ok: true,
       avviso: avvisi,
       pass: {
-        nome: pass.nome, cognome: pass.cognome, codice: pass.codice, tipo: pass.tipo,
+        nome: pass.nome, cognome: pass.cognome, codice: pass.codice, tipo: pass.tipo, singolo: pass.rif === RIF_SINGOLO,
         stato: pass.stato, attivo: !!attivo, serata: s.id, checkin: !!pass.checkin
       },
       qr: attivo ? pass.chiave : null,
@@ -1464,7 +1505,7 @@ function datiDashboard_(idSerata) {
   var perInvito = {};
   validi.forEach(function (r) {
     if (r.tipo !== 'invito') return;
-    var nome = esterni(r) ? 'QR di un\'altra biglietteria' : etichette[r.rif] || 'Invito senza nome';
+    var nome = esterni(r) ? 'QR di un\'altra biglietteria' : r.rif === RIF_SINGOLO ? 'Pass singolo dal sito' : etichette[r.rif] || 'Invito senza nome';
     perInvito[nome] = (perInvito[nome] || 0) + 1;
   });
   var inviti = Object.keys(perInvito).map(function (n) { return { nome: n, pass: perInvito[n] }; })
@@ -2291,7 +2332,7 @@ function emailPass_(pass, s, o) {
       '<tr><td align="center" style="padding:4px 16px 0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#5f5b56">Codice pass</td></tr>' +
       '<tr><td align="center" style="padding:2px 16px 0;font-size:32px;font-weight:700;letter-spacing:3px;color:#121212">' + pass.codice + '</td></tr>' +
       '<tr><td align="center" style="padding:4px 16px 20px;font-size:15px;color:#121212">' + esc_(pass.nome + ' ' + pass.cognome) +
-        ' · ' + (pass.tipo === 'invito' ? 'su invito' : 'pass di gruppo') + '</td></tr>' +
+        ' · ' + (pass.rif === RIF_SINGOLO ? 'pass personale' : pass.tipo === 'invito' ? 'su invito' : 'pass di gruppo') + '</td></tr>' +
       '<tr><td style="height:8px;font-size:0;line-height:0;background:#f0307f;background-image:linear-gradient(90deg,#f8893c,#f0307f 50%,#ff3b1c);border-radius:0 0 16px 16px">&nbsp;</td></tr>' +
     '</table>' +
     dettagli_(s, data) +
@@ -3462,7 +3503,8 @@ function serata_(db, id) {
     luogo: testo(s.luogo, CONFIG.luogo),
     senzaPass: testo(s.senza_pass, CONFIG.senzaPass),
     chiusuraPass: ora_(s.chiusura_pass) || CONFIG.chiusuraPass,
-    chiusuraGruppi: ora_(s.chiusura_gruppi) || CONFIG.chiusuraGruppi
+    chiusuraGruppi: ora_(s.chiusura_gruppi) || CONFIG.chiusuraGruppi,
+    pass_singolo: s.pass_singolo
   };
 }
 

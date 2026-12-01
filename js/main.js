@@ -294,7 +294,7 @@
   });
 
   // il testo unico parla dei pass: senza pass non serve
-  bind("info", function (n) { if (!conPass) { n.hidden = true; return; } n.textContent = L(C.infoUtili); });
+  bind("info", function (n) { if (!conPass) { n.hidden = true; return; } n.textContent = L(serata.passSingolo && C.infoUtiliSingolo || C.infoUtili); });
 
   bind("altreSerate", function (n) {
     var altre = future.filter(function (s) { return s.id !== serata.id; });
@@ -334,6 +334,9 @@
   var idInvito = params.get("invito");
   var idGruppo = params.get("gruppo");
   var modo = chiavePass ? "pass" : idInvito ? "invito" : idGruppo ? "unisciti" : "crea";
+  // passSingolo: serata senza gruppi (colonna pass_singolo del foglio Serate): ognuno chiede il suo pass;
+  // anche un vecchio link di gruppo porta al modulo del pass singolo
+  if (serata.passSingolo && (modo === "crea" || modo === "unisciti")) modo = "singolo";
   var DIM = C.rassegna.dimensioneGruppo;
   var base = location.origin + location.pathname;
 
@@ -354,6 +357,12 @@
     },
     unisciti: { titolo: T("Entra nel gruppo"), lead: "", bottone: T("Entra nel gruppo"), cta: T("Entra nel gruppo") },
     invito: { titolo: T("Pass su invito"), lead: "", bottone: T("Richiedi il pass"), cta: T("Richiedi il pass") },
+    singolo: {
+      titolo: T("Pass gratuito"),
+      lead: T("Il pass è gratuito e personale: registrati e ti arriva via email con il QR."),
+      bottone: T("Richiedi il pass"),
+      cta: T("Richiedi il pass")
+    },
     pass: { titolo: T("Il tuo pass"), lead: "", bottone: "", cta: T("Il tuo pass") }
   };
   titolo.textContent = TESTI[modo].titolo;
@@ -490,7 +499,7 @@
         renderStato(passata ? T("Serata passata") : T("Prenotazioni chiuse"), "esaurito");
         return blocca(passata ? "Questa serata è passata." : "Le prenotazioni per questa serata sono chiuse.", false, true);
       }
-      var esaurito = modo === "invito" ? !r.serata.postiSingolo : modo === "crea" && !r.serata.postiGruppo;
+      var esaurito = modo === "invito" || modo === "singolo" ? !r.serata.postiSingolo : modo === "crea" && !r.serata.postiGruppo;
       renderStato(esaurito ? T("Esaurito") : T("Disponibile"), esaurito ? "esaurito" : "ok");
 
       if (modo === "invito") {
@@ -561,7 +570,7 @@
     t.appendChild(banner);
     t.appendChild(el("span", "ticket__label", T("Codice pass")));
     t.appendChild(el("span", "ticket__code", r.pass.codice));
-    t.appendChild(el("span", "ticket__meta", (r.pass.tipo === "invito" ? T("Su invito") : T("Pass di gruppo")) + " · " + dataBreve));
+    t.appendChild(el("span", "ticket__meta", (r.pass.singolo ? T("Pass personale") : r.pass.tipo === "invito" ? T("Su invito") : T("Pass di gruppo")) + " · " + dataBreve));
     if (window.qrcode && r.qr) {
       var qr = qrcode(0, "M");
       qr.addData(r.qr);
@@ -621,7 +630,7 @@
       maggiorenne: C.rassegna.richiediMaggiorenne ? form.maggiorenne.checked : null,
       website: form.website.value
     };
-    var azione = inAttesa ? "lista_attesa" : modo === "invito" ? "invito" : modo === "unisciti" ? "unisciti" : "crea_gruppo";
+    var azione = inAttesa ? "lista_attesa" : modo === "invito" ? "invito" : modo === "singolo" ? "singolo" : modo === "unisciti" ? "unisciti" : "crea_gruppo";
     if (modo === "invito") dati.invito = idInvito;
     if (modo === "unisciti") dati.gruppo = idGruppo;
 
@@ -711,7 +720,7 @@
   }
 
   // serata senza pass: via la scheda e i bottoni "Prenota pass" (un link a un pass già esistente si apre lo stesso)
-  if (!conPass && modo === "crea") {
+  if (!conPass && (modo === "crea" || modo === "singolo")) {
     $("#prenota").hidden = true;
     $$('a[href="#prenota"]').forEach(function (a) { a.hidden = true; });
     $(".layout").classList.add("layout--senza-pass");

@@ -404,6 +404,8 @@ window.BOLLA = {
       orario: { inizio: "19:00", fine: null },   // cucina aperta dalle 19 (locandina)
       // pass gratuiti aperti come il 27.11 (richiesta dell'utente, 01.12): capienza 300 nel foglio Serate
       senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
+      // pass singoli, niente gruppi da 3 (richiesta dell'utente, 01.12): deve coincidere con pass_singolo nel foglio Serate
+      passSingolo: true,
       luogo: {
         nome: "MONO",
         indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
@@ -649,5 +651,10 @@ window.BOLLA = {
   infoUtili: {
     it: "Ingresso gratuito con pass personale, per gruppi da 3 persone oppure su invito. I posti sono limitati e il pass non garantisce l'ingresso a capienza raggiunta: arriva presto.",
     en: "Free entry with a personal pass, for groups of 3 or by invitation. Places are limited and the pass doesn't guarantee entry once the venue is full: come early."
+  },
+  /* stesso testo per le serate con passSingolo: true (niente gruppi) */
+  infoUtiliSingolo: {
+    it: "Ingresso gratuito con pass personale: ognuno chiede il suo. I posti sono limitati e il pass non garantisce l'ingresso a capienza raggiunta: arriva presto.",
+    en: "Free entry with a personal pass: everyone gets their own. Places are limited and the pass doesn't guarantee entry once the venue is full: come early."
   }
 };

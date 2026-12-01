@@ -52,6 +52,8 @@
     "Crea il tuo gruppo": "Create your group",
     "Entra nel gruppo": "Join the group",
     "Pass su invito": "Invitation pass",
+    "Pass gratuito": "Free pass",
+    "Il pass è gratuito e personale: registrati e ti arriva via email con il QR.": "The pass is free and personal: sign up and it reaches you by email with the QR code.",
     "Richiedi il pass": "Get your pass",
     "Il tuo pass": "Your pass",
     "Lista d'attesa": "Waiting list",
@@ -103,6 +105,7 @@
     "Ci vediamo dentro la bolla": "See you inside the bubble",
     "Codice pass": "Pass code",
     "Su invito": "Invitation",
+    "Pass personale": "Personal pass",
     "QR code del pass": "Pass QR code",
     "Mostra questo QR all'ingresso. Vale una sola volta: non condividerlo.":
       "Show this QR code at the entrance. It's valid once: don't share it.",
