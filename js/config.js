@@ -430,7 +430,20 @@ window.BOLLA = {
           }
         },
         // resto della line-up dalla locandina definitiva (1.12)
-        { nome: "LIOTRU AFRO BEAT", tag: "Live & impro", main: true },
+        // bio dei Liotru Afro Beat (testo dell'utente, 01.12)
+        {
+          nome: "LIOTRU AFRO BEAT", tag: "Live & impro", main: true,
+          dettagli: {
+            testo: [
+              { it: "Una band ispirata alle sonorità africane, ricca di ritmi e groove coinvolgenti che trasformano l’eredità afro in un’esperienza moderna e trascinante dove le melodie si muovono tra tradizione e contemporaneità.",
+                en: "A band inspired by African sounds, full of rhythms and compelling grooves that turn the Afro heritage into a modern, irresistible experience where melodies move between tradition and the contemporary." },
+              { it: "I brani dei Liotru Afro Beat si sviluppano su groove ostinati e circolari, tipici dell’afrobeat, sui quali si innestano melodie e cadenze ispirate da varie culture musicali.",
+                en: "Liotru Afro Beat’s songs grow on insistent, circular grooves, typical of afrobeat, onto which melodies and cadences inspired by many musical cultures are grafted." },
+              { it: "La sezione ritmica è composta da batteria, basso e chitarra, a cui si aggiungono strumenti tipici e tradizionali dell’Africa occidentale come il Djembe, il Tama (talking drum), il Balafon (xilofono in legno con risuonatori in zucca), il kamale n’goni, un’arpa a corde tipica del Mali.",
+                en: "The rhythm section is drums, bass and guitar, joined by traditional West African instruments such as the djembe, the tama (talking drum), the balafon (a wooden xylophone with gourd resonators) and the kamale n’goni, a string harp typical of Mali." }
+            ]
+          }
+        },
         {
           nome: "Poliritmia · Kabir · Cape Coral", tag: "DJ set",
           artisti: [{ nome: "Poliritmia", link: "https://www.instagram.com/poliritmia/" },
