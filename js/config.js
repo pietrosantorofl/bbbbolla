@@ -390,7 +390,7 @@ window.BOLLA = {
     },
     {
       // 4.12 (richiesta dell'utente, 30.11): bolla della serata (grafica dell'utente + logo bianco);
-      // dall'1.12 locandina definitiva dell'utente in home e line-up completa (dalla locandina). Pass e ingresso da decidere.
+      // dall'1.12 locandina definitiva dell'utente in home e line-up completa (dalla locandina). Pass gratuiti dall'1.12.
       id: "2026-12-04",
       data: "2026-12-04",
       sfera: { src: "assets/sfera-04-12.webp", ombra: "rgba(232, 92, 52, .35)" },
@@ -401,9 +401,9 @@ window.BOLLA = {
         { src: "assets/locandine/2026-12-04-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 4 dicembre 2026", en: "Poster of the 4 December 2026 night" } },
         { src: "assets/locandine/2026-12-04-workshop.jpg", formato: "4:5", alt: { it: "Locandina del workshop Dall’idea al suono con STEREOCOOL", en: "Poster of the From idea to sound workshop with STEREOCOOL" } }
       ],
-      pass: false,                 // niente scheda pass finché non si decide
       orario: { inizio: "19:00", fine: null },   // cucina aperta dalle 19 (locandina)
-      ingresso: false,             // niente riga Ingresso
+      // pass gratuiti aperti come il 27.11 (richiesta dell'utente, 01.12): capienza 300 nel foglio Serate
+      senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
       luogo: {
         nome: "MONO",
         indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
