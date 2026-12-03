@@ -355,6 +355,10 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // promemoria della serata del 4.12 (richiesta dell'utente, 03.12): prima solo la prova a Pietro e il conteggio dei destinatari.
+    // L'invio a tutti solo dopo l'ok sulla prova.
+    { id: 'invito-2026-12-04-prova', fai: function () { mailInvito_('2026-12-04', INVITO_04_12.prova('pietrosantoro90@gmail.com')); } },
+    { id: 'invito-2026-12-04-conteggio', fai: function () { contaInvito_('2026-12-04', INVITO_04_12.tutti()); } },
     // workshop di manga 11.12 (richiesta dell'utente, 03.12): contributo 20€, 40 posti, avviso anche a CHE,
     // link SumUp per pagare: la conferma dice in evidenza che la prenotazione vale solo dopo il pagamento.
     { id: 'manga-2026-12-11-pagamento', fai: function () {
@@ -2895,7 +2899,8 @@ function contaInvito_(serata, o) {
 
 function testoInvito_(nome, s, o, pass) {
   if (o.compatta) {
-    return (pass ? 'Il tuo pass: ' + linkPass_(pass.chiave) : 'Prenota il pass gratuito: ' + CONFIG.sito + '/#prenota') + ' — ' +
+    return (pass ? 'Il tuo pass: ' + linkPass_(pass.chiave) : 'Prenota il pass gratuito: ' + CONFIG.sito + '/#prenota' +
+      (o.notaPass ? ' (' + o.notaPass.titolo + ' ' + o.notaPass.testo + ')' : '')) + ' — ' +
       o.bottoni.map(function (b) { return b.testo + ': ' + b.href; }).join(' — ') + '\n\n' +
       'Ciao ' + nome + ',\n' + o.racconto + '\n\n' + giorno_(fineSerata_(s)) + ', ' + o.orario + ', ' + s.luogo + '. Ingresso: ' +
       o.ingresso.charAt(0).toLowerCase() + o.ingresso.slice(1) + '.';
@@ -2904,6 +2909,13 @@ function testoInvito_(nome, s, o, pass) {
     o.programma.map(function (p) { return (p.ora ? p.ora + ' ' : '') + p.nome; }).join(' · ') + '. ' +
     (o.senzaPassSerata ? 'Ingresso: ' + o.ingresso.charAt(0).toLowerCase() + o.ingresso.slice(1) + '.' : pass ? 'Il tuo pass: ' + linkPass_(pass.chiave) : 'Il pass è gratuito: ' + CONFIG.sito + '/#prenota') + ' — ' +
     o.bottoni.map(function (b) { return b.testo + ': ' + b.href; }).join(' — ');
+}
+
+// o.notaPass { titolo, testo } (4.12, richiesta dell'utente 03.12): avviso in evidenza sotto i bottoni, solo a chi non ha il pass
+function notaPass_(n) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 0"><tr>' +
+    '<td style="padding:14px 16px;border-radius:14px;background:#ffffff;border-left:4px solid #e5249a;font-size:15px;line-height:1.45;color:#121212">' +
+    '<strong>' + esc_(n.titolo) + '</strong> ' + esc_(n.testo) + '</td></tr></table>';
 }
 
 function emailInvito_(nome, s, o, pass) {
@@ -2924,6 +2936,7 @@ function emailInvito_(nome, s, o, pass) {
   if (o.compatta) {
     var corpoCompatto =
       (pass ? bottone_(linkPass_(pass.chiave), 'Apri il tuo pass') : bottone_(CONFIG.sito + '/#prenota', 'Prenota il pass gratuito')) +
+      (!pass && o.notaPass ? notaPass_(o.notaPass) + '<div style="height:16px;line-height:16px">&nbsp;</div>' : '') +
       o.bottoni.map(function (b) { return bottone_(b.href, esc_(b.testo), true); }).join('') +
       (pass ? nota_('Hai già il pass per questa serata: all\'ingresso mostra il QR.') : '') +
       '<div style="height:20px;line-height:20px">&nbsp;</div>' +
@@ -3079,6 +3092,50 @@ var INVITO_27_11 = {
   prova: function (a) { var o = INVITO_27_11.base(); o.prova = a; return o; },
   tutti: function () { return INVITO_27_11.base(); },
   senzaPass: function () { var o = INVITO_27_11.base(); o.senzaPass = true; return o; }
+};
+
+// promemoria della serata del 4.12 a tutti gli iscritti alla newsletter (richiesta dell'utente, 03.12: "ricordare la serata
+// di domani a tutti i contatti"), anche a chi ha già il pass, che trova "Apri il tuo pass". Stessa forma compatta del 27.11,
+// testi dalla line-up di js/config.js (serata 2026-12-04). Pass singoli, niente gruppi.
+var INVITO_04_12 = {
+  base: function () {
+    var workshop = CONFIG.sito + '/prenota.html?e=stereocool-2026-12-04';
+    return {
+      oggetto: 'Domani a bolla®: STEREOCOOL, Liotru Afro Beat e il DJ set di Poliritmia, Kabir e Cape Coral',
+      anteprima: 'Venerdì 4/12 dalle 19:00 al MONO: workshop di produzione musicale, live afrobeat e DJ set fino a tardi. Pass gratuito.',
+      locandina: 'locandine/2026-12-04-serata.jpg',
+      locandinaAlt: 'Locandina di bolla® del 4 dicembre 2026',
+      titolo: 'Domani ti aspettiamo nella bolla®',
+      racconto: 'Domani, venerdì 4 dicembre, la bolla® torna al MONO. Alle 19:30 c’è “Dall’idea al suono”, il workshop di produzione ' +
+        'musicale di Andrea Cipria (STEREOCOOL): fare musica con le proprie orecchie, dall’idea al brano finito. Contributo 8€, posti limitati. ' +
+        'Alle 22:30 il live & impro dei Liotru Afro Beat, tra groove afrobeat, balafon, djembe e kamale n’goni, ' +
+        'poi dalle 00:30 il DJ set di Poliritmia, Kabir e Cape Coral fino a tardi. In cucina monAmour dalle 19 alle 23.',
+      invito: 'domani ti aspettiamo a bolla®',
+      compatta: true,
+      // pass singoli dal 4.12 (richiesta dell'utente, 03.12): nota sotto il bottone del pass
+      notaPass: { titolo: 'Novità: niente più gruppi da tre.', testo: 'Il pass ora lo stacchi direttamente, solo per te, ' +
+        'senza aspettare che si iscrivano gli amici.' },
+      orario: 'dalle 19:00',
+      ingresso: 'Gratuito con pass · 5€ al botteghino dopo le 22:30',
+      mappa: 'https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania',
+      instagram: 'https://www.instagram.com/bbbbolla/',
+      vibesTesto: 'Le Vibes delle serate passate',
+      programma: [
+        { ora: '19:30', nome: 'Dall’idea al suono', link: workshop, nota: 'workshop con STEREOCOOL · 8€, su prenotazione' },
+        { ora: '22:30', nome: 'Liotru Afro Beat', link: CONFIG.sito, nota: 'live & impro' },
+        { ora: '00:30', nome: 'Poliritmia · Kabir · Cape Coral', nota: 'DJ set',
+          artisti: [{ nome: 'Poliritmia', link: 'https://www.instagram.com/poliritmia/' }, { nome: 'Kabir', link: 'https://www.instagram.com/pierlupunto/' },
+            { nome: 'Cape Coral', link: 'https://www.instagram.com/_cutra/' }] },
+        { nome: 'monAmour', nota: 'cucina dalle 19 alle 23' }
+      ],
+      bottoni: [
+        { titolo: 'Workshop “Dall’idea al suono” · 19:30', descrizione: 'Produzione musicale con Andrea Cipria (STEREOCOOL). ' +
+          'Ogni età, ogni DAW. Contributo 8€, posti limitati.', testo: 'Prenota il workshop con STEREOCOOL', href: workshop }
+      ]
+    };
+  },
+  prova: function (a) { var o = INVITO_04_12.base(); o.prova = a; return o; },
+  tutti: function () { return INVITO_04_12.base(); }
 };
 
 // testi della mail Vibes del 30.10
