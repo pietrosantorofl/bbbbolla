@@ -467,6 +467,27 @@ function aggiornamentiUnaTantum_() {
       appendi_('Serate', { id: '2026-12-04', titolo: 'bolla®', data: '2026-12-04', capienza: 300, aperta: 'TRUE',
         promemoria: n.promemoria, solleciti: n.solleciti, regalo: n.regalo });
     } },
+    // serata dell'11.12 (serve al workshop di manga: luogo nella mail di conferma). Solo se manca: capienza 300,
+    // automazioni spente come CONFIG.nuovaSerata. Pass, orario e ingresso si decidono dopo, a mano nel foglio Serate.
+    { id: 'serata-2026-12-11', fai: function () {
+      var db = carica_(['Serate']);
+      if (trova_(db.Serate, 'id', '2026-12-11')) return;
+      var n = CONFIG.nuovaSerata;
+      appendi_('Serate', { id: '2026-12-11', titolo: 'bolla®', data: '2026-12-11', capienza: 300, aperta: 'TRUE',
+        promemoria: n.promemoria, solleciti: n.solleciti, regalo: n.regalo });
+    } },
+    // workshop di manga (yonkoma) con CHE, sponsor l'artistica, 11.12 alle 19:00 (richiesta dell'utente, 03.12):
+    // pagina prenota.html?e=manga-2026-12-11 (link scritto dalla sveglia), 20 posti, una persona per prenotazione,
+    // email obbligatoria con conferma, contributo 15€ (materiale incluso), prenotazioni fino alle 19:00 dell'11.12, avviso solo a Pietro.
+    { id: 'manga-2026-12-11', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var campi = { serata: '2026-12-11', tipo: 'workshop', titolo: 'Workshop di manga — yonkoma con CHE', inizio: "'19:00",
+        prenotazione: true, posti: 20, max_persone: '', attivo: 'TRUE', avvisa: 'pietrosantoro90@gmail.com', email: true,
+        contributo: '15€' };
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'manga-2026-12-11');
+      if (e) aggiorna_(db[FOGLIO_ATTIVITA], e, campi);
+      else appendi_(FOGLIO_ATTIVITA, Object.assign({ id: 'manga-2026-12-11' }, campi));
+    } },
     // workshop "Dall'idea al suono" con STEREOCOOL, 4.12 alle 19:30 (richiesta dell'utente, 30.11):
     // pagina prenota.html?e=stereocool-2026-12-04 (link scritto dalla sveglia), 30 posti, una persona per prenotazione,
     // email obbligatoria con conferma, contributo 8€, prenotazioni fino alle 19:30 del 4.12, avviso solo a Pietro.

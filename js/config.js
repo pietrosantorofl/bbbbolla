@@ -644,6 +644,43 @@ window.BOLLA = {
         { it: "Contributo per partecipare: 8€. Posti limitati: è richiesta la prenotazione.",
           en: "Contribution to take part: €8. Limited places: booking required." }
       ]
+    },
+    {
+      // bbbbolla.it/prenota.html?e=manga-2026-12-11 — workshop di manga (yonkoma) con CHE, sponsor l'artistica (richiesta dell'utente, 03.12):
+      // venerdì 11.12 alle 19:00 al MONO, quota 15€ con materiale incluso, in regalo pennino e portapennino.
+      // Nessuna serata 2026-12-11 in questo file: data e luogo sono scritti qui, così la home resta sul 4.12.
+      id: "manga-2026-12-11",
+      tipo: "workshop",
+      etichetta: "Workshop",
+      data: "2026-12-11",
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      ora: "19:00",
+      durata: 2,
+      titolo: { it: "Workshop di manga", en: "Manga workshop" },
+      sottotitolo: { it: "Yonkoma, una storia in quattro vignette — con CHE", en: "Yonkoma, a story in four panels — with CHE" },
+      bottone: { it: "Prenota il workshop", en: "Book the workshop" },
+      contributo: { it: "contributo 15€", en: "€15 contribution" },
+      email: true,                  // email obbligatoria + conferma via email con il contributo (come STEREOCOOL 4.12)
+      locandina: "assets/locandine/2026-12-11-workshop-manga.jpg",   // dal Drive, Social/2026-12-11 — Workshop Manga…/Locandine
+      locandinaPrima: true,
+      locandinaFormato: "4:5",
+      conduttori: [
+        { nome: "CHE", ruolo: { it: "autore di MURDAH SRVC", en: "author of MURDAH SRVC" } }
+      ],
+      testo: [
+        { it: "Lo yonkoma è il fumetto in quattro vignette della tradizione giapponese: 起 l’inizio, 承 lo sviluppo, 転 la svolta, 結 il finale. Poche vignette, una storia intera.",
+          en: "Yonkoma is the four-panel comic of the Japanese tradition: 起 the opening, 承 the development, 転 the twist, 結 the ending. A few panels, a whole story." },
+        { it: "In questo workshop progetti e disegni il tuo yonkoma, dall’idea alla tavola finita, guidato da CHE, autore di MURDAH SRVC.",
+          en: "In this workshop you plan and draw your own yonkoma, from the idea to the finished page, guided by CHE, author of MURDAH SRVC." },
+        { it: "Il materiale è incluso: foglio, matite e gomma. In regalo pennino e portapennino offerti da l’artistica, che sostiene il workshop.",
+          en: "Materials are included: paper, pencils and eraser. You also take home a nib and nib holder, a gift from l’artistica, who supports the workshop." },
+        { it: "Contributo per partecipare: 15€, materiale incluso. Posti limitati: è richiesta la prenotazione.",
+          en: "Contribution to take part: €15, materials included. Limited places: booking required." }
+      ]
     }
   ],
 
