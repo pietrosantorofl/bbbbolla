@@ -391,6 +391,8 @@ a { color: inherit; }
 .lineup__persona--foto { display: grid; grid-template-columns: 128px 1fr; gap: 18px; align-items: start; }
 .lineup__persona-foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid var(--ink); }
 @media (max-width: 480px) { .lineup__persona--foto { grid-template-columns: 96px 1fr; gap: 14px; } }
+.lineup__more-foto { display: block; width: 100%; max-width: 420px; height: auto; margin: 4px 0 18px; border: 2px solid var(--ink); }
+.lineup__persona-ig { color: inherit; }
 .lineup__prenota { margin-top: 4px; }
 @keyframes apri { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .lineup__note { display: block; font-size: 14px; color: var(--muted); letter-spacing: 0; margin-top: 4px; }

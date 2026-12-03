@@ -433,9 +433,13 @@ window.BOLLA = {
         },
         // resto della line-up dalla locandina definitiva (1.12)
         // bio dei Liotru Afro Beat (testo dell'utente, 01.12)
+        // 03.12 (richiesta dell'utente): ora dalla storia (22:30), "Live", locandina della storia ritagliata e formazione
         {
-          nome: "LIOTRU AFRO BEAT", tag: "Live & impro", main: true,
+          nome: "LIOTRU AFRO BEAT", ora: "22:30", tag: "Live", main: true,
           dettagli: {
+            foto: { src: "assets/artisti/2026-12-04/liotru-afro-beat.webp", w: 800, h: 881,
+              alt: { it: "Liotru Afro Beat: Marco Letizia, Valerio Corona, Pier Dugukolò e Gianluca Ricceri davanti alla bolla della serata",
+                en: "Liotru Afro Beat: Marco Letizia, Valerio Corona, Pier Dugukolò and Gianluca Ricceri in front of the night’s bubble" } },
             testo: [
               { it: "Una band ispirata alle sonorità africane, ricca di ritmi e groove coinvolgenti che trasformano l’eredità afro in un’esperienza moderna e trascinante dove le melodie si muovono tra tradizione e contemporaneità.",
                 en: "A band inspired by African sounds, full of rhythms and compelling grooves that turn the Afro heritage into a modern, irresistible experience where melodies move between tradition and the contemporary." },
@@ -443,14 +447,28 @@ window.BOLLA = {
                 en: "Liotru Afro Beat’s songs grow on insistent, circular grooves, typical of afrobeat, onto which melodies and cadences inspired by many musical cultures are grafted." },
               { it: "La sezione ritmica è composta da batteria, basso e chitarra, a cui si aggiungono strumenti tipici e tradizionali dell’Africa occidentale come il Djembe, il Tama (talking drum), il Balafon (xilofono in legno con risuonatori in zucca), il kamale n’goni, un’arpa a corde tipica del Mali.",
                 en: "The rhythm section is drums, bass and guitar, joined by traditional West African instruments such as the djembe, the tama (talking drum), the balafon (a wooden xylophone with gourd resonators) and the kamale n’goni, a string harp typical of Mali." }
+            ],
+            persone: [
+              { nome: "Marco Letizia", ruolo: { it: "kamale n’goni e chitarra", en: "kamale n’goni and guitar" } },
+              { nome: "Pier Dugukolò", ruolo: { it: "balafon e djembe", en: "balafon and djembe" } },
+              { nome: "Gianluca Ricceri", ruolo: { it: "basso", en: "bass" } },
+              { nome: "Valerio Corona", ruolo: { it: "batteria", en: "drums" } }
             ]
           }
         },
+        // 03.12: DJ set dalle 00:30, ognuno col suo profilo Instagram (anche nella scheda)
         {
-          nome: "Poliritmia · Kabir · Cape Coral", tag: "DJ set",
+          nome: "Poliritmia · Kabir · Cape Coral", ora: "00:30", tag: "DJ set",
           artisti: [{ nome: "Poliritmia", link: "https://www.instagram.com/poliritmia/" },
             { nome: "Kabir", link: "https://www.instagram.com/pierlupunto/" },
-            { nome: "Cape Coral", link: "https://www.instagram.com/_cutra" }]
+            { nome: "Cape Coral", link: "https://www.instagram.com/_cutra/" }],
+          dettagli: {
+            persone: [
+              { nome: "Poliritmia", instagram: "poliritmia" },
+              { nome: "Kabir", instagram: "pierlupunto" },
+              { nome: "Cape Coral", instagram: "_cutra" }
+            ]
+          }
         },
         { nome: "MONAMOUR", tag: { it: "Cucina dalle 19 alle 23", en: "Kitchen 7–11 pm" }, minore: true }
       ]
@@ -670,7 +688,8 @@ window.BOLLA = {
       locandinaPrima: true,
       locandinaFormato: "4:5",
       conduttori: [
-        { nome: "CHE", ruolo: { it: "autore di MURDAH SRVC", en: "author of MURDAH SRVC" } }
+        { nome: "CHE", ruolo: { it: "autore di MURDAH SRVC", en: "author of MURDAH SRVC" },
+          instagram: "murdahsrvc" }   // link "@murdahsrvc" nel riquadro "Con" (richiesta dell'utente, 03.12)
       ],
       testo: [
         { it: "Lo yonkoma è il fumetto in quattro vignette della tradizione giapponese: 起 l’inizio, 承 lo sviluppo, 転 la svolta, 結 il finale. Poche vignette, una storia intera.",

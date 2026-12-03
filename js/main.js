@@ -243,6 +243,16 @@
   function dettagliArtista(d, prenota) {
     var box = el("div", "lineup__more");
     if (d.titolo) box.appendChild(el("p", "lineup__more-titolo", L(d.titolo)));
+    // foto della voce (es. locandina ritagliata dei Liotru Afro Beat, 4.12): sopra la bio, più grande dei ritratti
+    if (d.foto) {
+      var f = el("img", "lineup__more-foto");
+      f.src = d.foto.src;
+      f.alt = L(d.foto.alt) || "";
+      if (d.foto.w) { f.width = d.foto.w; f.height = d.foto.h; }
+      f.loading = "lazy";
+      f.decoding = "async";
+      box.appendChild(f);
+    }
     (d.testo || []).forEach(function (t) { box.appendChild(el("p", null, L(t))); });
     (d.persone || []).forEach(function (p) {
       var w = el("div", "lineup__persona" + (p.foto ? " lineup__persona--foto" : ""));
@@ -262,6 +272,16 @@
       if (p.ruolo) h.appendChild(el("span", null, " · " + L(p.ruolo)));
       corpo.appendChild(h);
       if (p.testo) corpo.appendChild(el("p", null, L(p.testo)));
+      // instagram: nome del profilo senza @ (es. i DJ del 4.12): link "@profilo" sotto il nome
+      if (p.instagram) {
+        var ig = el("a", "lineup__persona-ig", "@" + p.instagram);
+        ig.href = "https://www.instagram.com/" + encodeURIComponent(p.instagram) + "/";
+        ig.target = "_blank";
+        ig.rel = "noopener";
+        var r = el("p");
+        r.appendChild(ig);
+        corpo.appendChild(r);
+      }
       if (corpo !== w) w.appendChild(corpo);
       box.appendChild(w);
     });
