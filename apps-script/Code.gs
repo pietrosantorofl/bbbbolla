@@ -90,7 +90,7 @@ var COLONNE = {
 };
 var COLONNE_TESTO = ['id', 'data', 'serata', 'rif', 'chiave', 'codice', 'capogruppo', 'token', 'email', 'email_norm', 'nome', 'cognome',
   'telefono', 'telefono_norm', 'confermati', 'attivita', 'prima', 'ultima', 'inizio', 'link',
-  'orario', 'chiusura_pass', 'chiusura_gruppi', 'promemoria', 'solleciti', 'regalo'];
+  'orario', 'chiusura_pass', 'chiusura_gruppi', 'promemoria', 'solleciti', 'regalo', 'contributo', 'pagamento'];
 // fogli spostati in archivio, con la colonna che dice a quale serata appartiene la riga
 var DA_ARCHIVIARE = { Pass: 'serata', Gruppi: 'serata', Attesa: 'serata', Live: 'serata' };
 // riserva se la lista online non è raggiungibile
@@ -364,6 +364,23 @@ function aggiornamentiUnaTantum_() {
       if (!e) throw new Error('attività manga-2026-12-11 non trovata');
       aggiorna_(db[FOGLIO_ATTIVITA], e, { contributo: '20€', posti: 40,
         avvisa: 'pietrosantoro90@gmail.com, murdahsrvc@gmail.com', pagamento: 'https://pay.sumup.com/p/s/XCIX38ZEUO' });
+    } },
+    // la colonna contributo diventa testo (il foglio leggeva "20€" come numero e il simbolo spariva dalla mail),
+    // poi il 20€ del workshop manga riscritto come testo e una nuova conferma di prova solo a Pietro (03.12)
+    { id: 'contributo-testo-2026-12-03', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'manga-2026-12-11');
+      if (!e) throw new Error('attività manga-2026-12-11 non trovata');
+      var col = e._head.indexOf('contributo') + 1;
+      e._foglio.getRange(1, col, e._foglio.getMaxRows(), 1).setNumberFormat('@');
+      aggiorna_(db[FOGLIO_ATTIVITA], e, { contributo: '20€' });
+    } },
+    { id: 'manga-2026-12-11-prova-euro', fai: function () {
+      var db = carica_(['Serate', FOGLIO_ATTIVITA]);
+      var ev = evento_(db, 'manga-2026-12-11');
+      var canale = emailConfermaAttivita_(ev, { nome: 'Pietro', cognome: 'Prova', telefono: '+39 333 123 4567', email: 'pietrosantoro90@gmail.com', persone: '' },
+        serata_(db, ev.serata), { prefisso: '[Prova] ' });
+      PropertiesService.getScriptProperties().setProperty('MANGA_PROVA_ESITO', new Date().toISOString().slice(0, 16) + ' euro ' + ev.contributo + ' ' + canale);
     } },
     // conferma di prova con il riquadro del pagamento, a Pietro e a CHE (richiesta dell'utente, 03.12)
     { id: 'manga-2026-12-11-prova', fai: function () {
@@ -949,9 +966,15 @@ function evento_(db, id, tipo) {
   if (!e) return null;
   return { id: e.id, tipo: e.tipo, titolo: e.titolo, serata: e.serata, inizio: inizioAttivita_(db, e), posti: Number(e.posti) || 0,
     maxPersone: Number(e.max_persone) || 0, prenotabile: vero_(e.prenotazione), attivo: e.attivo === '' || vero_(e.attivo),
-    chiediEmail: vero_(e.email), contributo: String(e.contributo == null ? '' : e.contributo).trim(),
+    chiediEmail: vero_(e.email), contributo: contributo_(e.contributo),
     pagamento: /^https:\/\/\S+$/.test(String(e.pagamento || '').trim()) ? String(e.pagamento).trim() : '',
     avvisa: String(e.avvisa || '').split(/[\s,;]+/).filter(function (x) { return x.indexOf('@') > 0; }) };
+}
+
+// Il foglio legge "20€" come numero in valuta e restituisce 20: senza simbolo si aggiunge "€" (03.12, nella mail mancava)
+function contributo_(v) {
+  var t = String(v == null ? '' : v).trim();
+  return /^\d+([.,]\d+)?$/.test(t) ? t.replace('.', ',') + '€' : t;
 }
 
 function eventoAperto_(ev) {
