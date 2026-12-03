@@ -359,6 +359,9 @@ function aggiornamentiUnaTantum_() {
     // L'invio a tutti solo dopo l'ok sulla prova.
     { id: 'invito-2026-12-04-prova', fai: function () { mailInvito_('2026-12-04', INVITO_04_12.prova('pietrosantoro90@gmail.com')); } },
     { id: 'invito-2026-12-04-conteggio', fai: function () { contaInvito_('2026-12-04', INVITO_04_12.tutti()); } },
+    // invio solo a chi non ha il pass per il 4.12 (ok dell'utente sulla prova, 03.12: 205 contatti in quel momento).
+    // Chi ha il pass si conta all'invio. Se il giro si interrompe, la sveglia riprende dagli altri.
+    { id: 'invito-2026-12-04', fai: function () { mailInvito_('2026-12-04', INVITO_04_12.senzaPass()); } },
     // workshop di manga 11.12 (richiesta dell'utente, 03.12): contributo 20€, 40 posti, avviso anche a CHE,
     // link SumUp per pagare: la conferma dice in evidenza che la prenotazione vale solo dopo il pagamento.
     { id: 'manga-2026-12-11-pagamento', fai: function () {
@@ -3135,7 +3138,8 @@ var INVITO_04_12 = {
     };
   },
   prova: function (a) { var o = INVITO_04_12.base(); o.prova = a; return o; },
-  tutti: function () { return INVITO_04_12.base(); }
+  tutti: function () { return INVITO_04_12.base(); },
+  senzaPass: function () { var o = INVITO_04_12.base(); o.senzaPass = true; return o; }
 };
 
 // testi della mail Vibes del 30.10
