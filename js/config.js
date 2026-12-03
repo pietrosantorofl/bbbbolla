@@ -647,7 +647,8 @@ window.BOLLA = {
     },
     {
       // bbbbolla.it/prenota.html?e=manga-2026-12-11 — workshop di manga (yonkoma) con CHE, sponsor l'artistica (richiesta dell'utente, 03.12):
-      // venerdì 11.12 alle 19:00 al MONO, quota 15€ con materiale incluso, in regalo pennino e portapennino.
+      // venerdì 11.12 alle 19:00 al MONO, quota 20€ con materiale incluso (dal 03.12, prima 15€), in regalo pennino e portapennino.
+      // Il posto vale solo dopo il pagamento SumUp: il link è nella mail di conferma (colonna pagamento del foglio Attività).
       // Nessuna serata 2026-12-11 in questo file: data e luogo sono scritti qui, così la home resta sul 4.12.
       id: "manga-2026-12-11",
       tipo: "workshop",
@@ -663,7 +664,7 @@ window.BOLLA = {
       titolo: { it: "Workshop di manga", en: "Manga workshop" },
       sottotitolo: { it: "Yonkoma, una storia in quattro vignette — con CHE", en: "Yonkoma, a story in four panels — with CHE" },
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
-      contributo: { it: "contributo 15€", en: "€15 contribution" },
+      contributo: { it: "contributo 20€", en: "€20 contribution" },
       email: true,                  // email obbligatoria + conferma via email con il contributo (come STEREOCOOL 4.12)
       locandina: "assets/locandine/2026-12-11-workshop-manga.jpg",   // dal Drive, Social/2026-12-11 — Workshop Manga…/Locandine
       locandinaPrima: true,
@@ -678,8 +679,8 @@ window.BOLLA = {
           en: "In this workshop you plan and draw your own yonkoma, from the idea to the finished page, guided by CHE, author of MURDAH SRVC." },
         { it: "Il materiale è incluso: foglio, matite e gomma. In regalo pennino e portapennino offerti da l’artistica, che sostiene il workshop.",
           en: "Materials are included: paper, pencils and eraser. You also take home a nib and nib holder, a gift from l’artistica, who supports the workshop." },
-        { it: "Contributo per partecipare: 15€, materiale incluso. Posti limitati: è richiesta la prenotazione.",
-          en: "Contribution to take part: €15, materials included. Limited places: booking required." }
+        { it: "Contributo per partecipare: 20€, materiale incluso. Posti limitati: la prenotazione è effettiva solo dopo il pagamento, con il link che trovi nella mail di conferma.",
+          en: "Contribution to take part: €20, materials included. Limited places: your booking is confirmed only after payment, via the link in the confirmation email." }
       ]
     }
   ],

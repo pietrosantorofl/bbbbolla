@@ -19,7 +19,7 @@
  *   Pass    creato | serata | tipo | rif | nome | cognome | email | email_norm | chiave | codice | stato | confermato | checkin | newsletter | checkin_da
  *   Attesa  creato | serata | nome | cognome | email | email_norm | arrivato_da | newsletter | note
  *   Contatti creato | email_norm | email | nome | cognome | newsletter | prima | ultima | serate | aggiornato   (una riga per persona)
- *   Attività id | serata | tipo | titolo | inizio | prenotazione | posti | max_persone | attivo | avvisa | link
+ *   Attività id | serata | tipo | titolo | inizio | prenotazione | posti | max_persone | attivo | avvisa | link | email | contributo | pagamento
  *           (tutto quello che succede in una serata: workshop, cena, live, dj…; vedi "Attività e prenotazioni")
  *   Prenotazioni creato | attivita | nome | cognome | telefono | telefono_norm | persone | note   (una riga per prenotazione)
  *   Collegamenti: Serate.id ← Pass/Gruppi/Attesa.serata · Serate.id ← Attività.serata · Attività.id ← Prenotazioni.attivita
@@ -83,8 +83,9 @@ var COLONNE = {
   Attesa: ['creato', 'serata', 'nome', 'cognome', 'email', 'email_norm', 'arrivato_da', 'newsletter', 'note'],
   Contatti: ['creato', 'email_norm', 'email', 'nome', 'cognome', 'newsletter', 'prima', 'ultima', 'serate', 'aggiornato'],
   Live: ['creato', 'serata', 'nickname', 'colore', 'emozione', 'dispositivo'],
-  // email: TRUE = la prenotazione chiede anche l'email e manda la conferma; contributo: testo libero (es. "5€") nella conferma
-  'Attività': ['id', 'serata', 'tipo', 'titolo', 'inizio', 'prenotazione', 'posti', 'max_persone', 'attivo', 'avvisa', 'link', 'email', 'contributo'],
+  // email: TRUE = la prenotazione chiede anche l'email e manda la conferma; contributo: testo libero (es. "5€") nella conferma;
+  // pagamento: link per pagare il contributo (es. SumUp): la conferma dice in evidenza che il posto vale solo dopo il pagamento
+  'Attività': ['id', 'serata', 'tipo', 'titolo', 'inizio', 'prenotazione', 'posti', 'max_persone', 'attivo', 'avvisa', 'link', 'email', 'contributo', 'pagamento'],
   Prenotazioni: ['creato', 'attivita', 'nome', 'cognome', 'telefono', 'telefono_norm', 'persone', 'note', 'email']
 };
 var COLONNE_TESTO = ['id', 'data', 'serata', 'rif', 'chiave', 'codice', 'capogruppo', 'token', 'email', 'email_norm', 'nome', 'cognome',
@@ -354,6 +355,28 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // workshop di manga 11.12 (richiesta dell'utente, 03.12): contributo 20€, 40 posti, avviso anche a CHE,
+    // link SumUp per pagare: la conferma dice in evidenza che la prenotazione vale solo dopo il pagamento.
+    { id: 'manga-2026-12-11-pagamento', fai: function () {
+      assicuraColonne_(FOGLIO_ATTIVITA);
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'manga-2026-12-11');
+      if (!e) throw new Error('attività manga-2026-12-11 non trovata');
+      aggiorna_(db[FOGLIO_ATTIVITA], e, { contributo: '20€', posti: 40,
+        avvisa: 'pietrosantoro90@gmail.com, murdahsrvc@gmail.com', pagamento: 'https://pay.sumup.com/p/s/XCIX38ZEUO' });
+    } },
+    // conferma di prova con il riquadro del pagamento, a Pietro e a CHE (richiesta dell'utente, 03.12)
+    { id: 'manga-2026-12-11-prova', fai: function () {
+      var db = carica_(['Serate', FOGLIO_ATTIVITA]);
+      var ev = evento_(db, 'manga-2026-12-11');
+      if (!ev || !ev.pagamento) throw new Error('link di pagamento non ancora nel foglio');
+      var s = serata_(db, ev.serata);
+      var esiti = [['Pietro', 'pietrosantoro90@gmail.com'], ['CHE', 'murdahsrvc@gmail.com']].map(function (x) {
+        return x[1].split('@')[0] + ' ' + emailConfermaAttivita_(ev, { nome: x[0], cognome: 'Prova', telefono: '+39 333 123 4567', email: x[1], persone: '' },
+          s, { prefisso: '[Prova] ' });
+      });
+      PropertiesService.getScriptProperties().setProperty('MANGA_PROVA_ESITO', new Date().toISOString().slice(0, 16) + ' ' + esiti.join(', '));
+    } },
     // 92 QR di un'altra biglietteria per la serata del 27.11 (richiesta dell'utente, 27.11), sotto lock
     // perché la serata è aperta e i codici BOL- dei pass nuovi non devono sovrapporsi. Esito: "QR esterni" in /exec.
     { id: 'qr-esterni-2026-11-27', fai: function () {
@@ -927,6 +950,7 @@ function evento_(db, id, tipo) {
   return { id: e.id, tipo: e.tipo, titolo: e.titolo, serata: e.serata, inizio: inizioAttivita_(db, e), posti: Number(e.posti) || 0,
     maxPersone: Number(e.max_persone) || 0, prenotabile: vero_(e.prenotazione), attivo: e.attivo === '' || vero_(e.attivo),
     chiediEmail: vero_(e.email), contributo: String(e.contributo == null ? '' : e.contributo).trim(),
+    pagamento: /^https:\/\/\S+$/.test(String(e.pagamento || '').trim()) ? String(e.pagamento).trim() : '',
     avvisa: String(e.avvisa || '').split(/[\s,;]+/).filter(function (x) { return x.indexOf('@') > 0; }) };
 }
 
@@ -1081,6 +1105,8 @@ function orarioPrenotazione_(r) {
 
 // Conferma a chi prenota un'attività con l'email (es. Psi.mposio 27.11): cosa, quando, dove, contributo (con l'avviso che
 // li contatteremo per il pagamento, richiesta dell'utente 22.11), e come disdire.
+// Con il link di pagamento (colonna pagamento, es. workshop manga 11.12, richiesta dell'utente 03.12): riquadro in evidenza
+// in cima, "la prenotazione è effettiva solo dopo il pagamento", con il bottone per pagare; oggetto "Prenotazione ricevuta".
 // o.prefisso: '[Prova] ' per le prove
 function emailConfermaAttivita_(ev, r, s, o) {
   o = o || {};
@@ -1098,21 +1124,38 @@ function emailConfermaAttivita_(ev, r, s, o) {
       return '<tr><td style="padding:8px 0;border-top:1px solid #d6d3ce;width:100px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#5f5b56">' + x[0] + '</td>' +
         '<td style="padding:8px 0;border-top:1px solid #d6d3ce">' + esc_(String(x[1])) + '</td></tr>';
     }).join('') + '</table>';
+  var paga = ev.pagamento;
+  var avvisoPaga = 'La prenotazione è effettiva solo dopo il pagamento' + (ev.contributo ? ' del contributo di ' + ev.contributo : '') + '.';
+  var riquadroPaga = !paga ? '' :
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr>' +
+    '<td style="padding:20px;border-radius:14px;background:#ffe3f0;border:3px solid #e5249a">' +
+    '<p style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e5249a">&#9888; Attenzione</p>' +
+    '<p style="margin:0 0 16px;font-size:20px;line-height:1.3;font-weight:700;color:#121212">' + esc_(avvisoPaga) + '</p>' +
+    '<p style="margin:0 0 16px;font-size:15px;line-height:1.5;color:#121212">Finché non completi il pagamento il posto non è garantito.</p>' +
+    bottone_(esc_(paga), 'Paga ora' + (ev.contributo ? ' ' + esc_(ev.contributo) : '')) +
+    '<p style="margin:8px 0 0;font-size:12px;line-height:1.4;color:#5f5b56;text-align:center;word-break:break-all">' +
+    '<a href="' + esc_(paga) + '" style="color:#5f5b56">' + esc_(paga) + '</a></p>' +
+    '</td></tr></table>';
   var corpo =
-    kicker_('Prenotazione confermata') +
-    titolo_('Ciao ' + esc_(r.nome) + ', ti aspettiamo') +
-    paragrafo_('Il tuo posto per <strong>' + esc_(titolo) + '</strong> è prenotato.') +
+    kicker_(paga ? 'Prenotazione ricevuta' : 'Prenotazione confermata') +
+    titolo_('Ciao ' + esc_(r.nome) + (paga ? ', manca un ultimo passo' : ', ti aspettiamo')) +
+    riquadroPaga +
+    paragrafo_(paga ? 'Abbiamo ricevuto la tua prenotazione per <strong>' + esc_(titolo) + '</strong>.'
+      : 'Il tuo posto per <strong>' + esc_(titolo) + '</strong> è prenotato.') +
     tabella +
-    (ev.contributo ? paragrafo_('<strong>Ti contatteremo a brevissimo con le indicazioni per il pagamento del contributo.</strong>') : '') +
+    (ev.contributo && !paga ? paragrafo_('<strong>Ti contatteremo a brevissimo con le indicazioni per il pagamento del contributo.</strong>') : '') +
     (s && s.capienza ? paragrafo_('Dopo, la serata bolla® continua: se non l\'hai ancora fatto, prenota anche il pass gratuito.') +
       bottone_(CONFIG.sito + '/?serata=' + encodeURIComponent(s.id) + '#prenota', 'Prenota il pass', true) : '') +
     nota_('Non puoi più venire? Rispondi a questa email: liberiamo il posto per qualcun altro.');
-  var testo = 'Ciao ' + r.nome + ', il tuo posto per ' + titolo + ' è prenotato.\n\n' +
+  var testo = (paga ? 'ATTENZIONE: ' + avvisoPaga + '\nPaga qui: ' + paga + '\n\n' +
+      'Ciao ' + r.nome + ', abbiamo ricevuto la tua prenotazione per ' + titolo + '.\n\n'
+    : 'Ciao ' + r.nome + ', il tuo posto per ' + titolo + ' è prenotato.\n\n') +
     righe.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') +
-    (ev.contributo ? '\n\nTi contatteremo a brevissimo con le indicazioni per il pagamento del contributo.' : '') +
+    (ev.contributo && !paga ? '\n\nTi contatteremo a brevissimo con le indicazioni per il pagamento del contributo.' : '') +
     '\n\nNon puoi più venire? Rispondi a questa email: liberiamo il posto per qualcun altro.';
-  return invia_(r.email, (o.prefisso || '') + 'Prenotazione confermata — ' + titolo + (quando ? ' · ' + Utilities.formatDate(ev.inizio, TZ, 'dd.MM') : ''),
-    testo, layout_({ banner: 'banner-logo.jpg', anteprima: 'Il tuo posto è prenotato' + (quando ? ': ' + quando : ''), corpo: corpo,
+  return invia_(r.email, (o.prefisso || '') + (paga ? 'Prenotazione ricevuta, completa il pagamento — ' : 'Prenotazione confermata — ') + titolo +
+    (quando ? ' · ' + Utilities.formatDate(ev.inizio, TZ, 'dd.MM') : ''),
+    testo, layout_({ banner: 'banner-logo.jpg', anteprima: paga ? avvisoPaga : 'Il tuo posto è prenotato' + (quando ? ': ' + quando : ''), corpo: corpo,
       s: { titolo: s ? s.titolo : 'bolla®' }, newsletter: false }));
 }
 
