@@ -17,13 +17,6 @@
   // le quattro maniglie: centri dei cerchi 1, 7, 19 e 17 (in alto a sinistra, in alto a destra, in basso a destra, in basso a sinistra)
   var ANCORE = [0, 6, 18, 16];
   var ANCORE_FOTO = ANCORE.map(function (i) { return [CERCHI_FOTO[i][0], CERCHI_FOTO[i][1]]; });
-  // riquadro della foto che contiene tutti i cerchi: le prime mappature avevano le maniglie sui suoi angoli
-  var BOX = (function () {
-    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    CERCHI_FOTO.forEach(function (c) { x0 = Math.min(x0, c[0] - c[2]); y0 = Math.min(y0, c[1] - c[2]); x1 = Math.max(x1, c[0] + c[2]); y1 = Math.max(y1, c[1] + c[2]); });
-    var m = 20;
-    return [[x0 - m, y0 - m], [x1 + m, y0 - m], [x1 + m, y1 + m], [x0 - m, y1 + m]];
-  })();
 
   // posizione trovata col proiettore sulla parete del MONO il 4.12.2026: è quella di partenza e quella di "Ripristina"
   // (maniglie A B C D in frazioni dello schermo, nessun cerchio ritoccato a mano)
@@ -41,18 +34,15 @@
     };
   }
 
-  var st;
-  try { st = JSON.parse(localStorage.getItem(CHIAVE)); } catch (e) { st = null; }
-  if (!st || !st.punti || !st.cerchi) st = iniziale();
-  else if (!st.ancore) {
-    // mappatura salvata con le maniglie sugli angoli del riquadro: si portano sui centri dei cerchi senza spostare niente
-    var vecchia = omografia(BOX, st.punti);
-    if (vecchia) { st.punti = ANCORE_FOTO.map(function (p) { return vecchia(p[0], p[1]); }); st.ancore = 1; }
-    else st = iniziale();
-  }
+  // si parte sempre dal preset PARETE (scelta dell'utente): i ritocchi valgono finché la pagina resta aperta.
+  // Dal browser si ricordano solo fonte, bordo morbido e pannello chiuso.
+  var st = iniziale(), salvato;
+  try { salvato = JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch (e) { salvato = {}; }
+  ["fonte", "morbido", "pannelloChiuso"].forEach(function (k) { if (salvato[k] != null) st[k] = salvato[k]; });
   function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(st)); } catch (e) { /* storage non disponibile */ } }
 
-  var modifica = true, mascheraAttiva = true, bianco = false, sel = -1, selA = -1;
+  // sbloccata = false: mouse, rotella e tasti non toccano la mappatura (niente spostamenti per sbaglio)
+  var modifica = true, mascheraAttiva = true, bianco = false, sel = -1, selA = -1, sbloccata = false;
 
   /* ============================================================
      Omografia: 4 punti della foto -> 4 punti dello schermo
@@ -146,6 +136,11 @@
     xg.setTransform(dpr, 0, 0, dpr, 0, 0);
     xg.clearRect(0, 0, W, H);
     if (!modifica) return;
+    if (!sbloccata) {
+      // bloccata: solo i contorni, tenui
+      forme.forEach(function (f) { tracciato(xg, f); xg.lineWidth = 1; xg.strokeStyle = "rgba(34,195,238,.45)"; xg.stroke(); });
+      return;
+    }
     var P = puntiPx();
     xg.setLineDash([6, 6]); xg.lineWidth = 1; xg.strokeStyle = "rgba(240,48,127,.7)";
     xg.beginPath(); P.forEach(function (p, i) { if (i) xg.lineTo(p[0], p[1]); else xg.moveTo(p[0], p[1]); }); xg.closePath(); xg.stroke();
@@ -187,7 +182,7 @@
   }
 
   cg.addEventListener("pointerdown", function (e) {
-    if (!modifica) return;
+    if (!modifica || !sbloccata) return;
     cg.setPointerCapture(e.pointerId);
     var a = vicinoAngolo(e.clientX, e.clientY);
     if (a >= 0) { selA = a; sel = -1; trascina = { tipo: "angolo", i: a, x: e.clientX, y: e.clientY, p: st.punti[a].slice() }; disegna(); return; }
@@ -215,7 +210,7 @@
   cg.addEventListener("pointerup", function () { if (trascina) { trascina = null; salva(); } });
 
   cg.addEventListener("wheel", function (e) {
-    if (!modifica) return;
+    if (!modifica || !sbloccata) return;
     e.preventDefault();
     var k = Math.exp(-e.deltaY * .0015);
     var c = sopraCerchio(e.clientX, e.clientY);
@@ -229,7 +224,7 @@
   }, { passive: false });
 
   cg.addEventListener("dblclick", function (e) {
-    if (!modifica || sopraCerchio(e.clientX, e.clientY) >= 0) return;
+    if (!modifica || !sbloccata || sopraCerchio(e.clientX, e.clientY) >= 0) return;
     // nuovo cerchio: si riporta il punto nella foto con l'omografia inversa
     var inv = omografia(puntiPx(), ANCORE_FOTO);
     if (!inv) return;
@@ -246,12 +241,12 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== "range") return;
     var k = e.key.toLowerCase();
-    if (k === "e") { modifica = !modifica; sel = -1; aggiornaModo(); avviso(modifica ? "Mappatura: trascina angoli e cerchi" : "Spettacolo: E per tornare alla mappatura"); return; }
+    if (k === "e") { modifica = !modifica; sel = -1; selA = -1; aggiornaModo(); avviso(modifica ? "Pannello aperto" : "Spettacolo: E per riaprire il pannello"); return; }
     if (k === "m") { mascheraAttiva = !mascheraAttiva; aggiornaModo(); avviso(mascheraAttiva ? "Maschera attiva" : "Maschera spenta: si vede tutta la fonte"); return; }
     if (k === "t") { impostaBianco(!bianco); return; }
     if (k === "f") { schermoIntero(); return; }
     if (k === "h" && modifica) { apriPannello(st.pannelloChiuso); return; }
-    if (!modifica) return;
+    if (!modifica || !sbloccata) return;
     if (k === "tab") { e.preventDefault(); selA = -1; sel = (sel + (e.shiftKey ? -1 : 1) + st.cerchi.length) % st.cerchi.length; disegna(); return; }
     if (k === "escape") { sel = -1; selA = -1; disegna(); return; }
     if (selA >= 0 && /^arrow/.test(k)) {
@@ -278,7 +273,7 @@
   addEventListener("keydown", tasto);
 
   function aggiornaModo() {
-    cg.classList.toggle("attivo", modifica && mascheraAttiva);
+    cg.classList.toggle("attivo", modifica && mascheraAttiva && sbloccata);
     $("pannello").hidden = !modifica;
     $("linguetta").hidden = !modifica;
     apriPannello(!st.pannelloChiuso);
@@ -294,6 +289,18 @@
   }
   $("chiudi").addEventListener("click", function () { apriPannello(false); });
   $("linguetta").addEventListener("click", function () { apriPannello(true); });
+
+  function impostaSblocco(v) {
+    sbloccata = v; sel = -1; selA = -1;
+    $("sblocca").setAttribute("aria-pressed", String(v));
+    $("sblocca").textContent = v ? "🔓 Blocca mappatura" : "🔒 Sblocca mappatura";
+    $("margine").disabled = !v;
+    aggiornaModo();
+  }
+  $("sblocca").addEventListener("click", function () {
+    impostaSblocco(!sbloccata);
+    avviso(sbloccata ? "Mappatura sbloccata: i ritocchi valgono finché non ricarichi la pagina" : "Mappatura bloccata");
+  });
 
   function schermoIntero() {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -393,7 +400,7 @@
   function impostaBianco(v) { bianco = v; $("bianco").setAttribute("aria-pressed", String(v)); disegna(); }
   $("bianco").addEventListener("click", function () { impostaBianco(!bianco); });
   $("ripristina").addEventListener("click", function () {
-    if (!confirm("Tornare alla posizione salvata per la parete del MONO (4.12)? I ritocchi fatti dopo si perdono.")) return;
+    if (!confirm("Tornare al preset della parete del MONO? I ritocchi fatti si perdono.")) return;
     var f = st.fonte; st = iniziale(); st.fonte = f; sel = -1; salva(); impostaCursori(); disegna();
   });
   function impostaCursori() {
@@ -404,6 +411,7 @@
   $("margine").addEventListener("input", function () { st.margine = +this.value; impostaCursori(); disegna(); salva(); });
 
   impostaCursori();
+  $("margine").disabled = true;
   addEventListener("resize", dimensiona);
   dimensiona();
   aggiornaModo();

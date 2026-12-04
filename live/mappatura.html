@@ -49,7 +49,7 @@
   <button type="button" class="linguetta via" id="linguetta" title="Apri il pannello (H)">☰ Mappatura</button>
   <div class="pannello" id="pannello">
     <header><h1>Mappatura cerchi</h1><button type="button" class="chiudi" id="chiudi" title="Chiudi il pannello (H)" aria-label="Chiudi il pannello">‹</button></header>
-    <p>Le visuals si vedono solo dentro i cerchi. Allinea i cerchi a quelli sulla parete guardando la proiezione.</p>
+    <p>Le visuals si vedono solo dentro i cerchi. La pagina parte sempre dal preset della parete del MONO; per ritoccarlo sblocca la mappatura (vale finché non ricarichi).</p>
     <div class="riga" id="fonti">
       <button type="button" data-fonte="visuals">Visuals bolla</button>
       <button type="button" data-fonte="video">Video…</button>
@@ -59,20 +59,21 @@
     <input type="file" id="sceltaVideo" accept="video/*" hidden>
     <label>Bordo morbido <input type="range" id="morbido" min="0" max="30" step="1"><span id="morbidoV"></span></label>
     <label>Dimensione tutti <input type="range" id="margine" min="0.8" max="1.2" step="0.005"><span id="margineV"></span></label>
+    <button type="button" id="sblocca" aria-pressed="false">🔒 Sblocca mappatura</button>
     <div class="riga">
       <button type="button" id="bianco" aria-pressed="false">Cerchi bianchi (T)</button>
       <button type="button" id="ripristina">Ripristina</button>
     </div>
     <ul>
-      <li>Trascina i 4 mirini rosa A B C D sul centro dei cerchi veri della parete (A in alto a sinistra, B in alto a destra, C in basso a destra, D in basso a sinistra): tutto il gruppo segue la prospettiva del proiettore. Clic su un mirino e frecce per i ritocchi.</li>
+      <li>Da sbloccata: trascina i 4 mirini rosa A B C D sul centro dei cerchi veri della parete (A in alto a sinistra, B in alto a destra, C in basso a destra, D in basso a sinistra): tutto il gruppo segue la prospettiva del proiettore. Clic su un mirino e frecce per i ritocchi.</li>
       <li>Trascina un punto vuoto: sposta tutto. Rotella sul vuoto: ingrandisce tutto.</li>
       <li>Clic su un cerchio: lo selezioni. Trascina per spostarlo, rotella o <kbd>+</kbd> <kbd>−</kbd> per la misura, frecce per i ritocchi (<kbd>⇧</kbd> più veloce), <kbd>⌫</kbd> lo toglie.</li>
       <li>Doppio clic sul vuoto: aggiunge un cerchio.</li>
-      <li><kbd>E</kbd> fine mappatura · <kbd>M</kbd> maschera on/off · <kbd>F</kbd> schermo intero · <kbd>H</kbd> apre e chiude questo pannello.</li>
+      <li><kbd>E</kbd> spettacolo (nasconde il pannello) · <kbd>M</kbd> maschera on/off · <kbd>F</kbd> schermo intero · <kbd>H</kbd> apre e chiude questo pannello.</li>
     </ul>
   </div>
   <div class="avviso" id="avviso" hidden></div>
 
-  <script src="mappatura.js?v=202612042200"></script>
+  <script src="mappatura.js?v=202612042300"></script>
 </body>
 </html>
