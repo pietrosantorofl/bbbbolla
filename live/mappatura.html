@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bolla® — mappatura cerchi</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; color: #f3f2ef; overflow: hidden; font: 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    [hidden] { display: none !important; }
+    .fonte { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; display: block; background: #000; }
+    video.fonte { object-fit: cover; }
+    canvas.strato { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+    #guide.attivo { pointer-events: auto; cursor: crosshair; }
+
+    .pannello { position: fixed; left: 16px; top: 16px; width: 300px; padding: 14px 16px; border-radius: 14px; background: rgba(12, 11, 16, .88);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .5); display: grid; gap: 10px; z-index: 5; max-height: calc(100vh - 60px); overflow-y: auto;
+      transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .35s; }
+    .pannello.chiuso { transform: translateX(calc(-100% - 24px)); opacity: 0; pointer-events: none; }
+    .pannello header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pannello h1 { margin: 0; font-size: 16px; }
+    .pannello .chiudi { flex: none; width: 32px; min-height: 32px; padding: 0; font-size: 18px; }
+    /* linguetta sul bordo sinistro: riapre il pannello */
+    .linguetta { position: fixed; left: 0; top: 16px; z-index: 5; border: 0; border-radius: 0 99px 99px 0; padding: 0 14px 0 10px; min-height: 36px;
+      background: rgba(12, 11, 16, .88); color: #f3f2ef; font: 600 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .5); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+    .linguetta:hover { background: #f0307f; }
+    .linguetta.via { transform: translateX(-110%); }
+    .pannello p { margin: 0; opacity: .75; font-size: 12px; }
+    .pannello .riga { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pannello button { flex: 1; min-height: 32px; border: 0; border-radius: 99px; background: #2b2a33; color: inherit; font: 600 12px/1 inherit; cursor: pointer; padding: 0 10px; }
+    .pannello button[aria-pressed="true"] { background: #f0307f; }
+    .pannello label { display: grid; grid-template-columns: 110px 1fr 36px; align-items: center; gap: 8px; font-size: 12px; }
+    .pannello input[type=range] { width: 100%; accent-color: #f0307f; }
+    .pannello kbd { font: 11px ui-monospace, Menlo, monospace; padding: 1px 5px; border-radius: 4px; background: #2b2a33; }
+    .pannello ul { margin: 0; padding-left: 16px; font-size: 12px; opacity: .85; display: grid; gap: 3px; }
+    .avviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 8px 14px; border-radius: 99px; background: rgba(12, 11, 16, .85);
+      font-size: 13px; z-index: 6; transition: opacity .6s; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <iframe class="fonte" id="fonteVisuals" allow="microphone; autoplay" title="visuals"></iframe>
+  <video class="fonte" id="fonteVideo" muted loop playsinline hidden></video>
+  <canvas class="strato" id="maschera"></canvas>
+  <canvas class="strato" id="guide"></canvas>
+
+  <button type="button" class="linguetta via" id="linguetta" title="Apri il pannello (H)">☰ Mappatura</button>
+  <div class="pannello" id="pannello">
+    <header><h1>Mappatura cerchi</h1><button type="button" class="chiudi" id="chiudi" title="Chiudi il pannello (H)" aria-label="Chiudi il pannello">‹</button></header>
+    <p>Le visuals si vedono solo dentro i cerchi. Allinea i cerchi a quelli sulla parete guardando la proiezione.</p>
+    <div class="riga" id="fonti">
+      <button type="button" data-fonte="visuals">Visuals bolla</button>
+      <button type="button" data-fonte="video">Video…</button>
+      <button type="button" data-fonte="cattura">Cattura finestra…</button>
+    </div>
+    <input type="file" id="sceltaVideo" accept="video/*" hidden>
+    <label>Bordo morbido <input type="range" id="morbido" min="0" max="30" step="1"><span id="morbidoV"></span></label>
+    <label>Dimensione tutti <input type="range" id="margine" min="0.8" max="1.2" step="0.005"><span id="margineV"></span></label>
+    <div class="riga">
+      <button type="button" id="bianco" aria-pressed="false">Cerchi bianchi (T)</button>
+      <button type="button" id="ripristina">Ripristina</button>
+    </div>
+    <ul>
+      <li>Trascina i 4 mirini rosa A B C D sul centro dei cerchi veri della parete (A in alto a sinistra, B in alto a destra, C in basso a destra, D in basso a sinistra): tutto il gruppo segue la prospettiva del proiettore. Clic su un mirino e frecce per i ritocchi.</li>
+      <li>Trascina un punto vuoto: sposta tutto. Rotella sul vuoto: ingrandisce tutto.</li>
+      <li>Clic su un cerchio: lo selezioni. Trascina per spostarlo, rotella o <kbd>+</kbd> <kbd>−</kbd> per la misura, frecce per i ritocchi (<kbd>⇧</kbd> più veloce), <kbd>⌫</kbd> lo toglie.</li>
+      <li>Doppio clic sul vuoto: aggiunge un cerchio.</li>
+      <li>Per premere Avvia delle visuals: <kbd>M</kbd> spegne la maschera, clic su Avvia, poi di nuovo <kbd>M</kbd>.</li>
+      <li><kbd>E</kbd> fine mappatura · <kbd>M</kbd> maschera on/off · <kbd>F</kbd> schermo intero · <kbd>H</kbd> apre e chiude questo pannello.</li>
+    </ul>
+  </div>
+  <div class="avviso" id="avviso" hidden></div>
+
+  <script src="mappatura.js?v=202612042100"></script>
+</body>
+</html>
