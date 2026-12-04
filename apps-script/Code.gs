@@ -355,6 +355,17 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // pass del 4.12 rimandato con il QR (richiesta dell'utente, 04.12): solo se quell'email ha un pass vivo per la serata.
+    // Se non c'è, l'errore compare nella pagina di stato. Esito (solo il codice) in REINVIO_ESITO.
+    { id: 'reinvio-pass-2026-12-04-koublede01', fai: function () {
+      var db = carica_(['Serate', 'Pass', 'Gruppi']);
+      var s = serata_(db, '2026-12-04');
+      var e = normEmail_('koublede01@gmail.com');
+      var pass = db.Pass.filter(function (r) { return r.serata === s.id && r.email_norm === e && passVivo_(db, r); })[0];
+      if (!pass) throw new Error('nessun pass vivo per il 4.12 con questa email');
+      emailPass_(pass, s);
+      PropertiesService.getScriptProperties().setProperty('REINVIO_ESITO', new Date().toISOString().slice(0, 16) + ' ' + pass.codice + ' rimandato');
+    } },
     // promemoria della serata del 4.12 (richiesta dell'utente, 03.12): prima solo la prova a Pietro e il conteggio dei destinatari.
     // L'invio a tutti solo dopo l'ok sulla prova.
     { id: 'invito-2026-12-04-prova', fai: function () { mailInvito_('2026-12-04', INVITO_04_12.prova('pietrosantoro90@gmail.com')); } },
