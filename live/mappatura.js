@@ -359,6 +359,32 @@
   // i tasti premuti dentro le visuals arrivano anche qui
   iframe.addEventListener("load", function () {
     try { iframe.contentWindow.addEventListener("keydown", tasto); } catch (e) { /* altra origine */ }
+    controllaAvvio();
+  });
+
+  // Avvia delle visuals dal pannello: preme il loro tasto Avvia senza spegnere la maschera
+  function avvioVisuals() {
+    try { return iframe.contentDocument.getElementById("avvio"); } catch (e) { return null; }
+  }
+  function controllaAvvio() {
+    var a = avvioVisuals(), b = avvioVisuals() && iframe.contentDocument.getElementById("avvia");
+    $("avviaVisuals").hidden = !(st.fonte === "visuals" && a && !a.hidden && b && !b.hidden);
+    $("avviaVisuals").disabled = !!(b && b.disabled);
+  }
+  setInterval(controllaAvvio, 1000);
+  $("avviaVisuals").addEventListener("click", function () {
+    var f;
+    try { f = iframe.contentDocument.getElementById("avvioModulo"); } catch (e) { f = null; }
+    if (!f) return;
+    f.requestSubmit();
+    avviso("Avvio delle visuals: consenti il microfono se Chrome lo chiede");
+    setTimeout(controllaAvvio, 300);
+    // un errore delle visuals (link non valido, rete) resterebbe nascosto dalla maschera: si ripete qui sotto
+    setTimeout(function () {
+      var err;
+      try { err = iframe.contentDocument.getElementById("avvioErrore").textContent; } catch (e) { err = ""; }
+      if (err) avviso("Visuals: " + err);
+    }, 4000);
   });
 
   /* ============================================================
