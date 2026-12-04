@@ -32,6 +32,7 @@
     .pannello button { flex: 1; min-height: 32px; border: 0; border-radius: 99px; background: #2b2a33; color: inherit; font: 600 12px/1 inherit; cursor: pointer; padding: 0 10px; }
     .pannello button[aria-pressed="true"] { background: #f0307f; }
     .pannello .avvia { min-height: 44px; background: #f0307f; font-size: 15px; }
+    .pannello .stato { opacity: 1; padding: 8px 10px; border-radius: 10px; background: #2b2a33; font-size: 13px; }
     .pannello label { display: grid; grid-template-columns: 110px 1fr 36px; align-items: center; gap: 8px; font-size: 12px; }
     .pannello input[type=range] { width: 100%; accent-color: #f0307f; }
     .pannello kbd { font: 11px ui-monospace, Menlo, monospace; padding: 1px 5px; border-radius: 4px; background: #2b2a33; }
@@ -56,6 +57,7 @@
       <button type="button" data-fonte="cattura">Cattura finestra…</button>
     </div>
     <button type="button" class="avvia" id="avviaVisuals" hidden>▶ Avvia visuals</button>
+    <p class="stato" id="statoVisuals" hidden></p>
     <input type="file" id="sceltaVideo" accept="video/*" hidden>
     <label>Bordo morbido <input type="range" id="morbido" min="0" max="30" step="1"><span id="morbidoV"></span></label>
     <label>Dimensione tutti <input type="range" id="margine" min="0.8" max="1.2" step="0.005"><span id="margineV"></span></label>
@@ -74,6 +76,6 @@
   </div>
   <div class="avviso" id="avviso" hidden></div>
 
-  <script src="mappatura.js?v=202612042300"></script>
+  <script src="mappatura.js?v=202612050000"></script>
 </body>
 </html>

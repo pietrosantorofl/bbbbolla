@@ -373,10 +373,21 @@
   function avvioVisuals() {
     try { return iframe.contentDocument.getElementById("avvio"); } catch (e) { return null; }
   }
+  // stato delle visuals nel pannello: da avviare (tasto), avviate, oppure perché non partono
   function controllaAvvio() {
-    var a = avvioVisuals(), b = avvioVisuals() && iframe.contentDocument.getElementById("avvia");
-    $("avviaVisuals").hidden = !(st.fonte === "visuals" && a && !a.hidden && b && !b.hidden);
+    var a = avvioVisuals(), b = a && iframe.contentDocument.getElementById("avvia");
+    var visuals = st.fonte === "visuals", pronto = visuals && a && !a.hidden && b && !b.hidden;
+    $("avviaVisuals").hidden = !pronto;
     $("avviaVisuals").disabled = !!(b && b.disabled);
+    var testo = "";
+    if (visuals) {
+      if (!a) testo = "Visuals in caricamento…";
+      else if (a.hidden) testo = "✓ Visuals avviate." + (bianco ? " Spegni Cerchi bianchi (T) per vederle." : " Premi E per lo spettacolo.");
+      else if (!pronto) testo = "Manca il link segreto visuals. Apri il tuo link segreto (quello che finisce con schermo.html#k=…) " +
+        "e cambia schermo.html in mappatura.html: da lì in poi questo browser se lo ricorda.";
+    }
+    $("statoVisuals").textContent = testo;
+    $("statoVisuals").hidden = !testo;
   }
   setInterval(controllaAvvio, 1000);
   $("avviaVisuals").addEventListener("click", function () {
@@ -397,7 +408,7 @@
   /* ============================================================
      Pannello
      ============================================================ */
-  function impostaBianco(v) { bianco = v; $("bianco").setAttribute("aria-pressed", String(v)); disegna(); }
+  function impostaBianco(v) { bianco = v; $("bianco").setAttribute("aria-pressed", String(v)); disegna(); controllaAvvio(); }
   $("bianco").addEventListener("click", function () { impostaBianco(!bianco); });
   $("ripristina").addEventListener("click", function () {
     if (!confirm("Tornare al preset della parete del MONO? I ritocchi fatti si perdono.")) return;
