@@ -401,6 +401,16 @@ window.BOLLA = {
         { src: "assets/locandine/2026-12-04-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 4 dicembre 2026", en: "Poster of the 4 December 2026 night" } },
         { src: "assets/locandine/2026-12-04-workshop.jpg", formato: "4:5", alt: { it: "Locandina del workshop Dall’idea al suono con STEREOCOOL", en: "Poster of the From idea to sound workshop with STEREOCOOL" } }
       ],
+      // video per la pagina Vibes (vibes.html#2026-12-04), file in assets/vibes/2026-12-04/ (richiesta dell'utente, 06.12):
+      // IMG_4990 6-18 s (live), IMG_4995 intero (pista), IMG_5043 0-13 s (DJ set), con tools/video/stabilizza (720x1280, 30 fps)
+      vibes: [
+        { tipo: "video", src: "assets/vibes/2026-12-04/live.mp4", poster: "assets/vibes/2026-12-04/live.jpg", formato: "9:16",
+          alt: { it: "Il live dei Liotru Afro Beat: djembe, batteria e balafon davanti alla parete delle bolle", en: "Liotru Afro Beat live: djembe, drums and balafon in front of the bubble wall" } },
+        { tipo: "video", src: "assets/vibes/2026-12-04/pista.mp4", poster: "assets/vibes/2026-12-04/pista.jpg", formato: "9:16",
+          alt: { it: "Si balla sotto il palco durante il live, braccia alzate", en: "Dancing in front of the stage during the live set, arms in the air" } },
+        { tipo: "video", src: "assets/vibes/2026-12-04/dj-set.mp4", poster: "assets/vibes/2026-12-04/dj-set.jpg", formato: "9:16",
+          alt: { it: "Si balla durante il DJ set sotto le volte del MONO", en: "Dancing during the DJ set under the MONO arches" } }
+      ],
       orario: { inizio: "19:00", fine: null },   // cucina aperta dalle 19 (locandina)
       // pass gratuiti aperti come il 27.11 (richiesta dell'utente, 01.12): capienza 300 nel foglio Serate
       senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
@@ -472,6 +482,25 @@ window.BOLLA = {
         },
         { nome: "MONAMOUR", tag: { it: "Cucina dalle 19 alle 23", en: "Kitchen 7–11 pm" }, minore: true }
       ]
+    },
+    {
+      // 11.12 (richiesta dell'utente, 06.12): in home la sfera bolla® di sempre (assets/sfera-logo.webp, nessuna voce sfera),
+      // data e luogo, line-up "COMING SOON". Niente pass per ora (pass: false), niente riga Ingresso.
+      // I workshop della sera (manga, Drum Circle, sale aromatico) hanno data e luogo propri nelle loro attività.
+      id: "2026-12-11",
+      data: "2026-12-11",
+      pass: false,
+      ingresso: false,
+      orario: { inizio: "19:00", fine: null },   // i workshop dell'11.12 iniziano alle 19:00
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      // programmaPubblico: false = riga al posto dei nomi; programmaTesto = il testo di quella riga (default "TO BE ANNOUNCED")
+      programmaPubblico: false,
+      programmaTesto: "COMING SOON",
+      lineup: []
     }
   ],
 

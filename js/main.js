@@ -235,7 +235,8 @@
     if (serata.programmaPubblico === false) {
       var tba = el("li");
       tba.setAttribute("data-ora", "");
-      tba.appendChild(el("span", "lineup__name", "TO BE ANNOUNCED"));
+      // programmaTesto: testo della riga (es. "COMING SOON" per l'11.12), altrimenti "TO BE ANNOUNCED"
+      tba.appendChild(el("span", "lineup__name", L(serata.programmaTesto) || "TO BE ANNOUNCED"));
       n.appendChild(tba);
     }
   });
