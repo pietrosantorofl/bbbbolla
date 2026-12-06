@@ -488,14 +488,14 @@ window.BOLLA = {
     },
     {
       // 11.12 (richiesta dell'utente, 06.12): in home la sfera bolla® di sempre (assets/sfera-logo.webp, nessuna voce sfera),
-      // data e luogo, line-up "COMING SOON". Niente riga Ingresso (prezzo senza pass non ancora deciso).
+      // data e luogo, line-up "COMING SOON". Senza pass 5€ al botteghino dopo le 22:30 (scelta dell'utente, 07.12).
       // I workshop della sera (manga, Drum Circle, sale aromatico) hanno data e luogo propri nelle loro attività.
       // 07.12 (richiesta dell'utente): i tre workshop in line-up con i bottoni di prenotazione e pass gratuiti aperti.
       id: "2026-12-11",
       data: "2026-12-11",
       // pass singoli, niente gruppi da 3: coincide con pass_singolo del foglio Serate (lo stato del backend dà singolo: true)
       passSingolo: true,
-      ingresso: false,
+      senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
       orario: { inizio: "19:00", fine: null },   // i workshop dell'11.12 iniziano alle 19:00
       luogo: {
         nome: "MONO",
