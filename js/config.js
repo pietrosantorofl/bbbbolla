@@ -399,7 +399,10 @@ window.BOLLA = {
                en: "Poster of the 4 December 2026 night at MONO: From Idea to Sound, workshop, making music with your own ears; Liotru Afro Beat live & impro; Poliritmia, Kabir, Cape Coral DJ set; monAmour, kitchen open 7–11 pm" } },
       locandine: [
         { src: "assets/locandine/2026-12-04-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 4 dicembre 2026", en: "Poster of the 4 December 2026 night" } },
-        { src: "assets/locandine/2026-12-04-workshop.jpg", formato: "4:5", alt: { it: "Locandina del workshop Dall’idea al suono con STEREOCOOL", en: "Poster of the From idea to sound workshop with STEREOCOOL" } }
+        { src: "assets/locandine/2026-12-04-workshop.jpg", formato: "4:5", alt: { it: "Locandina del workshop Dall’idea al suono con STEREOCOOL", en: "Poster of the From idea to sound workshop with STEREOCOOL" } },
+        // grafica della storia Liotru Afro Beat portata a 1080x1350 (richiesta dell'utente, 06.12): tolte righe vuote
+        // sopra il logo, tra data e "Live", tra titolo e nomi, e il fondo sotto i volti (Sorgenti storia Liotru Afro Beat/ritaglio-4x5.py)
+        { src: "assets/locandine/2026-12-04-liotru.jpg", formato: "4:5", alt: { it: "Grafica del live dei Liotru Afro Beat: Marco Letizia, Valerio Corona, Pier Dugukolò e Gianluca Ricceri davanti alla bolla", en: "Liotru Afro Beat live graphic: Marco Letizia, Valerio Corona, Pier Dugukolò and Gianluca Ricceri in front of the bubble" } }
       ],
       // video per la pagina Vibes (vibes.html#2026-12-04), file in assets/vibes/2026-12-04/ (richiesta dell'utente, 06.12):
       // IMG_4990 6-18 s (live), IMG_4995 intero (pista), IMG_5043 0-13 s (DJ set), con tools/video/stabilizza (720x1280, 30 fps)
