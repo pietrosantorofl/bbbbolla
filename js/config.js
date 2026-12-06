@@ -706,7 +706,7 @@ window.BOLLA = {
       // bbbbolla.it/prenota.html?e=drumcircle-2026-12-11 — Drum Circle con Romina Adorno Pincha (richiesta dell'utente, 06.12):
       // venerdì 11.12 alle 19:00 al MONO (stessa sera del workshop manga), 30 posti, contributo 8€ via PayPal:
       // il posto vale solo dopo il pagamento, l'indirizzo PayPal è nella mail di conferma (colonna pagamento del foglio Attività).
-      // Foto dell'utente (Romina che guida un cerchio in piazza), ritagliata 4:5.
+      // Foto dell'utente (Romina al centro del cerchio, tra i tamburi, scelta il 06.12), ritagliata 4:5.
       id: "drumcircle-2026-12-11",
       tipo: "workshop",
       etichetta: "Workshop",
@@ -723,7 +723,7 @@ window.BOLLA = {
       bottone: { it: "Prenota il Drum Circle", en: "Book the Drum Circle" },
       contributo: { it: "contributo 8€", en: "€8 contribution" },
       email: true,                  // email obbligatoria + conferma via email con il pagamento PayPal (come manga 11.12)
-      locandina: "assets/artisti/2026-12-11/romina-drum-circle.jpg",
+      locandina: "assets/artisti/2026-12-11/romina-drum-circle-cerchio.jpg",
       locandinaPrima: true,
       locandinaFormato: "4:5",
       conduttori: [
