@@ -488,11 +488,13 @@ window.BOLLA = {
     },
     {
       // 11.12 (richiesta dell'utente, 06.12): in home la sfera bolla® di sempre (assets/sfera-logo.webp, nessuna voce sfera),
-      // data e luogo, line-up "COMING SOON". Niente pass per ora (pass: false), niente riga Ingresso.
+      // data e luogo, line-up "COMING SOON". Niente riga Ingresso (prezzo senza pass non ancora deciso).
       // I workshop della sera (manga, Drum Circle, sale aromatico) hanno data e luogo propri nelle loro attività.
+      // 07.12 (richiesta dell'utente): i tre workshop in line-up con i bottoni di prenotazione e pass gratuiti aperti.
       id: "2026-12-11",
       data: "2026-12-11",
-      pass: false,
+      // pass singoli, niente gruppi da 3: coincide con pass_singolo del foglio Serate (lo stato del backend dà singolo: true)
+      passSingolo: true,
       ingresso: false,
       orario: { inizio: "19:00", fine: null },   // i workshop dell'11.12 iniziano alle 19:00
       luogo: {
@@ -503,7 +505,64 @@ window.BOLLA = {
       // programmaPubblico: false = riga al posto dei nomi; programmaTesto = il testo di quella riga (default "TO BE ANNOUNCED")
       programmaPubblico: false,
       programmaTesto: "COMING SOON",
-      lineup: []
+      // annunciato: true = in home sopra "COMING SOON"; bottone = testo del bottone in home (i tre workshop hanno
+      // lo stesso "Prenota il workshop" nelle loro pagine, qui serve distinguerli)
+      lineup: [
+        {
+          nome: { it: "Workshop di manga", en: "Manga workshop" }, ora: "19:00", tag: "Workshop", annunciato: true,
+          note: { it: "con CHE", en: "with CHE" },
+          attivita: "manga-2026-12-11",
+          bottone: { it: "Prenota manga", en: "Book manga" },
+          dettagli: {
+            testo: [
+              { it: "Yonkoma, una storia in quattro vignette: progetti e disegni il tuo fumetto, dall’idea alla tavola finita. Materiale incluso, in regalo pennino e portapennino offerti da l’artistica.",
+                en: "Yonkoma, a story in four panels: plan and draw your own comic, from the idea to the finished page. Materials included, plus a nib and nib holder from l’artistica." },
+              { it: "Contributo 20€, posti limitati, prenotazione richiesta.",
+                en: "€20 contribution, limited places, booking required." }
+            ],
+            persone: [
+              { nome: "CHE", instagram: "murdahsrvc", ruolo: { it: "autore di MURDAH SRVC", en: "author of MURDAH SRVC" } }
+            ]
+          }
+        },
+        {
+          nome: "Drum Circle", ora: "19:00", tag: "Workshop", annunciato: true,
+          note: { it: "con Romina Adorno Pincha", en: "with Romina Adorno Pincha" },
+          attivita: "drumcircle-2026-12-11",
+          bottone: { it: "Prenota Drum Circle", en: "Book Drum Circle" },
+          dettagli: {
+            testo: [
+              { it: "Tamburi e percussioni in cerchio: si improvvisano ritmi insieme, senza pubblico e senza bisogno di esperienza musicale o spartiti.",
+                en: "Drums and percussion in a circle: improvising rhythms together, with no audience and no musical experience or sheet music needed." },
+              { it: "Contributo 8€, posti limitati, prenotazione richiesta.",
+                en: "€8 contribution, limited places, booking required." }
+            ],
+            persone: [
+              { nome: "Romina Adorno Pincha", foto: "assets/artisti/2026-12-11/romina-drum-circle-cerchio.jpg",
+                ruolo: { it: "percussionista, facilitatrice Drum Circle", en: "percussionist, Drum Circle facilitator" },
+                testo: { it: "Percussionista con esperienza ventennale, facilitatrice Drum Circle e direttrice della BandaCircular.",
+                  en: "Percussionist with twenty years of experience, Drum Circle facilitator and director of BandaCircular." } }
+            ]
+          }
+        },
+        {
+          nome: { it: "Sale aromatico e stampa artigianale", en: "Aromatic salt and hand printing" }, ora: "19:00", tag: "Workshop", annunciato: true,
+          note: { it: "Cucina Romantica con Martina Grasso", en: "Cucina Romantica with Martina Grasso" },
+          attivita: "salearomatico-2026-12-11",
+          bottone: { it: "Prenota sale aromatico", en: "Book aromatic salt" },
+          dettagli: {
+            testo: [
+              { it: "Un laboratorio che unisce cucina e stampa artigianale: crei il tuo sale aromatico e ne stampi a mano etichetta e confezione. Porti a casa 3 barattoli, magari da regalare per Natale.",
+                en: "A workshop that brings cooking and hand printing together: make your own aromatic salt and hand-print its label and package. You take home 3 jars, maybe as a Christmas present." },
+              { it: "Contributo 20€, materiali inclusi, posti limitati, prenotazione richiesta.",
+                en: "€20 contribution, materials included, limited places, booking required." }
+            ],
+            persone: [
+              { nome: "Martina Grasso", ruolo: { it: "Cucina Romantica", en: "Cucina Romantica" } }
+            ]
+          }
+        }
+      ]
     }
   ],
 

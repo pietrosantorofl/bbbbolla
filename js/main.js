@@ -299,7 +299,8 @@
   function prenotaDi(a) {
     var x = a.attivita && (C.attivita || []).filter(function (e) { return e.id === a.attivita; })[0];
     if (!x || !x.bottone) return null;
-    return { href: x.pagina || "prenota.html?e=" + encodeURIComponent(x.id), testo: x.bottone };
+    // bottone nella voce della line-up: testo diverso in home (es. tre workshop nella stessa serata, 11.12)
+    return { href: x.pagina || "prenota.html?e=" + encodeURIComponent(x.id), testo: a.bottone || x.bottone };
   }
 
   // accanto a "Prenota pass": un bottone per ogni voce della line-up che si prenota (workshop, cena…)
