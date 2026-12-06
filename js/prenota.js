@@ -287,7 +287,7 @@
     if (serata.id && W.passDopo !== false && serata.pass !== false) {
       result.appendChild(el("p", "done__text", T("Dopo l'evento la serata continua: prenota anche il pass gratuito.")));
       var pass = el("a", "btn btn--small", T("Prenota il pass"));
-      pass.href = "./?serata=" + encodeURIComponent(serata.id) + "#prenota";
+      pass.href = "./?serata=" + encodeURIComponent(serata.id) + "&da=sito#prenota";   // ?da=sito: js/visite.js
       result.appendChild(pass);
     }
     result.hidden = false;

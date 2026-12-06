@@ -77,6 +77,7 @@ o `diretto`. Link da usare:
 | Sponsorizzate Meta | `https://bbbbolla.it/?da=sponsorizzata` (workshop: `prenota.html?e=<id>&da=sponsorizzata`) |
 | Newsletter | `https://bbbbolla.it/?da=newsletter` |
 | WhatsApp, locandine con QR, altro | `?da=whatsapp`, `?da=locandina`… (lettere, numeri, `-` e `_`, max 32) |
+| Bottoni interni del sito (prenota workshop dalla home, pass dopo una prenotazione) | `?da=sito`, messo dal sito; vince solo su "diretto", non su bio/storia/instagram… |
 
 ## Protezioni
 

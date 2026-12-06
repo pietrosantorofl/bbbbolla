@@ -33,8 +33,12 @@
 
   var params = new URLSearchParams(location.search);
   var daLink = pulisci(params.get("da"));
-  // un link con ?da= vince; altrimenti resta la prima fonte della scheda
-  var fonte = daLink || leggi(CHIAVE) || provenienza() || "diretto";
+  // un link con ?da= vince; altrimenti resta la prima fonte della scheda.
+  // ?da=sito (bottoni interni del sito, richiesta dell'utente 07.12) vince solo su "diretto": chi è arrivato dalla bio
+  // o da instagram e poi clicca un bottone del sito resta "bio" / "instagram".
+  var salvata = leggi(CHIAVE);
+  if (daLink === "sito" && salvata && salvata !== "diretto") daLink = "";
+  var fonte = daLink || salvata || provenienza() || "diretto";
   scrivi(CHIAVE, fonte);
   window.BOLLA_FONTE = fonte;
   if (params.has("da")) {
