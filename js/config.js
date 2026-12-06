@@ -723,6 +723,12 @@ window.BOLLA = {
       bottone: { it: "Prenota il Drum Circle", en: "Book the Drum Circle" },
       contributo: { it: "contributo 8€", en: "€8 contribution" },
       email: true,                  // email obbligatoria + conferma via email con il pagamento PayPal (come manga 11.12)
+      // ritratto di Romina sopra la foto del cerchio (richiesta dell'utente, 06.12), foto intera 3:2
+      fotoSopra: [
+        { src: "assets/artisti/2026-12-11/romina-ritratto.jpg", formato: "3:2",
+          alt: { it: "Romina Adorno Pincha sorride con la bacchetta in mano mentre guida un drum circle",
+                 en: "Romina Adorno Pincha smiling, stick in hand, while leading a drum circle" } }
+      ],
       locandina: "assets/artisti/2026-12-11/romina-drum-circle-cerchio.jpg",
       locandinaPrima: true,
       locandinaFormato: "4:5",

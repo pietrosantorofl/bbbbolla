@@ -92,6 +92,13 @@
       testo.parentNode.insertBefore(n, testo);
     }
     if (W.locandinaFormato) { var f = W.locandinaFormato.split(":"); n.width = 1080; n.height = Math.round(1080 * f[1] / f[0]); }
+    // fotoSopra: altre foto, una sotto l'altra, sopra la locandina (es. ritratto di Romina sopra il cerchio, Drum Circle 11.12)
+    (W.fotoSopra || []).forEach(function (x) {
+      var img = el("img", n.className + " ws__locandina--sopra");
+      img.src = x.src; img.alt = L(x.alt) || ""; img.loading = n.loading || "lazy";
+      if (x.formato) { var g = x.formato.split(":"); img.width = 1080; img.height = Math.round(1080 * g[1] / g[0]); }
+      n.parentNode.insertBefore(img, n);
+    });
   });
   bind("bottone", function (n) { n.textContent = L(W.bottone) || T("Prenota il tuo posto"); });
   // campo email e testi che parlano dei dati raccolti (prima che i18n.js traduca la pagina)
