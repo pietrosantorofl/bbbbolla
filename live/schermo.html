@@ -6,35 +6,10 @@
   <title>bolla® — visuals</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <!-- Modak: il carattere più vicino al logo bolla®, per i testi sul muro (solo pagina schermo) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Modak&display=swap">
   <style>
     html, body { margin: 0; height: 100%; background: #000; color: #f3f2ef; overflow: hidden; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
     canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
     [hidden] { display: none !important; }
-
-    /* QR e chat: la posizione la decide la regia (live/regia.html) e la imposta schermo.js */
-    .spostabile { position: fixed; left: 0; top: 0; transition: left .8s ease, top .8s ease; }
-
-    .qr { padding: 1.2vh; border-radius: 2vh; background: rgba(255, 255, 255, .92); box-shadow: 0 0 40px rgba(0, 0, 0, .4); }
-    .qr svg { width: 15vh; height: 15vh; display: block; pointer-events: none; }
-
-    /* mini chat: nickname ed emozione scorrono e spariscono dopo 10 secondi */
-    .chat { width: min(32vw, 460px); height: 40vh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
-    .chat.in-alto { justify-content: flex-start; }
-    .chat ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1vh; pointer-events: none; }
-    .chat li { display: flex; align-items: center; gap: 1.2vh; padding: 1vh 2vh 1vh 1.2vh; border-radius: 99px; align-self: flex-start; max-width: 100%;
-      background: rgba(0, 0, 0, .32); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-      font: 2.6vh/1.25 Modak, "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 8vh;
-      animation: entra 1.2s cubic-bezier(.2, .7, .2, 1) both; transition: opacity 1.2s ease, filter 1.2s ease, transform 1.2s ease, max-height 1.2s ease, padding 1.2s ease; }
-    .chat li.esce { opacity: 0; filter: blur(10px); transform: translateY(-1.5vh); max-height: 0; padding-top: 0; padding-bottom: 0; }
-    .chat.a-destra li { align-self: flex-end; }
-    .chat li i { width: 2.4vh; height: 2.4vh; border-radius: 50%; background: var(--c); box-shadow: 0 0 1.6vh var(--c); flex: none; }
-    .chat li b { font-weight: 400; text-shadow: 0 0 1.4vh var(--c); }
-    .chat li span { opacity: .85; }
-    @keyframes entra { from { opacity: 0; filter: blur(12px); transform: translateY(2vh); } }
 
     .avvio { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #2b2f8e 0, #0d0c10 60%); }
     .avvio__box { display: grid; gap: 14px; width: min(380px, 90vw); text-align: center; }
@@ -51,8 +26,6 @@
 </head>
 <body>
   <canvas id="gl"></canvas>
-  <div class="chat spostabile" id="chat" hidden><ol id="chatLista" aria-live="polite"></ol></div>
-  <div class="qr spostabile" id="qr" hidden><div id="qrCodice"></div></div>
   <div class="hud" id="hud" hidden></div>
 
   <div class="avvio" id="avvio">
@@ -62,14 +35,13 @@
       <button id="avvia" type="submit">Avvia</button>
       <p class="err" id="avvioErrore"></p>
       <small>Il browser chiede il microfono: le visuals seguono la musica in sala.<br>
-        Tipo di visuals, velocità, bassi, QR e chat si cambiano da live/regia.html (stesso link segreto).<br>
+        Tipo di visuals, velocità e bassi si cambiano da live/regia.html (stesso link segreto).<br>
         Qui solo: F schermo intero · H pannello audio.</small>
     </form>
   </div>
 
-  <script src="../js/config.js?v=202611221000"></script>
-  <script src="../js/vendor/qrcode.js?v=202611221000"></script>
-  <script src="live-api.js?v=202611221000"></script>
-  <script src="schermo.js?v=202611221000"></script>
+  <script src="../js/config.js?v=202612070018"></script>
+  <script src="live-api.js?v=202612070018"></script>
+  <script src="schermo.js?v=202612070018"></script>
 </body>
 </html>

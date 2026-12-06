@@ -16,12 +16,13 @@
  *   Inviti  token | etichetta | serata | max | scadenza | attivo | creato   (ogni invito vale per tutte le serate:
  *           la colonna serata non conta più; max = pass per serata)
  *   Gruppi  id | serata | creato | scadenza | capogruppo | stato | completato | confermati
- *   Pass    creato | serata | tipo | rif | nome | cognome | email | email_norm | chiave | codice | stato | confermato | checkin | newsletter | checkin_da
+ *   Pass    creato | serata | tipo | rif | nome | cognome | email | email_norm | chiave | codice | stato | confermato | checkin | newsletter | checkin_da | fonte
  *   Attesa  creato | serata | nome | cognome | email | email_norm | arrivato_da | newsletter | note
  *   Contatti creato | email_norm | email | nome | cognome | newsletter | prima | ultima | serate | aggiornato   (una riga per persona)
  *   Attività id | serata | tipo | titolo | inizio | prenotazione | posti | max_persone | attivo | avvisa | link | email | contributo | pagamento
  *           (tutto quello che succede in una serata: workshop, cena, live, dj…; vedi "Attività e prenotazioni")
- *   Prenotazioni creato | attivita | nome | cognome | telefono | telefono_norm | persone | note   (una riga per prenotazione)
+ *   Prenotazioni creato | attivita | nome | cognome | telefono | telefono_norm | persone | note | email | fonte   (una riga per prenotazione)
+ *   Visite  giorno | pagina | fonte | visite   (solo conteggi, nessun dato personale: vedi "Visite e provenienza")
  *   Collegamenti: Serate.id ← Pass/Gruppi/Attesa.serata · Serate.id ← Attività.serata · Attività.id ← Prenotazioni.attivita
  *   Archivio …: le righe delle serate passate, spostate dalla sveglia (vedi "Archivio")
  *
@@ -67,10 +68,8 @@ var CONFIG = {
   listaUsaEGetta: 'https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf',
   controlloDominio: true,
 
-  /* live: cosa prova il pubblico, sulle visuals (bbbbolla.it/live/) */
-  liveSecondiTraInvii: 30,        // ogni telefono può mandare un'emozione ogni N secondi
-  liveMaxAlMinuto: 120,           // tetto globale di invii al minuto
-  liveMemoria: 80                 // quanti invii restano in cache per lo schermo
+  /* visite del sito: tetto globale al minuto (oltre, le visite non si contano: protegge le quote di Apps Script) */
+  visiteMaxAlMinuto: 300
 };
 
 var TZ = 'Europe/Rome';
@@ -79,20 +78,20 @@ var COLONNE = {
     'promemoria', 'solleciti', 'regalo', 'pass_singolo'],
   Inviti: ['token', 'etichetta', 'serata', 'max', 'scadenza', 'attivo', 'creato'],
   Gruppi: ['id', 'serata', 'creato', 'scadenza', 'capogruppo', 'stato', 'completato', 'confermati'],
-  Pass: ['creato', 'serata', 'tipo', 'rif', 'nome', 'cognome', 'email', 'email_norm', 'chiave', 'codice', 'stato', 'confermato', 'checkin', 'newsletter', 'checkin_da'],
+  Pass: ['creato', 'serata', 'tipo', 'rif', 'nome', 'cognome', 'email', 'email_norm', 'chiave', 'codice', 'stato', 'confermato', 'checkin', 'newsletter', 'checkin_da', 'fonte'],
   Attesa: ['creato', 'serata', 'nome', 'cognome', 'email', 'email_norm', 'arrivato_da', 'newsletter', 'note'],
   Contatti: ['creato', 'email_norm', 'email', 'nome', 'cognome', 'newsletter', 'prima', 'ultima', 'serate', 'aggiornato'],
-  Live: ['creato', 'serata', 'nickname', 'colore', 'emozione', 'dispositivo'],
   // email: TRUE = la prenotazione chiede anche l'email e manda la conferma; contributo: testo libero (es. "5€") nella conferma;
   // pagamento: link per pagare il contributo (es. SumUp): la conferma dice in evidenza che il posto vale solo dopo il pagamento
   'Attività': ['id', 'serata', 'tipo', 'titolo', 'inizio', 'prenotazione', 'posti', 'max_persone', 'attivo', 'avvisa', 'link', 'email', 'contributo', 'pagamento'],
-  Prenotazioni: ['creato', 'attivita', 'nome', 'cognome', 'telefono', 'telefono_norm', 'persone', 'note', 'email']
+  Prenotazioni: ['creato', 'attivita', 'nome', 'cognome', 'telefono', 'telefono_norm', 'persone', 'note', 'email', 'fonte'],
+  Visite: ['giorno', 'pagina', 'fonte', 'visite']
 };
 var COLONNE_TESTO = ['id', 'data', 'serata', 'rif', 'chiave', 'codice', 'capogruppo', 'token', 'email', 'email_norm', 'nome', 'cognome',
   'telefono', 'telefono_norm', 'confermati', 'attivita', 'prima', 'ultima', 'inizio', 'link',
-  'orario', 'chiusura_pass', 'chiusura_gruppi', 'promemoria', 'solleciti', 'regalo', 'contributo', 'pagamento'];
+  'orario', 'chiusura_pass', 'chiusura_gruppi', 'promemoria', 'solleciti', 'regalo', 'contributo', 'pagamento', 'fonte', 'pagina', 'giorno'];
 // fogli spostati in archivio, con la colonna che dice a quale serata appartiene la riga
-var DA_ARCHIVIARE = { Pass: 'serata', Gruppi: 'serata', Attesa: 'serata', Live: 'serata' };
+var DA_ARCHIVIARE = { Pass: 'serata', Gruppi: 'serata', Attesa: 'serata' };
 // riserva se la lista online non è raggiungibile
 var DOMINI_USA_E_GETTA = ['mailinator.com', 'yopmail.com', 'yopmail.fr', 'guerrillamail.com', 'guerrillamail.info', 'sharklasers.com',
   'grr.la', '10minutemail.com', 'temp-mail.org', 'tempmail.com', 'tempmail.net', 'trashmail.com', 'getnada.com', 'dispostable.com',
@@ -133,7 +132,6 @@ function onOpen() {
     .addItem('Crea link segreto visuals (schermo e regia)', 'creaLinkVisualsDaMenu')
     .addItem('Crea link segreto dashboard (numeri)', 'creaLinkDashboardDaMenu')
     .addItem('Crea link segreto pagina di stato (backend)', 'creaLinkStatoDaMenu')
-    .addItem('Rigenera codice live (QR in sala)', 'rigeneraCodiceLiveDaMenu')
     .addItem('Imposta chiave Brevo…', 'impostaChiaveBrevoDaMenu')
     .addItem('Invia email di prova (Brevo)', 'emailProvaDaMenu')
     .addItem('Attiva sveglia automatica', 'attivaSvegliaDaMenu')
@@ -267,10 +265,10 @@ function doPost(e) {
       case 'lista_attesa': return json_(azioneListaAttesa_(d));
       case 'staff_lista': return json_(azioneStaffLista_(d));
       case 'staff_checkin': return json_(azioneStaffCheckin_(d));
-      case 'live_invia': return json_(azioneLiveInvia_(d));
       case 'live_feed': return json_(azioneLiveFeed_(d));
       case 'live_regia': return json_(azioneLiveRegia_(d));
       case 'dashboard': return json_(azioneDashboard_(d));
+      case 'visita': return json_(azioneVisita_(d));
       case 'evento_stato': return json_(azioneEventoStato_(d));
       case 'evento_prenota': return json_(azioneEventoPrenota_(d));
       // pagine dei primi eventi (workshop.html, 6nov-tavolacunzata): stesse azioni, risposta nel loro formato
@@ -302,6 +300,7 @@ function sveglia() {
   var db = carica_(['Serate', 'Pass', 'Gruppi']);
   aggiornaConfermati_(db);
   linkAttivita_();
+  salvaVisite_();
   automazioni_(db);
   backupMattinoDopo_(db);
   archivio_(db);
@@ -914,6 +913,7 @@ function registrazione_(d, fn, cognomeFacoltativo) {
   if (d.website) return errore_('modulo', 'Richiesta non valida.'); // honeypot compilato
   var p = persona_(d, cognomeFacoltativo);
   if (p.errore) return p;
+  p.fonte = fonte_(d.fonte);
   return conLock_(function () {
     if (tettoRaggiunto_()) return errore_('occupato', 'In questo momento stanno arrivando troppe registrazioni. Riprova tra un minuto.');
     var out = fn(p);
@@ -1144,7 +1144,7 @@ function azioneEventoPrenota_(d, tipo) {
     // orario di prenotazione (pagine con il campo, es. cena del 13.11): "HH:mm" nella colonna note come "ore HH:mm"
     var orario = /^\d{1,2}[:.]\d\d$/.test(String(d.orario || '').trim()) ? ('0' + String(d.orario).trim().replace('.', ':')).slice(-5) : '';
     var riga = { creato: new Date(), attivita: ev.id, nome: nome, cognome: cognome, telefono: tel.testo, telefono_norm: tel.norm,
-      persone: ev.maxPersone ? persone : '', note: orario ? 'ore ' + orario : '', email: email };
+      persone: ev.maxPersone ? persone : '', note: orario ? 'ore ' + orario : '', email: email, fonte: fonte_(d.fonte) };
     appendi_('Prenotazioni', riga);
     contaRegistrazione_();
     segnaModuloUsato_(d.modulo);
@@ -1502,7 +1502,8 @@ function nuovoPass_(db, s, p, tipo, rif, stato) {
   return {
     creato: new Date(), serata: s.id, tipo: tipo, rif: rif,
     nome: p.nome, cognome: p.cognome, email: p.email, email_norm: p.emailNorm,
-    chiave: token_(24), codice: nuovoCodice_(db), stato: stato, confermato: '', checkin: '', newsletter: p.newsletter ? 'TRUE' : 'FALSE'
+    chiave: token_(24), codice: nuovoCodice_(db), stato: stato, confermato: '', checkin: '', newsletter: p.newsletter ? 'TRUE' : 'FALSE',
+    fonte: p.fonte || ''
   };
 }
 
@@ -1707,6 +1708,36 @@ function datiDashboard_(idSerata) {
   var gruppi = contaGruppi(s.id);
   var newsletter = conta(db.Contatti, function (c) { return vero_(c.newsletter); });
 
+  // da dove arrivano pass e prenotazioni (colonna fonte, dal 07.12.2026) e visite del sito nelle due settimane prima
+  var perFonte = function (righe, peso) {
+    var c = {};
+    righe.forEach(function (r) { var f = r.fonte || 'non tracciato'; c[f] = (c[f] || 0) + (peso ? peso(r) : 1); });
+    return Object.keys(c).map(function (f) { return { fonte: f, n: c[f] }; }).sort(function (a, b) { return b.n - a.n; });
+  };
+  var prenotazioniSerata = [];
+  attivitaConPrenotazione_(db, s.id).forEach(function (ev) { prenotazioniSerata = prenotazioniSerata.concat(prenotazioniDi_(db, ev)); });
+  var dal = spostaGiorno_(s.data, -13);
+  var visiteRighe = carica_(['Visite']).Visite.filter(function (r) { return r.giorno >= dal && r.giorno <= s.data; });
+  var visiteGiorni = {};
+  for (var gv = dal; gv <= s.data; gv = spostaGiorno_(gv, 1)) visiteGiorni[gv] = 0;
+  visiteRighe.forEach(function (r) { visiteGiorni[r.giorno] += Number(r.visite) || 0; });
+  var sommaPer = function (campo) {
+    var c = {};
+    visiteRighe.forEach(function (r) { c[r[campo]] = (c[r[campo]] || 0) + (Number(r.visite) || 0); });
+    return Object.keys(c).map(function (k) { return { nome: k, n: c[k] }; }).sort(function (a, b) { return b.n - a.n; });
+  };
+  var provenienza = {
+    pass: perFonte(validi.filter(function (r) { return !esterni(r); })),
+    prenotazioni: perFonte(prenotazioniSerata, function (r) { return Number(r.persone) || 1; }),
+    visite: {
+      dal: dal,
+      totale: visiteRighe.reduce(function (a, r) { return a + (Number(r.visite) || 0); }, 0),
+      giorni: Object.keys(visiteGiorni).map(function (k) { return { giorno: k, n: visiteGiorni[k] }; }),
+      fonti: sommaPer('fonte'),
+      pagine: sommaPer('pagina')
+    }
+  };
+
   // tutte le serate, per confrontarle
   var storico = serate.slice().reverse().map(function (x) {
     var p = db.Pass.filter(function (r) { return r.serata === x.id && r.stato !== 'annullato'; });
@@ -1743,79 +1774,19 @@ function datiDashboard_(idSerata) {
     ingressi: ingressi,
     inviti: inviti,
     contatti: { totale: db.Contatti.length, newsletter: newsletter, nuovi: conta(db.Contatti, function (c) { return c.prima === s.id; }) },
+    provenienza: provenienza,
     storico: storico
   };
 }
 
 /* ============================================================
-   Live: il pubblico manda nickname, colore ed emozione alle visuals proiettate.
-   Telefono: bbbbolla.it/live/?c=<codice> (dal QR proiettato in sala).
-   Schermo (proiettore) e regia (chi gestisce le visuals): pagine live/schermo.html e live/regia.html,
-   aperte dal link segreto visuals. La regia salva le impostazioni, lo schermo le legge insieme agli invii
-   e manda indietro il suo stato (audio, tipo di visuals, coda) che la regia mostra.
-   Gli invii stanno in cache (lo schermo li legge ogni secondo e mezzo) e in archivio nel foglio Live.
-   Il codice nel QR blocca chi trova il link fuori dalla sala: rigenerarlo invalida i QR vecchi.
+   Visuals: schermo (proiettore) e regia (chi gestisce le visuals), pagine live/schermo.html e live/regia.html,
+   aperte dal link segreto visuals. La regia salva le impostazioni, lo schermo le legge e manda indietro
+   il suo stato (audio, tipo di visuals) che la regia mostra.
+   Il pubblico non invia più nulla (QR, chat ed emozioni tolti il 07.12.2026 su richiesta dell'utente: non si usavano).
    ============================================================ */
 
-function codiceLive_() {
-  var props = PropertiesService.getScriptProperties();
-  var c = props.getProperty('LIVE_CODICE');
-  if (!c) { c = token_(8); props.setProperty('LIVE_CODICE', c); }
-  return c;
-}
-
-function rigeneraCodiceLiveDaMenu() {
-  var ui = SpreadsheetApp.getUi();
-  var r = ui.alert('Codice live', 'Il QR proiettato cambia da solo al prossimo aggiornamento dello schermo; i link già aperti sui telefoni smettono di funzionare. Continuo?', ui.ButtonSet.YES_NO);
-  if (r !== ui.Button.YES) return;
-  var c = token_(8);
-  PropertiesService.getScriptProperties().setProperty('LIVE_CODICE', c);
-  ui.alert('Codice live', 'Nuovo link: ' + CONFIG.sito + '/live/?c=' + c, ui.ButtonSet.OK);
-}
-
-function azioneLiveInvia_(d) {
-  if (String(d.codice || '') !== codiceLive_()) return errore_('codice', 'Link non valido: scansiona il QR proiettato in sala.');
-  var nickname = pulisciLive_(d.nickname, 16);
-  var emozione = pulisciLive_(d.emozione, 24);
-  var colore = String(d.colore || '').toLowerCase();
-  var dispositivo = String(d.dispositivo || '').slice(0, 40);
-  if (!nickname) return errore_('nickname', 'Scegli un nickname.');
-  if (!/^[\p{L}\p{N}'’ \-]{1,24}$/u.test(emozione)) return errore_('emozione', 'Scrivi cosa provi, solo lettere e spazi.');
-  if (!/^#[0-9a-f]{6}$/.test(colore)) return errore_('colore', 'Scegli un colore.');
-  if (volgare_(nickname)) return errore_('nickname', 'Questo nickname non può andare sul muro. Prova con un altro.');
-  if (volgare_(emozione)) return errore_('emozione', 'Questo testo non può andare sul muro. Prova con altre parole.');
-
-  var cache = CacheService.getScriptCache();
-  var kDisp = 'live:disp:' + dispositivo;
-  if (dispositivo && cache.get(kDisp)) return errore_('attendi', 'La tua emozione è appena partita: aspetta qualche secondo prima di mandarne un\'altra.');
-  var kMin = 'live:min:' + Math.floor(Date.now() / 60000);
-  if (Number(cache.get(kMin) || 0) >= CONFIG.liveMaxAlMinuto) return errore_('attendi', 'Troppi invii tutti insieme: riprova tra un minuto.');
-
-  var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    var feed = leggiFeedLive_();
-    var voce = { id: feed.ultimo + 1, nickname: nickname, colore: colore, emozione: emozione, t: Date.now() };
-    feed.ultimo = voce.id;
-    feed.voci.push(voce);
-    if (feed.voci.length > CONFIG.liveMemoria) feed.voci = feed.voci.slice(-CONFIG.liveMemoria);
-    cache.put('live:feed', JSON.stringify(feed), 21600);
-    cache.put(kMin, String(Number(cache.get(kMin) || 0) + 1), 120);
-    if (dispositivo) cache.put(kDisp, '1', CONFIG.liveSecondiTraInvii);
-  } finally {
-    lock.releaseLock();
-  }
-  try {
-    if (!SpreadsheetApp.getActive().getSheetByName('Live')) setup();
-    appendi_('Live', { creato: new Date(), serata: String(d.serata || ''), nickname: nickname, colore: colore, emozione: emozione, dispositivo: dispositivo });
-  } catch (err) {
-    console.error('Archivio live non riuscito: ' + err);
-  }
-  return { ok: true, attesa: CONFIG.liveSecondiTraInvii };
-}
-
-// Lo schermo chiede gli invii arrivati dopo l'ultimo che ha già (dopo = id) e manda il suo stato per la regia.
-// Se la cache si è svuotata gli id ripartono: "ultimo" più basso di "dopo" dice allo schermo di ricominciare.
+// Lo schermo chiede le impostazioni della regia e manda il suo stato.
 function azioneLiveFeed_(d) {
   var e = controllaAccesso_('visuals', d.accesso);
   if (e) return e;
@@ -1823,18 +1794,10 @@ function azioneLiveFeed_(d) {
     var stato = JSON.stringify(d.stato);
     if (stato.length < 8000) CacheService.getScriptCache().put('live:schermo', JSON.stringify({ t: Date.now(), stato: d.stato }), 120);
   }
-  var feed = leggiFeedLive_();
-  var dopo = Number(d.dopo) || 0;
-  return {
-    ok: true,
-    codice: codiceLive_(),
-    ultimo: feed.ultimo,
-    voci: feed.voci.filter(function (v) { return v.id > dopo; }),
-    regia: leggiRegia_()
-  };
+  return { ok: true, regia: leggiRegia_() };
 }
 
-// Regia: legge tutto (impostazioni, stato dello schermo, ultimi invii) e, se manda "regia", la salva.
+// Regia: legge impostazioni e stato dello schermo e, se manda "regia", la salva.
 // Vince la versione più recente (rev = ora in cui la regia l'ha cambiata).
 function azioneLiveRegia_(d) {
   var e = controllaAccesso_('visuals', d.accesso);
@@ -1859,9 +1822,7 @@ function azioneLiveRegia_(d) {
     ok: true,
     regia: leggiRegia_(),
     schermo: schermo ? JSON.parse(schermo) : null,
-    ora: Date.now(),
-    codice: codiceLive_(),
-    voci: leggiFeedLive_().voci.slice(-40)
+    ora: Date.now()
   };
 }
 
@@ -1870,38 +1831,83 @@ function leggiRegia_() {
   return testo ? JSON.parse(testo) : null;
 }
 
-function leggiFeedLive_() {
-  var testo = CacheService.getScriptCache().get('live:feed');
-  return testo ? JSON.parse(testo) : { ultimo: 0, voci: [] };
+/* ============================================================
+   Visite e provenienza (richiesta dell'utente, 07.12.2026: "sapere da dove arriva ogni pass")
+   - Ogni pagina pubblica del sito manda una volta per scheda l'azione "visita" con pagina e fonte.
+     Fonte = parametro ?da= del link (bio, storia, sponsorizzata, newsletter…) oppure, senza parametro,
+     l'app o il sito da cui si arriva (instagram, facebook, google, altro-sito) o "diretto".
+   - Niente cookie, niente IP, niente dati personali: solo il conteggio per giorno, pagina e fonte.
+     I conteggi stanno in cache e la sveglia li somma ogni 5 minuti nel foglio Visite.
+   - La stessa fonte va con il modulo: colonna "fonte" nei fogli Pass e Prenotazioni.
+   ============================================================ */
+
+function fonte_(v) {
+  return String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
 }
 
-function pulisciLive_(v, max) {
-  return String(v || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
+function azioneVisita_(d) {
+  var pagina = String(d.pagina || '').toLowerCase().replace(/[^a-z0-9:_.-]/g, '').slice(0, 60);
+  if (!pagina) return errore_('dati', 'Pagina mancante.');
+  var fonte = fonte_(d.fonte) || 'diretto';
+  var cache = CacheService.getScriptCache();
+  // lock dell'utente proprietario: separato da quello dello script, una visita non rallenta mai un pass
+  var lock = LockService.getUserLock();
+  if (!lock.tryLock(3000)) return { ok: true };
+  try {
+    var kMin = 'visite:min:' + Math.floor(Date.now() / 60000);
+    var n = Number(cache.get(kMin) || 0);
+    if (n >= CONFIG.visiteMaxAlMinuto) return { ok: true };
+    cache.put(kMin, String(n + 1), 120);
+    var buf = JSON.parse(cache.get('visite:buffer') || '{}');
+    var k = oggi_() + '|' + pagina + '|' + fonte;
+    buf[k] = (buf[k] || 0) + 1;
+    cache.put('visite:buffer', JSON.stringify(buf), 21600);
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
 }
 
-// Filtro essenziale per un muro pubblico: confronta il testo senza accenti, simboli e lettere ripetute
-// ("c4zz000" = "cazo"), così le varianti più comuni non passano.
-// Radici lunghe: bloccate anche dentro altre parole. Corte: solo se sono la parola intera ("nazi" sì, "nazione" no).
-var PAROLE_VIETATE = ['cazo', 'minchi', 'figa', 'troia', 'puttan', 'zoccol', 'bagasc', 'stronz', 'vafancul', 'fancul',
-  'culatton', 'ricchion', 'frocio', 'froci', 'negr', 'terron', 'coglion', 'merd', 'porcodi', 'diocan', 'dioporc',
-  'porcamadon', 'bastard', 'sucami', 'pompin', 'scopat', 'fuck', 'shit', 'bitch', 'cunt', 'pussy', 'nigg', 'whore',
-  'slut', 'stupr', 'hitler', 'mussolin', 'sieg', 'jihad', 'pedof', 'porn', 'sesso', 'tette', 'uccid', 'ammazz'];
-var PAROLE_CORTE_VIETATE = ['caz', 'sega', 'duce', 'culo', 'fag', 'anal', 'sex', 'fica', 'dick', 'cock', 'kill', 'nazi',
-  'isis', 'rape', 'pirla', 'mign', 'pota'];
-var PAROLE_AMMESSE = ['negroni'];
-
-function volgare_(testo) {
-  var s = String(testo).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/[0@4]/g, function (c) { return c === '4' || c === '@' ? 'a' : 'o'; })
-    .replace(/1|!/g, 'i').replace(/3/g, 'e').replace(/5|\$/g, 's').replace(/7/g, 't')
-    .replace(/[^a-z]/g, '').replace(/(.)\1+/g, '$1');
-  var corte = PAROLE_CORTE_VIETATE.map(function (p) { return p.replace(/(.)\1+/g, '$1'); });
-  if (PAROLE_AMMESSE.indexOf(s) >= 0) return false;
-  if (corte.indexOf(s) >= 0) return true;
-  return PAROLE_VIETATE.some(function (p) {
-    p = p.replace(/(.)\1+/g, '$1');
-    return p.length >= 4 && s.indexOf(p) >= 0;
-  });
+// Dalla sveglia: somma nel foglio Visite i conteggi arrivati dall'ultimo giro. Se il foglio non si scrive,
+// i conteggi tornano in cache e si riprova al giro dopo.
+function salvaVisite_() {
+  var cache = CacheService.getScriptCache();
+  if (!cache.get('visite:buffer')) return;
+  var lock = LockService.getUserLock();
+  if (!lock.tryLock(5000)) return;
+  var buf;
+  try {
+    buf = JSON.parse(cache.get('visite:buffer') || '{}');
+    cache.remove('visite:buffer');
+  } finally {
+    lock.releaseLock();
+  }
+  var chiavi = Object.keys(buf);
+  if (!chiavi.length) return;
+  try {
+    var indice = {};
+    carica_(['Visite']).Visite.forEach(function (r) { indice[r.giorno + '|' + r.pagina + '|' + r.fonte] = r; });
+    chiavi.forEach(function (k) {
+      var r = indice[k];
+      if (r) aggiorna_(null, r, { visite: (Number(r.visite) || 0) + buf[k] });
+      else {
+        var p = k.split('|');
+        appendi_('Visite', { giorno: p[0], pagina: p[1], fonte: p[2], visite: buf[k] });
+      }
+      delete buf[k];
+    });
+  } catch (err) {
+    console.error('Visite non salvate: ' + err);
+    if (!Object.keys(buf).length) return;
+    if (!lock.tryLock(5000)) return;
+    try {
+      var nuovo = JSON.parse(cache.get('visite:buffer') || '{}');
+      Object.keys(buf).forEach(function (k) { nuovo[k] = (nuovo[k] || 0) + buf[k]; });
+      cache.put('visite:buffer', JSON.stringify(nuovo), 21600);
+    } finally {
+      lock.releaseLock();
+    }
+  }
 }
 
 /* ============================================================
@@ -3357,7 +3363,7 @@ function orariSerata_(s, testo) {
 /* ============================================================
    Archivio
    CONFIG.giorniPrimaArchivio giorni dopo la serata, di notte, la sveglia sposta le sue righe dai fogli Pass, Gruppi,
-   Attesa e Live nei fogli "Archivio Pass", "Archivio Gruppi"… (stesse colonne, nello stesso file), e le prenotazioni
+   e Attesa nei fogli "Archivio Pass", "Archivio Gruppi"… (stesse colonne, nello stesso file), e le prenotazioni
    delle sue attività in "Archivio Prenotazioni". Le righe del foglio Attività restano. Così i fogli che il sito legge a ogni richiesta
    restano piccoli. Per cercare qualcuno di una serata passata: fogli Archivio. Il link personale di un pass
    archiviato risponde "Link non valido". Esito nella pagina di stato.
@@ -3421,10 +3427,8 @@ function archiviaSerata_(s) {
   try {
     Object.keys(DA_ARCHIVIARE).forEach(function (nome) {
       var col = DA_ARCHIVIARE[nome];
-      var dopo = fineSerata_(s).getTime() + 864e5;
       var n = sposta_(nome, function (r) {
-        // invii live senza serata: per data
-        return r[col] === s.id || (nome === 'Live' && !r[col] && data_(r.creato).getTime() < dopo);
+        return r[col] === s.id;
       });
       if (n) conti.push(nome + ' ' + n);
     });

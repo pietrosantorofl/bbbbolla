@@ -41,12 +41,10 @@ Si entra solo da un **link segreto**, niente PIN.
 
 Prova senza toccare i dati veri: `staff.html?demo` (entra da sola).
 
-## Live: cosa prova il pubblico, nelle visuals
+## Visuals
 
-Il pubblico inquadra il QR proiettato, sceglie nickname e colore e scrive cosa prova (testo libero, massimo 24 caratteri).
-L'invio scorre nella mini chat sul muro e sparisce dopo 10 secondi; il testo appare grande nel colore scelto, poi si scioglie
-dentro le visuals. Per una ventina di secondi il testo cambia anche il carattere del flusso: parole come gioia, amore,
-calma, euforia, malinconia… hanno un carattere proprio; qualunque altro testo ne riceve uno ricavato dalle sue lettere.
+Visuals proiettate che seguono la musica in sala. Il pubblico non interagisce: QR, chat ed emozioni del pubblico
+sono stati tolti il 07.12.2026 (non si usavano); `bbbbolla.it/live/` ora rimanda alla home.
 
 - **Link segreto visuals**: nel foglio, menu **bolla® → Crea link segreto visuals**. Dà due link con lo stesso segreto:
   `…/live/schermo.html#k=…` e `…/live/regia.html#k=…`. Crearne uno nuovo disattiva i vecchi.
@@ -54,19 +52,31 @@ calma, euforia, malinconia… hanno un carattere proprio; qualunque altro testo 
   (meglio ancora un ingresso audio dal mixer). Sullo schermo non compare nessun pannello: solo `F` schermo intero e
   `H` pannello audio. Senza microfono gira un suono simulato.
 - **Regia** (laptop o telefono di chi gestisce le visuals, anche lo stesso computer in un'altra finestra): tipo di visuals
-  e giro automatico, velocità, sensibilità ai bassi (da 0 = ignorati a ×4), ingresso audio dello schermo, posizione di QR
-  e chat (si trascinano sulla mappa) e se mostrarli, "Pulisci il campo", "Invio di prova", e la lista degli invii con
-  **Nascondi** per toglierli subito dal muro e dalla chat. Mostra se lo schermo è collegato e i livelli del suono.
-  Dallo stesso computer i cambi arrivano subito; da un altro dispositivo in 2-3 secondi.
-- **Telefono del pubblico**: il QR porta a `bbbbolla.it/live/?c=<codice>`. Senza codice valido la pagina non invia nulla.
-  Per invalidare i QR vecchi: menu **bolla® → Rigenera codice live** (lo schermo mostra il nuovo QR da solo).
+  e giro automatico, velocità, sensibilità ai bassi (da 0 = ignorati a ×4), ingresso audio dello schermo, "Pulisci il campo".
+  Mostra se lo schermo è collegato e i livelli del suono. Dallo stesso computer i cambi arrivano subito; da un altro
+  dispositivo in 2-3 secondi.
 - **Musica**: il movimento è lento; volume, medi, alti e timbro decidono velocità, forma e colore. I bassi toccano appena lo sfondo
   (alzando la sensibilità dalla regia contano di più: lo sfondo si accende e il campo respira sui colpi).
-- **Carattere**: testi sul muro e chat usano Modak (Google Fonts), il più vicino al logo; senza internet si torna a Helvetica.
-- **Filtro**: nickname e testi volgari vengono respinti dal server; ogni telefono può mandare un testo ogni 30 secondi
-  (`liveSecondiTraInvii` in Code.gs). Tutto finisce anche nel foglio **Live**.
+- **Mappatura**: `live/mappatura.html`, le visuals solo dentro i cerchi bianchi della parete (maschera regolabile, si salva nel browser).
 
-Prova senza toccare i dati veri, nello stesso browser: `live/schermo.html?demo`, `live/regia.html?demo` e `live/?demo` in tre schede.
+Prova senza toccare i dati veri, nello stesso browser: `live/schermo.html?demo` e `live/regia.html?demo` in due schede.
+
+## Visite e provenienza dei pass
+
+Ogni pagina pubblica conta una visita per scheda (js/visite.js, azione `visita`): solo giorno, pagina e fonte, senza cookie
+né IP. La sveglia somma i conteggi ogni 5 minuti nel foglio **Visite**. La stessa fonte finisce nella colonna `fonte`
+dei fogli Pass e Prenotazioni. Nella dashboard: sezione **Da dove arrivano**.
+
+Fonte = parametro `?da=` del link, oppure l'app o il sito di provenienza (instagram, facebook, google, whatsapp, altro-sito)
+o `diretto`. Link da usare:
+
+| Dove | Link |
+|---|---|
+| Bio Instagram | `https://bbbbolla.it/?da=bio` |
+| Sticker link nelle storie | `https://bbbbolla.it/?da=storia` |
+| Sponsorizzate Meta | `https://bbbbolla.it/?da=sponsorizzata` (workshop: `prenota.html?e=<id>&da=sponsorizzata`) |
+| Newsletter | `https://bbbbolla.it/?da=newsletter` |
+| WhatsApp, locandine con QR, altro | `?da=whatsapp`, `?da=locandina`… (lettere, numeri, `-` e `_`, max 32) |
 
 ## Protezioni
 
@@ -179,7 +189,7 @@ Ricarica il foglio dopo il setup: compare il menu **bolla®**.
   Sul sito: voce in `attivita` dentro `js/config.js` con lo stesso `id` (testi, locandina, `bottone`, eventuale `pagina`)
   e `attivita: "<id>"` nella voce della line-up: il bottone di prenotazione compare da solo.
   `max_persone` vuoto = una persona, il modulo non chiede quante. Il recap e la dashboard contano le prenotazioni per attività.
-- **Archivio**: due giorni dopo la serata, di notte (3-6), la sveglia sposta le sue righe da Pass, Gruppi, Attesa, Live
+- **Archivio**: due giorni dopo la serata, di notte (3-6), la sveglia sposta le sue righe da Pass, Gruppi, Attesa
   e le prenotazioni delle sue attività nei fogli **Archivio …** dello stesso file. I fogli che il sito legge restano piccoli
   e veloci anche dopo un anno di serate. Per cercare qualcuno di una serata passata: fogli Archivio.
 - **Contatti**: foglio **Contatti**, una riga per persona (email verificata): prima e ultima serata, quante serate.

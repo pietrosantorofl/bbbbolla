@@ -91,7 +91,10 @@
         db.mail.unshift({ a: a, oggetto: oggetto, html: locale(opt.htmlBody), qr: !!(opt.inlineImages && opt.inlineImages.qr), quando: new Date().toISOString() });
       }
     },
-    LockService: { getScriptLock: function () { return { tryLock: function () { return true; }, releaseLock: function () {} }; } },
+    LockService: {
+      getScriptLock: function () { return { tryLock: function () { return true; }, releaseLock: function () {} }; },
+      getUserLock: function () { return { tryLock: function () { return true; }, releaseLock: function () {} }; }
+    },
     CacheService: {
       getScriptCache: function () {
         return {

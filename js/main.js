@@ -339,7 +339,8 @@
 
   /* ---------- API (Apps Script, o demo nel browser) ---------- */
   function api(action, dati) {
-    var body = Object.assign({ action: action, serata: serata.id }, dati || {});
+    // fonte: da dove arriva chi chiede il pass (js/visite.js)
+    var body = Object.assign({ action: action, serata: serata.id, fonte: window.BOLLA_FONTE || "" }, dati || {});
     if (DEMO) return window.BOLLA_DEMO.call(body);
     // text/plain evita il preflight CORS, che Apps Script non gestisce
     return fetch(C.apiUrl, {

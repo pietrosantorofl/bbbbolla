@@ -205,6 +205,25 @@
     if (!d.inviti.length) bi.appendChild(el("div", "vuoto", "Nessun pass da link invito."));
     d.inviti.forEach(function (x) { riga(bi, x.nome, x.pass); });
 
+    // provenienza (colonna fonte dal 07.12.2026: i pass di prima risultano "non tracciato")
+    var pv = d.provenienza;
+    ruolo("visite-sub").textContent = pv ? "Visite al sito dal " + dataCorta(pv.visite.dal) + " al giorno della serata: " + pv.visite.totale +
+      ". Fonte = parametro ?da= del link (bio, storia, sponsorizzata, newsletter…) oppure l'app da cui si arriva." : "";
+    if (pv) {
+      barre(ruolo("visite"), pv.visite.giorni.map(function (x) {
+        var dd = giorno(x.giorno);
+        return { etichetta: GIORNI[dd.getDay()] + " " + dd.getDate(), titolo: dataLunga(x.giorno), valori: [x.n] };
+      }), [{ nome: "Visite", col: "--s1" }], "");
+      [["fonti-pass", pv.pass, "fonte", "Nessun pass."], ["fonti-pren", pv.prenotazioni, "fonte", "Nessuna prenotazione."],
+        ["fonti-visite", pv.visite.fonti, "nome", "Nessuna visita contata."], ["pagine", pv.visite.pagine, "nome", "Nessuna visita contata."]].forEach(function (x) {
+        var box = ruolo(x[0]);
+        box.textContent = "";
+        var tot = x[1].reduce(function (a, r) { return a + r.n; }, 0);
+        if (!x[1].length) box.appendChild(el("div", "vuoto", x[3]));
+        x[1].forEach(function (r) { riga(box, r[x[2]], r.n + " · " + perc(r.n, tot) + "%"); });
+      });
+    }
+
     // contatti
     var bc = ruolo("contatti");
     bc.textContent = "";
@@ -353,6 +372,14 @@
       ingressi: [{ ora: "20:00", n: 6 }, { ora: "20:15", n: 9 }, { ora: "20:30", n: 4 }, { ora: "20:45", n: 3 }, { ora: "21:00", n: 7 }, { ora: "21:15", n: 9 }],
       inviti: [{ nome: "Artisti", pass: 12 }, { nome: "Amici di Marco", pass: 9 }, { nome: "QR di un'altra biglietteria", pass: 4 }],
       contatti: { totale: 251, newsletter: 247, nuovi: 118 },
+      provenienza: {
+        pass: [{ fonte: "bio", n: 61 }, { fonte: "instagram", n: 34 }, { fonte: "sponsorizzata", n: 22 }, { fonte: "diretto", n: 15 }, { fonte: "non tracciato", n: 10 }],
+        prenotazioni: [{ fonte: "sponsorizzata", n: 19 }, { fonte: "bio", n: 8 }],
+        visite: { dal: "2026-10-24", totale: 1240,
+          giorni: [80, 64, 51, 70, 92, 85, 120, 66, 58, 74, 88, 101, 140, 151].map(function (n, i) { var g = new Date(2026, 9, 24 + i); return { giorno: g.getFullYear() + "-" + pad(g.getMonth() + 1) + "-" + pad(g.getDate()), n: n }; }),
+          fonti: [{ nome: "bio", n: 520 }, { nome: "sponsorizzata", n: 390 }, { nome: "instagram", n: 180 }, { nome: "diretto", n: 150 }],
+          pagine: [{ nome: "home", n: 900 }, { nome: "prenota:samba", n: 240 }, { nome: "vibes", n: 100 }] }
+      },
       storico: [
         { id: "2026-10-30", data: "2026-10-30", titolo: "Cumbia, Selva Cosmica", validi: 184, entrati: 55, gruppi: 40, prenotati: 18, nuoviContatti: 126 },
         { id: "2026-11-06", data: "2026-11-06", titolo: "Tavola Cunzata", validi: 142, entrati: 38, gruppi: 39, prenotati: 60, nuoviContatti: 118 },

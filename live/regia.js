@@ -1,5 +1,5 @@
 /* bolla® live — regia delle visuals (live/regia.html, aperta dal link segreto visuals).
-   Cambia tipo, velocità, bassi, ingresso audio, posizione di QR e chat, nasconde gli invii:
+   Cambia tipo, velocità, bassi e ingresso audio, pulisce il campo:
    sullo schermo proiettato non compare nessun pannello. Le impostazioni vanno al server (e, se lo schermo
    è aperto nello stesso computer, anche subito via BroadcastChannel); lo schermo rimanda il suo stato. */
 (function () {
@@ -18,7 +18,6 @@
 
   var regia = L.regiaIniziale();
   var schermo = null;        // { t: quando è arrivato (ora locale), stato }
-  var voci = [];
 
   /* ---------- invio delle modifiche ---------- */
   var tInvio = 0;
@@ -46,7 +45,6 @@
       if (r.regia && r.regia.rev > regia.rev) regia = Object.assign(L.regiaIniziale(), r.regia);
       // lo stato dallo schermo vale se è recente rispetto all'ora del server
       if (r.schermo && r.ora - r.schermo.t < FRESCO && (!schermo || Date.now() - schermo.t > 1500)) schermo = { t: Date.now() - (r.ora - r.schermo.t), stato: r.schermo.stato };
-      voci = r.voci || [];
       disegna();
     }).catch(function () { /* rete assente: riprova al prossimo giro */ });
   }
@@ -77,56 +75,9 @@
   $("auto").addEventListener("change", function () { var v = this.checked; cambia(function (r) { r.auto = v; }); });
   $("velocita").addEventListener("input", function () { var v = +this.value; cambia(function (r) { r.velocita = v; }); });
   $("bassi").addEventListener("input", function () { var v = +this.value; cambia(function (r) { r.bassi = v; }); });
-  $("mostraQr").addEventListener("change", function () { var v = this.checked; cambia(function (r) { r.qr.visibile = v; }); });
-  $("mostraChat").addEventListener("change", function () { var v = this.checked; cambia(function (r) { r.chat.visibile = v; }); });
   $("ingresso").addEventListener("change", function () { var v = this.value; cambia(function (r) { r.audioId = v; }); });
   $("pulisci").addEventListener("click", function () { comando("pulisci"); });
-  $("prova").addEventListener("click", function () { comando("prova"); });
   $("esci").addEventListener("click", function () { L.dimentica(); location.reload(); });
-
-  /* ---------- mappa dello schermo: stesse proporzioni e margini dello schermo vero ---------- */
-  function misureSchermo() {
-    var s = schermo && schermo.stato;
-    return { w: (s && s.larghezza) || 1920, h: (s && s.altezza) || 1080 };
-  }
-  // dimensioni dei blocchi in frazioni dello schermo (vedi gli stili di schermo.html)
-  function geometria(chi) {
-    var m = misureSchermo();
-    var bw = chi === "qr" ? .174 * m.h / m.w : Math.min(.32 * m.w, 460) / m.w;
-    var bh = chi === "qr" ? .174 : .4;
-    return { bw: bw, bh: bh, mx: .024, my: .024 * m.w / m.h };
-  }
-  function posizionaBlocco(chi) {
-    var el = $(chi === "qr" ? "bloccoQr" : "bloccoChat"), g = geometria(chi), pos = regia[chi];
-    el.style.width = (g.bw * 100) + "%";
-    el.style.height = (g.bh * 100) + "%";
-    el.style.left = ((g.mx + clamp(pos.x, 0, 1) * (1 - g.bw - 2 * g.mx)) * 100) + "%";
-    el.style.top = ((g.my + clamp(pos.y, 0, 1) * (1 - g.bh - 2 * g.my)) * 100) + "%";
-    el.classList.toggle("spento", !pos.visibile);
-  }
-  function trascinabile(chi) {
-    var el = $(chi === "qr" ? "bloccoQr" : "bloccoChat"), da = null;
-    el.addEventListener("pointerdown", function (e) {
-      var r = el.getBoundingClientRect();
-      da = { x: e.clientX - r.left, y: e.clientY - r.top };
-      el.classList.add("trascina"); el.setPointerCapture(e.pointerId);
-    });
-    el.addEventListener("pointermove", function (e) {
-      if (!da) return;
-      var mappa = $("mappa").getBoundingClientRect(), g = geometria(chi);
-      var fx = (e.clientX - da.x - mappa.left) / mappa.width, fy = (e.clientY - da.y - mappa.top) / mappa.height;
-      regia[chi].x = clamp((fx - g.mx) / (1 - g.bw - 2 * g.mx), 0, 1);
-      regia[chi].y = clamp((fy - g.my) / (1 - g.bh - 2 * g.my), 0, 1);
-      posizionaBlocco(chi);
-    });
-    el.addEventListener("pointerup", function () {
-      if (!da) return;
-      da = null; el.classList.remove("trascina");
-      cambia(function () {});
-    });
-  }
-  trascinabile("qr");
-  trascinabile("chat");
 
   /* ---------- disegno ---------- */
   var MISURE = [["level", "volume"], ["mid", "medi"], ["high", "alti"], ["bass", "bassi"]];
@@ -138,9 +89,8 @@
   });
 
   function formatta(n) { return "×" + (Math.round(n * 100) / 100); }
-  function ora(t) { var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
 
-  var inviiDisegnati = "", ingressiDisegnati = "";
+  var ingressiDisegnati = "";
   function disegna() {
     var s = schermo && Date.now() - schermo.t < FRESCO ? schermo.stato : null;
 
@@ -156,8 +106,6 @@
     if (document.activeElement !== $("bassi")) $("bassi").value = regia.bassi;
     $("velocitaValore").textContent = formatta(regia.velocita);
     $("bassiValore").textContent = regia.bassi ? formatta(regia.bassi) : "ignorati";
-    $("mostraQr").checked = !!regia.qr.visibile;
-    $("mostraChat").checked = !!regia.chat.visibile;
 
     MISURE.forEach(function (m) { $("misura-" + m[0]).style.width = (s && s.audio ? clamp(s.audio[m[0]] || 0, 0, 1) * 100 : 0) + "%"; });
 
@@ -169,40 +117,6 @@
       sel.length = 1;
       ingressi.forEach(function (d) { var o = document.createElement("option"); o.value = d.id; o.textContent = d.nome || "Ingresso audio"; sel.appendChild(o); });
       sel.value = regia.audioId || "";
-    }
-
-    var m = misureSchermo();
-    $("mappa").style.aspectRatio = m.w + " / " + m.h;
-    if (!document.querySelector(".blocco.trascina")) { posizionaBlocco("qr"); posizionaBlocco("chat"); }
-
-    var nascoste = regia.nascoste || [];
-    var chiaveInvii = voci.map(function (v) { return v.id; }).join() + "|" + nascoste.join();
-    if (chiaveInvii !== inviiDisegnati) {
-      inviiDisegnati = chiaveInvii;
-      var lista = $("invii");
-      lista.textContent = "";
-      voci.slice().reverse().forEach(function (v) {
-        var nascosto = nascoste.indexOf(v.id) >= 0;
-        var li = document.createElement("li");
-        li.className = nascosto ? "nascosto" : "";
-        var punto = document.createElement("i"); punto.style.background = v.colore; li.appendChild(punto);
-        var testo = document.createElement("span"); testo.className = "testo";
-        var b = document.createElement("b"); b.textContent = v.nickname; testo.appendChild(b);
-        testo.appendChild(document.createTextNode(" " + v.emozione));
-        var t = document.createElement("small"); t.textContent = ora(v.t); testo.appendChild(t);
-        li.appendChild(testo);
-        var btn = document.createElement("button");
-        btn.type = "button"; btn.className = "bottone bottone--piccolo";
-        btn.textContent = nascosto ? "Mostra" : "Nascondi";
-        btn.addEventListener("click", function () {
-          cambia(function (r) {
-            r.nascoste = nascosto ? r.nascoste.filter(function (id) { return id !== v.id; }) : r.nascoste.concat(v.id).slice(-200);
-          });
-        });
-        li.appendChild(btn);
-        lista.appendChild(li);
-      });
-      $("nessunInvio").hidden = voci.length > 0;
     }
   }
 
