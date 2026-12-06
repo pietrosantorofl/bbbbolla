@@ -355,6 +355,29 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // Drum Circle con Romina Adorno Pincha, 11.12 alle 19:00 al MONO (richiesta dell'utente, 06.12):
+    // pagina prenota.html?e=drumcircle-2026-12-11 (link scritto dalla sveglia), 30 posti, una persona per prenotazione,
+    // email obbligatoria con conferma, contributo 8€ via PayPal (indirizzo ancora segnaposto XXX: si cambia nella colonna
+    // pagamento, scrivendo "paypal:<indirizzo>"), prenotazioni fino alle 19:00 dell'11.12, avviso a Pietro e a Romina.
+    { id: 'drumcircle-2026-12-11', fai: function () {
+      assicuraColonne_(FOGLIO_ATTIVITA);
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var campi = { serata: '2026-12-11', tipo: 'workshop', titolo: 'Drum Circle con Romina Adorno Pincha', inizio: "'19:00",
+        prenotazione: true, posti: 30, max_persone: '', attivo: 'TRUE', avvisa: 'pietrosantoro90@gmail.com, romina.pincha9@gmail.com',
+        email: true, contributo: '8€', pagamento: 'paypal:XXX' };
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'drumcircle-2026-12-11');
+      if (e) aggiorna_(db[FOGLIO_ATTIVITA], e, campi);
+      else appendi_(FOGLIO_ATTIVITA, Object.assign({ id: 'drumcircle-2026-12-11' }, campi));
+    } },
+    // conferma di prova del Drum Circle con il riquadro PayPal, solo a Pietro (06.12). Esito in DRUMCIRCLE_PROVA_ESITO.
+    { id: 'drumcircle-2026-12-11-prova', fai: function () {
+      var db = carica_(['Serate', FOGLIO_ATTIVITA]);
+      var ev = evento_(db, 'drumcircle-2026-12-11');
+      if (!ev || !ev.paypal) throw new Error('attività drumcircle-2026-12-11 senza indirizzo PayPal nel foglio');
+      var canale = emailConfermaAttivita_(ev, { nome: 'Pietro', cognome: 'Prova', telefono: '+39 333 123 4567', email: 'pietrosantoro90@gmail.com', persone: '' },
+        serata_(db, ev.serata), { prefisso: '[Prova] ' });
+      props.setProperty('DRUMCIRCLE_PROVA_ESITO', new Date().toISOString().slice(0, 16) + ' contributo ' + ev.contributo + ' ' + canale);
+    } },
     // 81 QR di un'altra biglietteria per la serata del 4.12 (richiesta dell'utente, 04.12), sotto lock come il 27.11:
     // pass su invito confermati, rif 'qr-esterni', contano nella capienza. Esito: "QR esterni" nella pagina di stato.
     { id: 'qr-esterni-2026-12-04', fai: function () {
@@ -1015,6 +1038,8 @@ function evento_(db, id, tipo) {
     maxPersone: Number(e.max_persone) || 0, prenotabile: vero_(e.prenotazione), attivo: e.attivo === '' || vero_(e.attivo),
     chiediEmail: vero_(e.email), contributo: contributo_(e.contributo),
     pagamento: /^https:\/\/\S+$/.test(String(e.pagamento || '').trim()) ? String(e.pagamento).trim() : '',
+    // "paypal:<indirizzo>" nella colonna pagamento: la conferma chiede di pagare con PayPal a quell'indirizzo (Drum Circle 11.12)
+    paypal: /^paypal:\s*\S+/i.test(String(e.pagamento || '').trim()) ? String(e.pagamento).trim().replace(/^paypal:\s*/i, '') : '',
     avvisa: String(e.avvisa || '').split(/[\s,;]+/).filter(function (x) { return x.indexOf('@') > 0; }) };
 }
 
@@ -1177,6 +1202,8 @@ function orarioPrenotazione_(r) {
 // li contatteremo per il pagamento, richiesta dell'utente 22.11), e come disdire.
 // Con il link di pagamento (colonna pagamento, es. workshop manga 11.12, richiesta dell'utente 03.12): riquadro in evidenza
 // in cima, "la prenotazione è effettiva solo dopo il pagamento", con il bottone per pagare; oggetto "Prenotazione ricevuta".
+// Con "paypal:<indirizzo>" (Drum Circle 11.12, richiesta dell'utente 06.12): stesso riquadro, ma con l'indirizzo PayPal
+// a cui mandare il contributo (causale nome e cognome) al posto del bottone.
 // o.prefisso: '[Prova] ' per le prove
 function emailConfermaAttivita_(ev, r, s, o) {
   o = o || {};
@@ -1194,7 +1221,9 @@ function emailConfermaAttivita_(ev, r, s, o) {
       return '<tr><td style="padding:8px 0;border-top:1px solid #d6d3ce;width:100px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#5f5b56">' + x[0] + '</td>' +
         '<td style="padding:8px 0;border-top:1px solid #d6d3ce">' + esc_(String(x[1])) + '</td></tr>';
     }).join('') + '</table>';
-  var paga = ev.pagamento;
+  var link = ev.pagamento, paypal = ev.paypal;
+  var paga = link || paypal;
+  var causale = String(r.nome || '') + ' ' + String(r.cognome || '');
   var avvisoPaga = 'La prenotazione è effettiva solo dopo il pagamento' + (ev.contributo ? ' del contributo di ' + ev.contributo : '') + '.';
   var riquadroPaga = !paga ? '' :
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr>' +
@@ -1202,9 +1231,13 @@ function emailConfermaAttivita_(ev, r, s, o) {
     '<p style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e5249a">&#9888; Attenzione</p>' +
     '<p style="margin:0 0 16px;font-size:20px;line-height:1.3;font-weight:700;color:#121212">' + esc_(avvisoPaga) + '</p>' +
     '<p style="margin:0 0 16px;font-size:15px;line-height:1.5;color:#121212">Finché non completi il pagamento il posto non è garantito.</p>' +
-    bottone_(esc_(paga), 'Paga ora' + (ev.contributo ? ' ' + esc_(ev.contributo) : '')) +
-    '<p style="margin:8px 0 0;font-size:12px;line-height:1.4;color:#5f5b56;text-align:center;word-break:break-all">' +
-    '<a href="' + esc_(paga) + '" style="color:#5f5b56">' + esc_(paga) + '</a></p>' +
+    (link ? bottone_(esc_(link), 'Paga ora' + (ev.contributo ? ' ' + esc_(ev.contributo) : '')) +
+      '<p style="margin:8px 0 0;font-size:12px;line-height:1.4;color:#5f5b56;text-align:center;word-break:break-all">' +
+      '<a href="' + esc_(link) + '" style="color:#5f5b56">' + esc_(link) + '</a></p>'
+    : '<p style="margin:0 0 6px;font-size:15px;line-height:1.5;color:#121212">Invia ' + (ev.contributo ? '<strong>' + esc_(ev.contributo) + '</strong> ' : 'il contributo ') +
+      'con PayPal all\'indirizzo:</p>' +
+      '<p style="margin:0 0 12px;font-size:20px;line-height:1.3;font-weight:700;color:#121212;word-break:break-all">' + esc_(paypal) + '</p>' +
+      '<p style="margin:0;font-size:15px;line-height:1.5;color:#121212">Nella causale scrivi <strong>' + esc_(causale) + '</strong>.</p>') +
     '</td></tr></table>';
   var corpo =
     kicker_(paga ? 'Prenotazione ricevuta' : 'Prenotazione confermata') +
@@ -1217,7 +1250,8 @@ function emailConfermaAttivita_(ev, r, s, o) {
     (s && s.capienza ? paragrafo_('Dopo, la serata bolla® continua: se non l\'hai ancora fatto, prenota anche il pass gratuito.') +
       bottone_(CONFIG.sito + '/?serata=' + encodeURIComponent(s.id) + '#prenota', 'Prenota il pass', true) : '') +
     nota_('Non puoi più venire? Rispondi a questa email: liberiamo il posto per qualcun altro.');
-  var testo = (paga ? 'ATTENZIONE: ' + avvisoPaga + '\nPaga qui: ' + paga + '\n\n' +
+  var testo = (paga ? 'ATTENZIONE: ' + avvisoPaga + '\n' + (link ? 'Paga qui: ' + link
+      : 'Paga con PayPal' + (ev.contributo ? ' ' + ev.contributo : '') + " all'indirizzo " + paypal + ', causale: ' + causale) + '\n\n' +
       'Ciao ' + r.nome + ', abbiamo ricevuto la tua prenotazione per ' + titolo + '.\n\n'
     : 'Ciao ' + r.nome + ', il tuo posto per ' + titolo + ' è prenotato.\n\n') +
     righe.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') +

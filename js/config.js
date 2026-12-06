@@ -701,6 +701,50 @@ window.BOLLA = {
         { it: "Contributo per partecipare: 20€, materiale incluso. Posti limitati: la prenotazione è effettiva solo dopo il pagamento, con il link che trovi nella mail di conferma.",
           en: "Contribution to take part: €20, materials included. Limited places: your booking is confirmed only after payment, via the link in the confirmation email." }
       ]
+    },
+    {
+      // bbbbolla.it/prenota.html?e=drumcircle-2026-12-11 — Drum Circle con Romina Adorno Pincha (richiesta dell'utente, 06.12):
+      // venerdì 11.12 alle 19:00 al MONO (stessa sera del workshop manga), 30 posti, contributo 8€ via PayPal:
+      // il posto vale solo dopo il pagamento, l'indirizzo PayPal è nella mail di conferma (colonna pagamento del foglio Attività).
+      // Foto dell'utente (Romina che guida un cerchio in piazza), ritagliata 4:5.
+      id: "drumcircle-2026-12-11",
+      tipo: "workshop",
+      etichetta: "Workshop",
+      data: "2026-12-11",
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      ora: "19:00",
+      durata: 2,
+      titolo: "Drum Circle",
+      sottotitolo: { it: "Tamburi e percussioni in cerchio — con Romina Adorno Pincha", en: "Drums and percussion in a circle — with Romina Adorno Pincha" },
+      bottone: { it: "Prenota il Drum Circle", en: "Book the Drum Circle" },
+      contributo: { it: "contributo 8€", en: "€8 contribution" },
+      email: true,                  // email obbligatoria + conferma via email con il pagamento PayPal (come manga 11.12)
+      locandina: "assets/artisti/2026-12-11/romina-drum-circle.jpg",
+      locandinaPrima: true,
+      locandinaFormato: "4:5",
+      conduttori: [
+        { nome: "Romina Adorno Pincha", ruolo: { it: "percussionista, facilitatrice Drum Circle", en: "percussionist, Drum Circle facilitator" } }
+      ],
+      testo: [
+        { it: "Un drum circle è un incontro musicale informale: un gruppo di persone si siede in cerchio per suonare tamburi e percussioni, improvvisando ritmi insieme. Non servono esperienza musicale né spartiti.",
+          en: "A drum circle is an informal musical gathering: a group of people sit in a circle to play drums and percussion, improvising rhythms together. No musical experience or sheet music needed." },
+        { it: "Come funziona? Nessun pubblico: tutti partecipano attivamente, senza distinzione tra musicisti e spettatori.",
+          en: "How does it work? No audience: everyone takes an active part, with no line between musicians and listeners." },
+        { it: "Il cerchio favorisce l’ascolto reciproco, il contatto visivo e la parità tra i partecipanti.",
+          en: "The circle encourages listening to each other, eye contact and equality among participants." },
+        { it: "La facilitatrice aiuta a coordinare il ritmo e l’energia del gruppo con gesti e segnali, lasciando comunque spazio all’improvvisazione libera.",
+          en: "The facilitator helps coordinate the group’s rhythm and energy with gestures and signals, while still leaving room for free improvisation." },
+        { it: "Gli strumenti: djembe, congas, darbouka, shaker, campanacci o qualsiasi percussione a portata di mano.",
+          en: "The instruments: djembe, congas, darbuka, shakers, cowbells or any percussion within reach." },
+        { it: "Il Lab. è condotto da Romina Adorno Pincha, percussionista con esperienza ventennale, facilitatrice Drum Circle e direttrice della BandaCircular.",
+          en: "The Lab is led by Romina Adorno Pincha, a percussionist with twenty years of experience, Drum Circle facilitator and director of BandaCircular." },
+        { it: "Contributo per partecipare: 8€. Posti limitati: la prenotazione è effettiva solo dopo il pagamento con PayPal, con le indicazioni che trovi nella mail di conferma.",
+          en: "Contribution to take part: €8. Limited places: your booking is confirmed only after paying with PayPal, following the instructions in the confirmation email." }
+      ]
     }
   ],
 
