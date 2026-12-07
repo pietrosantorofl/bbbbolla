@@ -538,7 +538,7 @@ window.BOLLA = {
                 en: "€8 contribution, limited places, booking required." }
             ],
             persone: [
-              { nome: "Romina Adorno Pincha", foto: "assets/artisti/2026-12-11/romina-drum-circle-cerchio.jpg",
+              { nome: "Romina Adorno Pincha",
                 ruolo: { it: "percussionista, facilitatrice Drum Circle", en: "percussionist, Drum Circle facilitator" },
                 testo: { it: "Percussionista con esperienza ventennale, facilitatrice Drum Circle e direttrice della BandaCircular.",
                   en: "Percussionist with twenty years of experience, Drum Circle facilitator and director of BandaCircular." } }
@@ -797,7 +797,6 @@ window.BOLLA = {
       // bbbbolla.it/prenota.html?e=drumcircle-2026-12-11 — Drum Circle con Romina Adorno Pincha (richiesta dell'utente, 06.12):
       // venerdì 11.12 alle 19:00 al MONO (stessa sera del workshop manga), 30 posti, contributo 8€ via PayPal:
       // il posto vale solo dopo il pagamento, l'indirizzo PayPal è nella mail di conferma (colonna pagamento del foglio Attività).
-      // Foto dell'utente (Romina al centro del cerchio, tra i tamburi, scelta il 06.12), ritagliata 4:5.
       id: "drumcircle-2026-12-11",
       tipo: "workshop",
       etichetta: "Workshop",
@@ -814,13 +813,8 @@ window.BOLLA = {
       bottone: { it: "Prenota il Drum Circle", en: "Book the Drum Circle" },
       contributo: { it: "contributo 8€", en: "€8 contribution" },
       email: true,                  // email obbligatoria + conferma via email con il pagamento PayPal (come manga 11.12)
-      // ritratto di Romina sopra la foto del cerchio (richiesta dell'utente, 06.12), foto intera 3:2
-      fotoSopra: [
-        { src: "assets/artisti/2026-12-11/romina-ritratto.jpg", formato: "3:2",
-          alt: { it: "Romina Adorno Pincha sorride con la bacchetta in mano mentre guida un drum circle",
-                 en: "Romina Adorno Pincha smiling, stick in hand, while leading a drum circle" } }
-      ],
-      locandina: "assets/artisti/2026-12-11/romina-drum-circle-cerchio.jpg",
+      // locandina del 07.12 (Drive, Social/2026-12-11 …/Locandine) al posto delle foto (richiesta dell'utente)
+      locandina: "assets/locandine/2026-12-11-workshop-drum-circle.jpg",
       locandinaPrima: true,
       locandinaFormato: "4:5",
       conduttori: [
