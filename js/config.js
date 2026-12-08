@@ -508,7 +508,7 @@ window.BOLLA = {
       },
       // programmaPubblico: false = riga al posto dei nomi; programmaTesto = il testo di quella riga (default "TO BE ANNOUNCED")
       // 08.12 (richiesta dell'utente): line-up completa dalla locandina della serata, niente più "COMING SOON"
-      // (orari di live e DJ set non sulla locandina: per ora senza ora)
+      // (ora del live non sulla locandina: per ora senza ora; DJ set 00:30 dall'utente)
       // annunciato: true = in home sopra "COMING SOON" (quando programmaPubblico è false); bottone = testo del bottone in home (i tre workshop hanno
       // lo stesso "Prenota il workshop" nelle loro pagine, qui serve distinguerli)
       lineup: [
@@ -566,9 +566,32 @@ window.BOLLA = {
             ]
           }
         },
-        { nome: "OFFICINA TROPICALE", tag: "Live & impro", main: true },
+        // scheda di Officina Tropicale come il 27.11 (richiesta dell'utente, 08.12)
         {
-          nome: "Turkistan · Parallel · Franzuá", tag: "DJ set",
+          nome: "OFFICINA TROPICALE", tag: "Live & impro", main: true,
+          dettagli: {
+            persone: [
+              { nome: "Karen Ramirez", foto: "assets/artisti/2026-11-27/karen-ramirez.webp",
+                ruolo: { it: "batteria e percussioni", en: "drums and percussion" },
+                testo: { it: "Batterista, percussionista e polistrumentista, con studi alla Facultad de Artes (ASAB) dell’Università Francisco José de Caldas. Da più di dieci anni è musicista di sessione tra latin, salsa, rock, jazz e blues, in festival, concerti ed eventi in Colombia, Spagna, Italia, Albania, Grecia, Turchia, Egitto e Germania.",
+                  en: "Drummer, percussionist and multi-instrumentalist, trained at the Facultad de Artes (ASAB) of the Francisco José de Caldas University. For more than ten years a session musician across latin, salsa, rock, jazz and blues, at festivals, concerts and events in Colombia, Spain, Italy, Albania, Greece, Turkey, Egypt and Germany." } },
+              { nome: "Roberto Oliveri", foto: "assets/artisti/2026-11-27/roberto-oliveri.webp",
+                ruolo: { it: "piano e tastiere", en: "piano and keys" },
+                testo: { it: "Pianista, tastierista e polistrumentista siciliano di Valguarnera Caropepe. Autodidatta, sale sul palco a 11 anni. I viaggi, e soprattutto il Sud America, hanno contaminato la sua musica: piano, organo e tastiere tra rock, blues, funk, jazz, ritmi latini e sfumature elettroniche.",
+                  en: "Sicilian pianist, keyboard player and multi-instrumentalist from Valguarnera Caropepe. Self-taught, he was on stage at 11. His travels, above all to South America, shaped his music: piano, organ and keys across rock, blues, funk, jazz, Latin rhythms and electronic shades." } },
+              { nome: "Maria Conticello", foto: "assets/artisti/2026-11-27/maria-conticello.webp",
+                ruolo: { it: "voce e chitarra", en: "vocals and guitar" },
+                testo: { it: "Scopre la musica a 16 anni, con la chitarra nell’angolo della camera: improvvisa e comincia a scrivere. L’amore per la sua terra la porta ad agraria, quello per la musica al conservatorio, dove studia canto jazz. Nei live si lascia attraversare da folk, bossa e cumbia; nelle sue canzoni resta il sapore di casa.",
+                  en: "She found music at 16, with the guitar in the corner of her room: she improvised and started writing. Love for her land took her to study agriculture, love for music to the conservatory, where she studies jazz singing. Live, she lets folk, bossa and cumbia run through her; her songs keep the taste of home." } },
+              { nome: "Dario Aiello", foto: "assets/artisti/2026-11-27/dario-aiello.webp",
+                ruolo: { it: "DJ e produttore", en: "DJ and producer" },
+                testo: { it: "DJ e produttore, ha dato vita a Selva Cosmica, collettivo aperto e in continua evoluzione che fa da ponte sonoro tra Sicilia e Colombia: ritmi ancestrali del Sud del mondo che si rivestono di elettronica e dub techno. Nei suoi set si muove tra elettronica, dub e downtempo.",
+                  en: "DJ and producer, he started Selva Cosmica, an open, ever-evolving collective that builds a sonic bridge between Sicily and Colombia: ancestral rhythms of the Global South dressed in electronics and dub techno. His sets move between electronic music, dub and downtempo." } }
+            ]
+          }
+        },
+        {
+          nome: "Turkistan · Parallel · Franzuá", ora: "00:30", tag: "DJ set",   // ora: richiesta dell'utente, 08.12
           artisti: [{ nome: "Turkistan" }, { nome: "Parallel" },
             { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" }]
         },
