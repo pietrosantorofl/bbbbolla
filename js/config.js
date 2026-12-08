@@ -592,8 +592,17 @@ window.BOLLA = {
         },
         {
           nome: "Turkistan · Parallel · Franzuá", ora: "00:30", tag: "DJ set",   // ora: richiesta dell'utente, 08.12
-          artisti: [{ nome: "Turkistan" }, { nome: "Parallel" },
-            { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" }]
+          // profili Instagram di Turkistan e Parallel dall'utente (08.12), anche nella scheda come il 4.12
+          artisti: [{ nome: "Turkistan", link: "https://www.instagram.com/turki__stan/" },
+            { nome: "Parallel", link: "https://www.instagram.com/parallel_release/" },
+            { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" }],
+          dettagli: {
+            persone: [
+              { nome: "Turkistan", instagram: "turki__stan" },
+              { nome: "Parallel", instagram: "parallel_release" },
+              { nome: "Franzuá", instagram: "franzua_imagerie" }
+            ]
+          }
         },
         { nome: "MONAMOUR", tag: { it: "Cucina dalle 19 alle 23", en: "Kitchen 7–11 pm" }, minore: true }
       ]
