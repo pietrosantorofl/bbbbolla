@@ -495,6 +495,10 @@ window.BOLLA = {
       data: "2026-12-11",
       // pass singoli, niente gruppi da 3: coincide con pass_singolo del foglio Serate (lo stato del backend dà singolo: true)
       passSingolo: true,
+      // locandina della serata dell'utente in home (richiesta dell'utente, 08.12), grande come il 4.12
+      locandinaHero: { src: "assets/locandine/2026-12-11-serata.jpg", formato: "4:5", grande: true,
+        alt: { it: "Locandina della serata dell'11 dicembre 2026 al MONO: workshop Disegna il tuo Yonkoma, Drum Circle, autoproduzione di sale aromatico e stampa artigianale; Officina Tropicale live & impro; Turkistan, Parallel, Franzuá DJ set; monAmour, cucina aperta dalle 19 alle 23",
+               en: "Poster of the 11 December 2026 night at MONO: workshops Draw your own Yonkoma, Drum Circle, homemade aromatic salt and hand printing; Officina Tropicale live & impro; Turkistan, Parallel, Franzuá DJ set; monAmour, kitchen open 7–11 pm" } },
       senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
       orario: { inizio: "19:00", fine: null },   // i workshop dell'11.12 iniziano alle 19:00
       luogo: {
