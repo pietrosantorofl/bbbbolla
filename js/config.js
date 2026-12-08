@@ -507,9 +507,9 @@ window.BOLLA = {
         mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
       },
       // programmaPubblico: false = riga al posto dei nomi; programmaTesto = il testo di quella riga (default "TO BE ANNOUNCED")
-      programmaPubblico: false,
-      programmaTesto: "COMING SOON",
-      // annunciato: true = in home sopra "COMING SOON"; bottone = testo del bottone in home (i tre workshop hanno
+      // 08.12 (richiesta dell'utente): line-up completa dalla locandina della serata, niente più "COMING SOON"
+      // (orari di live e DJ set non sulla locandina: per ora senza ora)
+      // annunciato: true = in home sopra "COMING SOON" (quando programmaPubblico è false); bottone = testo del bottone in home (i tre workshop hanno
       // lo stesso "Prenota il workshop" nelle loro pagine, qui serve distinguerli)
       lineup: [
         {
@@ -565,7 +565,14 @@ window.BOLLA = {
               { nome: "Martina Grasso", ruolo: { it: "Cucina Romantica", en: "Cucina Romantica" } }
             ]
           }
-        }
+        },
+        { nome: "OFFICINA TROPICALE", tag: "Live & impro", main: true },
+        {
+          nome: "Turkistan · Parallel · Franzuá", tag: "DJ set",
+          artisti: [{ nome: "Turkistan" }, { nome: "Parallel" },
+            { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" }]
+        },
+        { nome: "MONAMOUR", tag: { it: "Cucina dalle 19 alle 23", en: "Kitchen 7–11 pm" }, minore: true }
       ]
     }
   ],
