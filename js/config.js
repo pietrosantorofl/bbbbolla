@@ -558,8 +558,8 @@ window.BOLLA = {
             testo: [
               { it: "Un laboratorio che unisce cucina e stampa artigianale: crei il tuo sale aromatico e ne stampi a mano etichetta e confezione. Porti a casa 3 barattoli, magari da regalare per Natale.",
                 en: "A workshop that brings cooking and hand printing together: make your own aromatic salt and hand-print its label and package. You take home 3 jars, maybe as a Christmas present." },
-              { it: "Contributo 20€, materiali inclusi, posti limitati, prenotazione richiesta.",
-                en: "€20 contribution, materials included, limited places, booking required." }
+              { it: "Contributo 15€, materiali inclusi, posti limitati, prenotazione richiesta.",
+                en: "€15 contribution, materials included, limited places, booking required." }
             ],
             persone: [
               { nome: "Martina Grasso", ruolo: { it: "Cucina Romantica", en: "Cucina Romantica" } }
@@ -883,7 +883,7 @@ window.BOLLA = {
     {
       // bbbbolla.it/prenota.html?e=salearomatico-2026-12-11 — Cucina Romantica: sale aromatico e stampa artigianale
       // con Martina Grasso (richiesta dell'utente, 06.12; data 11.12 confermata in chat con Martina il 02.12).
-      // Testi dalla versione estesa di Martina, contributo 20€. Ora 19:00 come gli altri workshop dell'11.12 (non indicata).
+      // Testi dalla versione estesa di Martina, contributo 15€ (dal 09.12, prima 20€). Ora 19:00 come gli altri workshop dell'11.12 (non indicata).
       // Link di pagamento in arrivo da Martina: per ora niente colonna pagamento
       // (la conferma dice "ti contatteremo per il pagamento").
       id: "salearomatico-2026-12-11",
@@ -900,7 +900,7 @@ window.BOLLA = {
       titolo: { it: "Sale aromatico e stampa artigianale", en: "Aromatic salt and hand printing" },
       sottotitolo: { it: "Cucina Romantica presenta — un laboratorio di autoproduzione con Martina Grasso", en: "Cucina Romantica presents — a hands-on workshop with Martina Grasso" },
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
-      contributo: { it: "contributo 20€", en: "€20 contribution" },
+      contributo: { it: "contributo 15€", en: "€15 contribution" },
       email: true,                  // email obbligatoria + conferma via email (come manga e Drum Circle 11.12)
       // locandina di Cucina Romantica (dall'utente, 09.12), 1055x1491
       locandina: "assets/locandine/2026-12-11-workshop-sale-aromatico.jpg",
@@ -924,8 +924,8 @@ window.BOLLA = {
           en: "All materials and tools are provided during the workshop: you don’t need to bring anything from home." },
         { it: "Un’esperienza aperta a tutti, senza bisogno di competenze precedenti, per sperimentare con ingredienti, forme e colori e realizzare un piccolo prodotto artigianale da portare con sé e magari regalare per Natale!",
           en: "An experience open to everyone, no previous skills needed, to experiment with ingredients, shapes and colours and make a small handmade product to take home, and maybe give as a Christmas present!" },
-        { it: "Contributo per partecipare: 20€, materiali inclusi. Posti limitati: è richiesta la prenotazione.",
-          en: "Contribution to take part: €20, materials included. Limited places: booking required." }
+        { it: "Contributo per partecipare: 15€, materiali inclusi. Posti limitati: è richiesta la prenotazione.",
+          en: "Contribution to take part: €15, materials included. Limited places: booking required." }
       ]
     }
   ],

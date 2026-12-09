@@ -354,6 +354,13 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // contributo del workshop sale aromatico portato a 15€ (richiesta dell'utente, 09.12; prima 20€)
+    { id: 'salearomatico-contributo-15-2026-12-09', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'salearomatico-2026-12-11');
+      if (!e) throw new Error('attività salearomatico-2026-12-11 non trovata');
+      aggiorna_(db[FOGLIO_ATTIVITA], e, { contributo: '15€' });
+    } },
     // Cucina Romantica: sale aromatico e stampa artigianale con Martina Grasso, 11.12 alle 19:00 al MONO
     // (richiesta dell'utente, 06.12): pagina prenota.html?e=salearomatico-2026-12-11 (link scritto dalla sveglia),
     // 20 posti, una persona per prenotazione, email obbligatoria con conferma, contributo 20€. Link di pagamento ed
@@ -363,7 +370,7 @@ function aggiornamentiUnaTantum_() {
       var db = carica_([FOGLIO_ATTIVITA]);
       var campi = { serata: '2026-12-11', tipo: 'workshop', titolo: 'Sale aromatico e stampa artigianale (Cucina Romantica)', inizio: "'19:00",
         prenotazione: true, posti: 20, max_persone: '', attivo: 'TRUE', avvisa: 'pietrosantoro90@gmail.com',
-        email: true, contributo: '20€', pagamento: '' };
+        email: true, contributo: '15€', pagamento: '' };
       var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'salearomatico-2026-12-11');
       if (e) aggiorna_(db[FOGLIO_ATTIVITA], e, campi);
       else appendi_(FOGLIO_ATTIVITA, Object.assign({ id: 'salearomatico-2026-12-11' }, campi));
