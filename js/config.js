@@ -884,7 +884,7 @@ window.BOLLA = {
       // bbbbolla.it/prenota.html?e=salearomatico-2026-12-11 — Cucina Romantica: sale aromatico e stampa artigianale
       // con Martina Grasso (richiesta dell'utente, 06.12; data 11.12 confermata in chat con Martina il 02.12).
       // Testi dalla versione estesa di Martina, contributo 20€. Ora 19:00 come gli altri workshop dell'11.12 (non indicata).
-      // Locandina e link di pagamento in arrivo da Martina: per ora niente immagine e niente colonna pagamento
+      // Link di pagamento in arrivo da Martina: per ora niente colonna pagamento
       // (la conferma dice "ti contatteremo per il pagamento").
       id: "salearomatico-2026-12-11",
       tipo: "workshop",
@@ -902,6 +902,10 @@ window.BOLLA = {
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
       contributo: { it: "contributo 20€", en: "€20 contribution" },
       email: true,                  // email obbligatoria + conferma via email (come manga e Drum Circle 11.12)
+      // locandina di Cucina Romantica (dall'utente, 09.12), 1055x1491
+      locandina: "assets/locandine/2026-12-11-workshop-sale-aromatico.jpg",
+      locandinaPrima: true,
+      locandinaFormato: "1055:1491",
       conduttori: [
         { nome: "Martina Grasso", ruolo: { it: "Cucina Romantica", en: "Cucina Romantica" } }
       ],
