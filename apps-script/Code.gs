@@ -354,6 +354,18 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // promemoria della serata dell'11.12 a tutti gli iscritti alla newsletter (richiesta dell'utente, 10.12: "mail di recap
+    // verso tutti i contatti", senza link al workshop di sale aromatico). Prima solo la prova a Pietro e il conteggio:
+    // l'invio a tutti si aggiunge dopo l'ok sulla prova.
+    { id: 'invito-2026-12-11-prova', fai: function () { mailInvito_('2026-12-11', INVITO_11_12.prova('pietrosantoro90@gmail.com')); } },
+    { id: 'invito-2026-12-11-conteggio', fai: function () { contaInvito_('2026-12-11', INVITO_11_12.tutti()); } },
+    // workshop di sale aromatico tolto dal sito (richiesta dell'utente, 10.12): prenotazioni chiuse anche nel foglio
+    { id: 'salearomatico-chiuso-2026-12-10', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'salearomatico-2026-12-11');
+      if (!e) throw new Error('attività salearomatico-2026-12-11 non trovata');
+      aggiorna_(db[FOGLIO_ATTIVITA], e, { attivo: 'FALSE' });
+    } },
     // contributo del workshop sale aromatico portato a 15€ (richiesta dell'utente, 09.12; prima 20€)
     { id: 'salearomatico-contributo-15-2026-12-09', fai: function () {
       var db = carica_([FOGLIO_ATTIVITA]);
@@ -3003,7 +3015,7 @@ function contaInvito_(serata, o) {
 
 function testoInvito_(nome, s, o, pass) {
   if (o.compatta) {
-    return (pass ? 'Il tuo pass: ' + linkPass_(pass.chiave) : 'Prenota il pass gratuito: ' + CONFIG.sito + '/#prenota' +
+    return (pass ? 'Il tuo pass: ' + linkPass_(pass.chiave) : 'Prenota il pass gratuito: ' + (o.linkPass || CONFIG.sito + '/#prenota') +
       (o.notaPass ? ' (' + o.notaPass.titolo + ' ' + o.notaPass.testo + ')' : '')) + ' — ' +
       o.bottoni.map(function (b) { return b.testo + ': ' + b.href; }).join(' — ') + '\n\n' +
       'Ciao ' + nome + ',\n' + o.racconto + '\n\n' + giorno_(fineSerata_(s)) + ', ' + o.orario + ', ' + s.luogo + '. Ingresso: ' +
@@ -3039,7 +3051,8 @@ function emailInvito_(nome, s, o, pass) {
   // poi la spiegazione con i dettagli, e basta: niente programma, riquadri e link in fondo
   if (o.compatta) {
     var corpoCompatto =
-      (pass ? bottone_(linkPass_(pass.chiave), 'Apri il tuo pass') : bottone_(CONFIG.sito + '/#prenota', 'Prenota il pass gratuito')) +
+      // o.linkPass (11.12): link del pass con la fonte (?da=newsletter); senza, quello di sempre
+      (pass ? bottone_(linkPass_(pass.chiave), 'Apri il tuo pass') : bottone_(o.linkPass || CONFIG.sito + '/#prenota', 'Prenota il pass gratuito')) +
       (!pass && o.notaPass ? notaPass_(o.notaPass) + '<div style="height:16px;line-height:16px">&nbsp;</div>' : '') +
       o.bottoni.map(function (b) { return bottone_(b.href, esc_(b.testo), true); }).join('') +
       (pass ? nota_('Hai già il pass per questa serata: all\'ingresso mostra il QR.') : '') +
@@ -3241,6 +3254,54 @@ var INVITO_04_12 = {
   prova: function (a) { var o = INVITO_04_12.base(); o.prova = a; return o; },
   tutti: function () { return INVITO_04_12.base(); },
   senzaPass: function () { var o = INVITO_04_12.base(); o.senzaPass = true; return o; }
+};
+
+// promemoria della serata dell'11.12 a tutti gli iscritti alla newsletter (richiesta dell'utente, 10.12), anche a chi ha già
+// il pass, che trova "Apri il tuo pass". Stessa forma compatta del 4.12, testi dalla line-up di js/config.js (serata 2026-12-11).
+// Il workshop di sale aromatico è nella locandina ma è tolto dal sito: nella mail resta solo la locandina, il testo non lo cita (scelta dell'utente).
+var INVITO_11_12 = {
+  base: function () {
+    var manga = CONFIG.sito + '/prenota.html?e=manga-2026-12-11&da=newsletter';
+    var drum = CONFIG.sito + '/prenota.html?e=drumcircle-2026-12-11&da=newsletter';
+    return {
+      oggetto: 'Domani a bolla®: workshop, Officina Tropicale e il DJ set di Turkistan, Parallel e Franzuá',
+      anteprima: 'Venerdì 11/12 dalle 19:00 al MONO: manga, Drum Circle, live & impro e DJ set fino a tardi. Pass gratuito.',
+      locandina: 'locandine/2026-12-11-serata.jpg',
+      locandinaAlt: 'Locandina di bolla® dell’11 dicembre 2026',
+      titolo: 'Domani ti aspettiamo nella bolla®',
+      racconto: 'Domani, venerdì 11 dicembre, la bolla® torna al MONO. Dalle 19:00 i workshop: “Disegna il tuo Yonkoma”, ' +
+        'il fumetto in quattro vignette con CHE (contributo 20€, materiale incluso), e il Drum Circle con Romina Adorno Pincha, ' +
+        'tamburi e percussioni in cerchio senza bisogno di esperienza (contributo 8€). Posti limitati, su prenotazione. ' +
+        'Poi il live & impro di Officina Tropicale e dalle 00:30 il DJ set di Turkistan, Parallel e Franzuá fino a tardi. ' +
+        'In cucina monAmour dalle 19 alle 23.',
+      invito: 'domani ti aspettiamo a bolla®',
+      compatta: true,
+      linkPass: CONFIG.sito + '/?da=newsletter#prenota',
+      orario: 'dalle 19:00',
+      ingresso: 'Gratuito con pass · 5€ al botteghino dopo le 22:30',
+      mappa: 'https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania',
+      instagram: 'https://www.instagram.com/bbbbolla/',
+      vibesTesto: 'Le Vibes delle serate passate',
+      programma: [
+        { ora: '19:00', nome: 'Disegna il tuo Yonkoma', link: manga, nota: 'workshop di manga con CHE · 20€, su prenotazione' },
+        { ora: '19:00', nome: 'Drum Circle', link: drum, nota: 'workshop con Romina Adorno Pincha · 8€, su prenotazione' },
+        { nome: 'Officina Tropicale', link: CONFIG.sito, nota: 'live & impro' },
+        { ora: '00:30', nome: 'Turkistan · Parallel · Franzuá', nota: 'DJ set',
+          artisti: [{ nome: 'Turkistan', link: 'https://www.instagram.com/turki__stan/' }, { nome: 'Parallel', link: 'https://www.instagram.com/parallel_release/' },
+            { nome: 'Franzuá', link: 'https://www.instagram.com/franzua_imagerie/' }] },
+        { nome: 'monAmour', nota: 'cucina dalle 19 alle 23' }
+      ],
+      bottoni: [
+        { titolo: 'Workshop “Disegna il tuo Yonkoma” · 19:00', descrizione: 'Il fumetto in quattro vignette con CHE. ' +
+          'Contributo 20€, materiale incluso, posti limitati.', testo: 'Prenota il workshop di manga', href: manga },
+        { titolo: 'Drum Circle · 19:00', descrizione: 'Tamburi e percussioni in cerchio con Romina Adorno Pincha. ' +
+          'Senza esperienza. Contributo 8€, posti limitati.', testo: 'Prenota il Drum Circle', href: drum }
+      ]
+    };
+  },
+  prova: function (a) { var o = INVITO_11_12.base(); o.prova = a; return o; },
+  tutti: function () { return INVITO_11_12.base(); },
+  senzaPass: function () { var o = INVITO_11_12.base(); o.senzaPass = true; return o; }
 };
 
 // testi della mail Vibes del 30.10
