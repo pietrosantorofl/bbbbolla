@@ -359,6 +359,9 @@ function aggiornamentiUnaTantum_() {
     // l'invio a tutti si aggiunge dopo l'ok sulla prova.
     { id: 'invito-2026-12-11-prova', fai: function () { mailInvito_('2026-12-11', INVITO_11_12.prova('pietrosantoro90@gmail.com')); } },
     { id: 'invito-2026-12-11-conteggio', fai: function () { contaInvito_('2026-12-11', INVITO_11_12.tutti()); } },
+    // invio solo a chi non ha il pass per l'11.12 (ok dell'utente sulla prova, 10.12: 331 contatti in quel momento).
+    // Chi ha il pass si conta all'invio. Se il giro si interrompe, la sveglia riprende dagli altri.
+    { id: 'invito-2026-12-11', fai: function () { mailInvito_('2026-12-11', INVITO_11_12.senzaPass()); } },
     // workshop di sale aromatico tolto dal sito (richiesta dell'utente, 10.12): prenotazioni chiuse anche nel foglio
     { id: 'salearomatico-chiuso-2026-12-10', fai: function () {
       var db = carica_([FOGLIO_ATTIVITA]);
