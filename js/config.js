@@ -489,7 +489,8 @@ window.BOLLA = {
     {
       // 11.12 (richiesta dell'utente, 06.12): in home la sfera bolla® di sempre (assets/sfera-logo.webp, nessuna voce sfera),
       // data e luogo, line-up "COMING SOON". Senza pass 5€ al botteghino dopo le 22:30 (scelta dell'utente, 07.12).
-      // I workshop della sera (manga, Drum Circle, sale aromatico) hanno data e luogo propri nelle loro attività.
+      // I workshop della sera (manga, Drum Circle) hanno data e luogo propri nelle loro attività.
+      // 10.12 (richiesta dell'utente): tolto dal sito il workshop di sale aromatico (voce in line-up e pagina di prenotazione).
       // 07.12 (richiesta dell'utente): i tre workshop in line-up con i bottoni di prenotazione e pass gratuiti aperti.
       id: "2026-12-11",
       data: "2026-12-11",
@@ -546,23 +547,6 @@ window.BOLLA = {
                 ruolo: { it: "percussionista, facilitatrice Drum Circle", en: "percussionist, Drum Circle facilitator" },
                 testo: { it: "Percussionista con esperienza ventennale, facilitatrice Drum Circle e direttrice della BandaCircular.",
                   en: "Percussionist with twenty years of experience, Drum Circle facilitator and director of BandaCircular." } }
-            ]
-          }
-        },
-        {
-          nome: { it: "Sale aromatico e stampa artigianale", en: "Aromatic salt and hand printing" }, ora: "19:00", tag: "Workshop", annunciato: true,
-          note: { it: "Cucina Romantica con Martina Grasso", en: "Cucina Romantica with Martina Grasso" },
-          attivita: "salearomatico-2026-12-11",
-          bottone: { it: "Prenota sale aromatico", en: "Book aromatic salt" },
-          dettagli: {
-            testo: [
-              { it: "Un laboratorio che unisce cucina e stampa artigianale: crei il tuo sale aromatico e ne stampi a mano etichetta e confezione. Porti a casa 3 barattoli, magari da regalare per Natale.",
-                en: "A workshop that brings cooking and hand printing together: make your own aromatic salt and hand-print its label and package. You take home 3 jars, maybe as a Christmas present." },
-              { it: "Contributo 15€, materiali inclusi, posti limitati, prenotazione richiesta.",
-                en: "€15 contribution, materials included, limited places, booking required." }
-            ],
-            persone: [
-              { nome: "Martina Grasso", ruolo: { it: "Cucina Romantica", en: "Cucina Romantica" } }
             ]
           }
         },
@@ -878,54 +862,6 @@ window.BOLLA = {
           en: "The Lab is led by Romina Adorno Pincha, a percussionist with twenty years of experience, Drum Circle facilitator and director of BandaCircular." },
         { it: "Contributo per partecipare: 8€. Posti limitati: la prenotazione è effettiva solo dopo il pagamento con PayPal, con le indicazioni che trovi nella mail di conferma.",
           en: "Contribution to take part: €8. Limited places: your booking is confirmed only after paying with PayPal, following the instructions in the confirmation email." }
-      ]
-    },
-    {
-      // bbbbolla.it/prenota.html?e=salearomatico-2026-12-11 — Cucina Romantica: sale aromatico e stampa artigianale
-      // con Martina Grasso (richiesta dell'utente, 06.12; data 11.12 confermata in chat con Martina il 02.12).
-      // Testi dalla versione estesa di Martina, contributo 15€ (dal 09.12, prima 20€). Ora 19:00 come gli altri workshop dell'11.12 (non indicata).
-      // Link di pagamento in arrivo da Martina: per ora niente colonna pagamento
-      // (la conferma dice "ti contatteremo per il pagamento").
-      id: "salearomatico-2026-12-11",
-      tipo: "workshop",
-      etichetta: "Workshop",
-      data: "2026-12-11",
-      luogo: {
-        nome: "MONO",
-        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
-        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
-      },
-      ora: "19:00",
-      durata: 2,
-      titolo: { it: "Sale aromatico e stampa artigianale", en: "Aromatic salt and hand printing" },
-      sottotitolo: { it: "Cucina Romantica presenta — un laboratorio di autoproduzione con Martina Grasso", en: "Cucina Romantica presents — a hands-on workshop with Martina Grasso" },
-      bottone: { it: "Prenota il workshop", en: "Book the workshop" },
-      contributo: { it: "contributo 15€", en: "€15 contribution" },
-      email: true,                  // email obbligatoria + conferma via email (come manga e Drum Circle 11.12)
-      // locandina di Cucina Romantica (dall'utente, 09.12), 1055x1491
-      locandina: "assets/locandine/2026-12-11-workshop-sale-aromatico.jpg",
-      locandinaPrima: true,
-      locandinaFormato: "1055:1491",
-      conduttori: [
-        { nome: "Martina Grasso", ruolo: { it: "Cucina Romantica", en: "Cucina Romantica" } }
-      ],
-      testo: [
-        { it: "Un laboratorio pratico che unisce cucina e stampa artigianale, per creare un prodotto personalizzato, dalla ricetta alla confezione.",
-          en: "A hands-on workshop that brings cooking and hand printing together, to make a personalised product, from the recipe to the packaging." },
-        { it: "Durante il workshop realizzeremo un sale aromatico, scegliendo e combinando erbe, spezie, fiori e ingredienti essiccati per creare una miscela da utilizzare in cucina.",
-          en: "During the workshop we make an aromatic salt, choosing and combining herbs, spices, flowers and dried ingredients to create a blend to use in the kitchen." },
-        { it: "Passeremo poi alla stampa manuale: attraverso matrici in linoleum, timbri e altri materiali, sperimenteremo diverse tecniche di stampa su carta per personalizzare il packaging del nostro prodotto.",
-          en: "Then we move on to hand printing: with linoleum blocks, stamps and other materials, we try different printing techniques on paper to personalise the packaging of our product." },
-        { it: "Cosa porti a casa: 3 barattoli di sale aromatico da circa 100 g, con la tua combinazione di ingredienti; un’etichetta illustrata e stampata a mano, con il nome del tuo sale e gli ingredienti usati; una confezione personalizzata, decorata con stampe artigianali e materiali di recupero.",
-          en: "What you take home: 3 jars of aromatic salt of about 100 g each, with your own mix of ingredients; an illustrated, hand-printed label with the name of your salt and the ingredients used; a personalised package, decorated with hand prints and recycled materials." },
-        { it: "Cosa utilizzeremo: per il sale, sale marino integrale, erbe aromatiche, spezie, fiori e ingredienti essiccati, con ciotole, mortai, pestelli e utensili per la miscelazione. Per la parte grafica, matrici in linoleum già incise, rulli, inchiostri da stampa a base acqua, timbri, carte, cartoncini, spago e materiali di recupero per decorare e assemblare la confezione.",
-          en: "What we use: for the salt, whole sea salt, aromatic herbs, spices, flowers and dried ingredients, with bowls, mortars, pestles and mixing tools. For the graphic part, pre-carved linoleum blocks, rollers, water-based printing inks, stamps, papers, card, string and recycled materials to decorate and assemble the package." },
-        { it: "Tutti i materiali e gli strumenti sono forniti durante il laboratorio: non serve portare nulla da casa.",
-          en: "All materials and tools are provided during the workshop: you don’t need to bring anything from home." },
-        { it: "Un’esperienza aperta a tutti, senza bisogno di competenze precedenti, per sperimentare con ingredienti, forme e colori e realizzare un piccolo prodotto artigianale da portare con sé e magari regalare per Natale!",
-          en: "An experience open to everyone, no previous skills needed, to experiment with ingredients, shapes and colours and make a small handmade product to take home, and maybe give as a Christmas present!" },
-        { it: "Contributo per partecipare: 15€, materiali inclusi. Posti limitati: è richiesta la prenotazione.",
-          en: "Contribution to take part: €15, materials included. Limited places: booking required." }
       ]
     }
   ],
