@@ -354,6 +354,14 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // Drum Circle 11.12: indirizzo PayPal vero al posto del segnaposto XXX (richiesta dell'utente, 11.12):
+    // la mail di conferma chiede di pagare a romina.pincha9@gmail.com
+    { id: 'drumcircle-paypal-2026-12-11', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'drumcircle-2026-12-11');
+      if (!e) throw new Error('attività drumcircle-2026-12-11 non trovata');
+      aggiorna_(db[FOGLIO_ATTIVITA], e, { pagamento: 'paypal:romina.pincha9@gmail.com' });
+    } },
     // workshop di manga dell'11.12: prenotazioni chiuse (richiesta dell'utente, 11.12; il bottone in home era già stato tolto)
     { id: 'manga-chiuso-2026-12-11', fai: function () {
       var db = carica_([FOGLIO_ATTIVITA]);
