@@ -532,7 +532,7 @@ window.BOLLA = {
           }
         },
         {
-          nome: "Drum Circle", ora: "19:00", tag: "Workshop", annunciato: true,
+          nome: "Drum Circle", ora: "20:00", tag: "Workshop", annunciato: true,   // 11.12: spostato alle 20:00 per motivi logistici (richiesta dell'utente)
           note: { it: "con Romina Adorno Pincha", en: "with Romina Adorno Pincha" },
           attivita: "drumcircle-2026-12-11",
           bottone: { it: "Prenota Drum Circle", en: "Book Drum Circle" },
@@ -872,7 +872,7 @@ window.BOLLA = {
         indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
         mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
       },
-      ora: "19:00",
+      ora: "20:00",                 // 11.12: era 19:00, spostato per motivi logistici (richiesta dell'utente)
       durata: 2,
       titolo: "Drum Circle",
       sottotitolo: { it: "Tamburi e percussioni in cerchio — con Romina Adorno Pincha", en: "Drums and percussion in a circle — with Romina Adorno Pincha" },

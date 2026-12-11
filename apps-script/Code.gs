@@ -242,6 +242,7 @@ function doGet(e) {
     riga('Mail invito', 'INVITO_ESITO') +
     riga('Mail invito, destinatari', 'INVITO_CONTEGGIO') +
     riga('Drum Circle, PayPal ai già prenotati', 'DRUMCIRCLE_PAYPAL_ESITO') +
+    riga('Drum Circle, avviso orario 20:00', 'DRUMCIRCLE_ORARIO_ESITO') +
     riga('Eventi Brevo', 'EVENTI_BREVO') +
     '<p>Sveglia automatica: ' + sveglia + '</p>' +
     erroriAggiornamenti_() + colonneSfasate_(ss) + confermeInSospeso_(db) + (s ? gruppiInSospeso_(db, s.id) : '') + '</div>';
@@ -355,6 +356,16 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // Drum Circle 11.12 spostato alle 20:00 per motivi logistici (richiesta dell'utente, 11.12): ora nel foglio (conferme
+    // nuove e prenotazioni aperte fino alle 20:00), poi l'avviso a tutti gli iscritti al Drum Circle, con la copia di prova a Pietro.
+    { id: 'drumcircle-ore20-2026-12-11', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'drumcircle-2026-12-11');
+      if (!e) throw new Error('attività drumcircle-2026-12-11 non trovata');
+      aggiorna_(db[FOGLIO_ATTIVITA], e, { inizio: "'20:00" });
+    } },
+    { id: 'drumcircle-ore20-prova-2026-12-11', fai: function () { orarioDrumCircle_('pietrosantoro90@gmail.com'); } },
+    { id: 'drumcircle-ore20-invio-2026-12-11', fai: function () { orarioDrumCircle_(); } },
     // Drum Circle 11.12: indirizzo PayPal vero al posto del segnaposto XXX (richiesta dell'utente, 11.12):
     // la mail di conferma chiede di pagare a romina.pincha9@gmail.com
     { id: 'drumcircle-paypal-2026-12-11', fai: function () {
@@ -1310,6 +1321,60 @@ function paypalDrumCircle_(prova) {
   });
   props.setProperty('DRUMCIRCLE_PAYPAL_FATTI', fatti.join('\n'));
   props.setProperty('DRUMCIRCLE_PAYPAL_ESITO', esito + inviate + ' inviate, ' + errori + ' non riuscite');
+}
+
+// Drum Circle 11.12: avviso del cambio di orario (19:00 → 20:00, motivi logistici) a ogni iscritto con l'email, una volta
+// per indirizzo. prova = un indirizzo: manda solo a lui e conta i destinatari veri. Fatti in DRUMCIRCLE_ORARIO_FATTI,
+// esito in DRUMCIRCLE_ORARIO_ESITO (pagina di stato).
+function orarioDrumCircle_(prova) {
+  var props = PropertiesService.getScriptProperties();
+  var db = carica_(['Serate', FOGLIO_ATTIVITA, 'Prenotazioni']);
+  var ev = evento_(db, 'drumcircle-2026-12-11');
+  if (!ev || !ev.inizio || Utilities.formatDate(ev.inizio, TZ, 'HH:mm') !== '20:00') throw new Error('orario del Drum Circle non ancora alle 20:00 nel foglio');
+  var s = serata_(db, ev.serata);
+  var fatti = (props.getProperty('DRUMCIRCLE_ORARIO_FATTI') || '').split('\n').filter(String);
+  var visti = {};
+  var lista = prenotazioniDi_(db, ev).filter(function (r) {
+    var e = normEmail_(r.email);
+    if (!e || visti[e] || fatti.indexOf(e) >= 0) return false;
+    visti[e] = true;
+    return true;
+  });
+  var esito = new Date().toISOString().slice(0, 16) + ' ';
+  if (prova) {
+    var canale = emailOrarioDrumCircle_(ev, { nome: 'Pietro', email: prova }, s, '[Prova] ');
+    props.setProperty('DRUMCIRCLE_ORARIO_ESITO', esito + 'prova ' + canale + ' · da mandare a ' + lista.length + ' iscritti');
+    return;
+  }
+  var inviate = 0, errori = 0;
+  lista.forEach(function (r) {
+    try { emailOrarioDrumCircle_(ev, r, s, ''); inviate++; fatti.push(normEmail_(r.email)); }
+    catch (err) { errori++; console.error('Orario Drum Circle non inviato: ' + err); }
+  });
+  props.setProperty('DRUMCIRCLE_ORARIO_FATTI', fatti.join('\n'));
+  props.setProperty('DRUMCIRCLE_ORARIO_ESITO', esito + inviate + ' inviate, ' + errori + ' non riuscite');
+}
+
+function emailOrarioDrumCircle_(ev, r, s, prefisso) {
+  var luogo = s && s.luogo ? s.luogo : 'MONO, Via Gornalunga 12, Catania';
+  var righe = [['Cosa', 'Drum Circle con Romina Adorno Pincha'], ['Quando', 'Oggi, venerdì 11 dicembre, ore 20:00'], ['Dove', luogo]];
+  var tabella = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;font-size:15px">' +
+    righe.map(function (x) {
+      return '<tr><td style="padding:8px 0;border-top:1px solid #d6d3ce;width:100px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#5f5b56">' + x[0] + '</td>' +
+        '<td style="padding:8px 0;border-top:1px solid #d6d3ce">' + esc_(x[1]) + '</td></tr>';
+    }).join('') + '</table>';
+  var frase = 'Per motivi logistici il Drum Circle di stasera si sposta di un\'ora: si comincia alle 20:00 invece che alle 19:00. Il resto non cambia.';
+  var corpo = kicker_('Cambio di orario') +
+    titolo_('Ciao ' + esc_(r.nome) + ', il Drum Circle è alle 20:00') +
+    paragrafo_('Per motivi logistici il Drum Circle di stasera si sposta di un\'ora: si comincia alle <strong>20:00</strong> invece che alle 19:00. ' +
+      'Il resto non cambia, il tuo posto è confermato.') +
+    tabella +
+    nota_('Con il nuovo orario non riesci più a venire? Rispondi a questa email: liberiamo il posto per qualcun altro.');
+  var testo = 'Ciao ' + r.nome + ',\n\n' + frase + '\n\n' + righe.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') +
+    '\n\nCon il nuovo orario non riesci più a venire? Rispondi a questa email: liberiamo il posto per qualcun altro.';
+  return invia_(r.email, prefisso + 'Drum Circle di stasera: si comincia alle 20:00', testo,
+    layout_({ banner: 'banner-logo.jpg', anteprima: 'Per motivi logistici il Drum Circle si sposta alle 20:00', corpo: corpo,
+      s: { titolo: s ? s.titolo : 'bolla®' }, newsletter: false }));
 }
 
 function emailConfermaAttivita_(ev, r, s, o) {
