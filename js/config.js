@@ -516,8 +516,9 @@ window.BOLLA = {
         {
           nome: { it: "Workshop di manga", en: "Manga workshop" }, ora: "19:00", tag: "Workshop", annunciato: true,
           note: { it: "con CHE", en: "with CHE" },
-          attivita: "manga-2026-12-11",
-          bottone: { it: "Prenota manga", en: "Book manga" },
+          // 11.12 (richiesta dell'utente): bottone di prenotazione tolto dalla home, la pagina prenota.html?e=manga-2026-12-11 resta
+          // attivita: "manga-2026-12-11",
+          // bottone: { it: "Prenota manga", en: "Book manga" },
           dettagli: {
             testo: [
               { it: "Yonkoma, una storia in quattro vignette: progetti e disegni il tuo fumetto, dall’idea alla tavola finita. Materiale incluso, in regalo pennino e portapennino offerti da l’artistica.",
