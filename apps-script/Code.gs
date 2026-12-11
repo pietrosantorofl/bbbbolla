@@ -354,6 +354,25 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // workshop di manga dell'11.12: prenotazioni chiuse (richiesta dell'utente, 11.12; il bottone in home era già stato tolto)
+    { id: 'manga-chiuso-2026-12-11', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'manga-2026-12-11');
+      if (!e) throw new Error('attività manga-2026-12-11 non trovata');
+      aggiorna_(db[FOGLIO_ATTIVITA], e, { attivo: 'FALSE' });
+    } },
+    // copia del workshop di manga per venerdì 22.01.2027 (richiesta dell'utente, 11.12): pagina prenota.html?e=manga-2027-01-22,
+    // stessi valori dell'11.12 (19:00, 40 posti, email con conferma, contributo 20€, pagamento SumUp, avviso a Pietro e a CHE).
+    // Nessuna serata 2027-01-22 nel foglio Serate: il giorno viene dalla colonna serata.
+    { id: 'manga-2027-01-22', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var campi = { serata: '2027-01-22', tipo: 'workshop', titolo: 'Workshop di manga — yonkoma con CHE', inizio: "'19:00",
+        prenotazione: true, posti: 40, max_persone: '', attivo: 'TRUE', avvisa: 'pietrosantoro90@gmail.com, murdahsrvc@gmail.com',
+        email: true, contributo: '20€', pagamento: 'https://pay.sumup.com/p/s/XCIX38ZEUO' };
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'manga-2027-01-22');
+      if (e) aggiorna_(db[FOGLIO_ATTIVITA], e, campi);
+      else appendi_(FOGLIO_ATTIVITA, Object.assign({ id: 'manga-2027-01-22' }, campi));
+    } },
     // promemoria della serata dell'11.12 a tutti gli iscritti alla newsletter (richiesta dell'utente, 10.12: "mail di recap
     // verso tutti i contatti", senza link al workshop di sale aromatico). Prima solo la prova a Pietro e il conteggio:
     // l'invio a tutti si aggiunge dopo l'ok sulla prova.
