@@ -356,6 +356,24 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // 38 QR di un'altra biglietteria per la serata dell'11.12 (richiesta dell'utente, 11.12), come il 4.12:
+    // pass su invito confermati, rif 'qr-esterni', contano nella capienza. Esito: "QR esterni" nella pagina di stato.
+    { id: 'qr-esterni-2026-12-11', fai: function () {
+      var out = conLock_(function () { aggiungiQrEsterni_('2026-12-11', [
+        '3FTGZDKAQP77YDTEGX3BY04JM8', '0WYACF3SF058YRGHDE503NY7G9', 'RHK02NTGEAMCW24W7XADZ3NNCH', '9QBC5VHN4388XKEV8GSSR0VMHS',
+        '5B2AZEAM0DBJN8N0E79KVXBZR5', 'W3KKHRSES0WF6KXCSMN7HPY8K1', 'CBBN3DBNCSY99VXGCV9GAA32HH', '1EV5AB4SFJ2QT1M68289B2E9NR',
+        '4T27P231HFB0Z9A0SBMPK69MDM', 'NFXW9PQP2EMT1AYJH33H2FA1Y8', 'MZG92GBY1ATS7QBCZ7RP0HXREN', '9P3517GD42YXKWV8JMQ6S95J00',
+        'S6GA6N7EA71W0NWG7R8QEZNK9D', 'FFVNNBKQX38QDHEF9E8M49V0EH', 'JY7ZK4PT4ZQ32FJJANYEE8KMDP', 'Q1C7FW9C8NC00NDHYM9S3W442A',
+        'A38C76SWCPE7QE3N6HGZH2GE7N', 'F2F9X94TPN54JMWNCF29A2XQ35', 'JEG1T2GN12C5WRARNZP0H4PENX', '4CCHJN9C4CR2KBBB0CEJ2GMRT0',
+        'SFTPKXZ26DJ7X6EV0SYQF4NCES', 'ET4PJHK9QQA6JPA2PATM96ZFXB', 'RR17NNXHQ0E6TBM6CRM7P2FHC2', 'N4FJQDWPDVFVTSTQETE9XRYSXD',
+        'EMP0Z9EQGPVBKZ3AQTFGN5T22X', 'MV06C1P75R3J0DMJP7P0MY62YV', 'TNXEM1S6QFBG5R2QPW4EQT7XCK', '8KET44CSEJJ0FMV3XFVWNMGGFF',
+        '62EMK9F3PH1JYXQHQ8TJ6YWH32', 'GQNC5FGHX28Y62WKQTNKJ0BQG0', 'T9VYAHD2PJWBEGVGGVX0GYG8N9', 'D4JMCRTM16QDVBJ473FDV0HS7D',
+        '16HGZB12P5W4W6QR02C5HNZ9AA', 'D326NMPWVGYHZPXVD9TEGTFQDR', 'ZF2XJ3RHK51DC9B2FNNJDZFHEK', 'KTNSKPVS20EGADJEGQJCWBDNZW',
+        'DC1X0SJH0PQ1YFRGHPERT80SD6', 'DJB9ES25PY2VK81XDJGNW62V8M'
+      ]); });
+      CacheService.getScriptCache().removeAll(['staff:2026-12-11', 'stato:2026-12-11']);
+      return out;
+    } },
     // Drum Circle 11.12 spostato alle 20:00 per motivi logistici (richiesta dell'utente, 11.12): ora nel foglio (conferme
     // nuove e prenotazioni aperte fino alle 20:00), poi l'avviso a tutti gli iscritti al Drum Circle, con la copia di prova a Pietro.
     { id: 'drumcircle-ore20-2026-12-11', fai: function () {
