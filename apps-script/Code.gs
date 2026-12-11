@@ -241,6 +241,7 @@ function doGet(e) {
     riga('Mail Vibes secondo Brevo', 'VIBES_VERIFICA') +
     riga('Mail invito', 'INVITO_ESITO') +
     riga('Mail invito, destinatari', 'INVITO_CONTEGGIO') +
+    riga('Drum Circle, PayPal ai già prenotati', 'DRUMCIRCLE_PAYPAL_ESITO') +
     riga('Eventi Brevo', 'EVENTI_BREVO') +
     '<p>Sveglia automatica: ' + sveglia + '</p>' +
     erroriAggiornamenti_() + colonneSfasate_(ss) + confermeInSospeso_(db) + (s ? gruppiInSospeso_(db, s.id) : '') + '</div>';
@@ -362,6 +363,11 @@ function aggiornamentiUnaTantum_() {
       if (!e) throw new Error('attività drumcircle-2026-12-11 non trovata');
       aggiorna_(db[FOGLIO_ATTIVITA], e, { pagamento: 'paypal:romina.pincha9@gmail.com' });
     } },
+    // conferma rimandata con l'indirizzo PayPal a chi ha prenotato il Drum Circle quando c'era ancora XXX
+    // (richiesta dell'utente, 11.12). Prima la prova a Pietro e il conteggio: l'invio vero dopo l'ok sulla prova.
+    { id: 'drumcircle-paypal-prova-2026-12-11', fai: function () { paypalDrumCircle_('pietrosantoro90@gmail.com'); } },
+    // invio vero a tutti i prenotati con XXX (l'utente, 11.12: "manda a tutti", senza aspettare la prova)
+    { id: 'drumcircle-paypal-invio-2026-12-11', fai: function () { paypalDrumCircle_(); } },
     // workshop di manga dell'11.12: prenotazioni chiuse (richiesta dell'utente, 11.12; il bottone in home era già stato tolto)
     { id: 'manga-chiuso-2026-12-11', fai: function () {
       var db = carica_([FOGLIO_ATTIVITA]);
@@ -1268,6 +1274,44 @@ function orarioPrenotazione_(r) {
 // Con "paypal:<indirizzo>" (Drum Circle 11.12, richiesta dell'utente 06.12): stesso riquadro, ma con l'indirizzo PayPal
 // a cui mandare il contributo (causale nome e cognome) al posto del bottone.
 // o.prefisso: '[Prova] ' per le prove
+// Drum Circle 11.12: chi ha prenotato prima dell'indirizzo PayPal vero (voce drumcircle-paypal-2026-12-11) riceve di nuovo la
+// conferma, con in cima la nota di correzione. prova = un indirizzo: manda solo a lui (dati di prova) e conta i destinatari veri.
+// Indirizzi fatti in DRUMCIRCLE_PAYPAL_FATTI, così un secondo giro non rimanda. Esito in DRUMCIRCLE_PAYPAL_ESITO.
+function paypalDrumCircle_(prova) {
+  var props = PropertiesService.getScriptProperties();
+  var quando = props.getProperty('fatto:drumcircle-paypal-2026-12-11');
+  if (!quando) throw new Error('indirizzo PayPal non ancora nel foglio');
+  var limite = new Date(quando);
+  var db = carica_(['Serate', FOGLIO_ATTIVITA, 'Prenotazioni']);
+  var ev = evento_(db, 'drumcircle-2026-12-11');
+  if (!ev || !ev.paypal || ev.paypal === 'XXX') throw new Error('indirizzo PayPal non valido: ' + (ev && ev.paypal));
+  var s = serata_(db, ev.serata);
+  var fatti = (props.getProperty('DRUMCIRCLE_PAYPAL_FATTI') || '').split('\n').filter(String);
+  var visti = {};
+  var lista = prenotazioniDi_(db, ev).filter(function (r) {
+    var d = r.creato instanceof Date ? r.creato : new Date(r.creato);
+    var e = normEmail_(r.email);
+    if (!e || visti[e] || isNaN(d) || d >= limite || fatti.indexOf(e) >= 0) return false;
+    visti[e] = true;
+    return true;
+  });
+  var o = { correzione: true };
+  var esito = new Date().toISOString().slice(0, 16) + ' ';
+  if (prova) {
+    o.prefisso = '[Prova] ';
+    var canale = emailConfermaAttivita_(ev, { nome: 'Pietro', cognome: 'Prova', telefono: '+39 333 123 4567', email: prova, persone: '' }, s, o);
+    props.setProperty('DRUMCIRCLE_PAYPAL_ESITO', esito + 'prova ' + canale + ' · da mandare a ' + lista.length + ' prenotati');
+    return;
+  }
+  var inviate = 0, errori = 0;
+  lista.forEach(function (r) {
+    try { emailConfermaAttivita_(ev, r, s, o); inviate++; fatti.push(normEmail_(r.email)); }
+    catch (err) { errori++; console.error('PayPal Drum Circle non inviato: ' + err); }
+  });
+  props.setProperty('DRUMCIRCLE_PAYPAL_FATTI', fatti.join('\n'));
+  props.setProperty('DRUMCIRCLE_PAYPAL_ESITO', esito + inviate + ' inviate, ' + errori + ' non riuscite');
+}
+
 function emailConfermaAttivita_(ev, r, s, o) {
   o = o || {};
   var titolo = ev.titolo || ev.id;
@@ -1305,6 +1349,9 @@ function emailConfermaAttivita_(ev, r, s, o) {
   var corpo =
     kicker_(paga ? 'Prenotazione ricevuta' : 'Prenotazione confermata') +
     titolo_('Ciao ' + esc_(r.nome) + (paga ? ', manca un ultimo passo' : ', ti aspettiamo')) +
+    // o.correzione (Drum Circle 11.12): la prima conferma aveva un indirizzo PayPal segnaposto
+    (o.correzione ? paragrafo_('Nella prima mail di conferma l\'indirizzo PayPal era sbagliato: quello giusto è qui sotto. ' +
+      'Se hai già pagato, ignora questa mail.') : '') +
     riquadroPaga +
     paragrafo_(paga ? 'Abbiamo ricevuto la tua prenotazione per <strong>' + esc_(titolo) + '</strong>.'
       : 'Il tuo posto per <strong>' + esc_(titolo) + '</strong> è prenotato.') +
@@ -1313,14 +1360,15 @@ function emailConfermaAttivita_(ev, r, s, o) {
     (s && s.capienza ? paragrafo_('Dopo, la serata bolla® continua: se non l\'hai ancora fatto, prenota anche il pass gratuito.') +
       bottone_(CONFIG.sito + '/?serata=' + encodeURIComponent(s.id) + '#prenota', 'Prenota il pass', true) : '') +
     nota_('Non puoi più venire? Rispondi a questa email: liberiamo il posto per qualcun altro.');
-  var testo = (paga ? 'ATTENZIONE: ' + avvisoPaga + '\n' + (link ? 'Paga qui: ' + link
+  var testo = (o.correzione ? "Nella prima mail di conferma l'indirizzo PayPal era sbagliato: quello giusto è qui sotto. Se hai già pagato, ignora questa mail.\n\n" : '') +
+    (paga ? 'ATTENZIONE: ' + avvisoPaga + '\n' + (link ? 'Paga qui: ' + link
       : 'Paga con PayPal' + (ev.contributo ? ' ' + ev.contributo : '') + " all'indirizzo " + paypal + ', causale: ' + causale) + '\n\n' +
       'Ciao ' + r.nome + ', abbiamo ricevuto la tua prenotazione per ' + titolo + '.\n\n'
     : 'Ciao ' + r.nome + ', il tuo posto per ' + titolo + ' è prenotato.\n\n') +
     righe.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') +
     (ev.contributo && !paga ? '\n\nTi contatteremo a brevissimo con le indicazioni per il pagamento del contributo.' : '') +
     '\n\nNon puoi più venire? Rispondi a questa email: liberiamo il posto per qualcun altro.';
-  return invia_(r.email, (o.prefisso || '') + (paga ? 'Prenotazione ricevuta, completa il pagamento — ' : 'Prenotazione confermata — ') + titolo +
+  return invia_(r.email, (o.prefisso || '') + (o.correzione ? 'Indirizzo PayPal corretto — ' : paga ? 'Prenotazione ricevuta, completa il pagamento — ' : 'Prenotazione confermata — ') + titolo +
     (quando ? ' · ' + Utilities.formatDate(ev.inizio, TZ, 'dd.MM') : ''),
     testo, layout_({ banner: 'banner-logo.jpg', anteprima: paga ? avvisoPaga : 'Il tuo posto è prenotato' + (quando ? ': ' + quando : ''), corpo: corpo,
       s: { titolo: s ? s.titolo : 'bolla®' }, newsletter: false }));
