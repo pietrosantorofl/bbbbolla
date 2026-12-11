@@ -824,7 +824,7 @@ window.BOLLA = {
     {
       // bbbbolla.it/prenota.html?e=manga-2027-01-22 — copia del workshop di manga dell'11.12, riproposto venerdì 22.01.2027
       // (richiesta dell'utente, 11.12): stessi testi, ora, luogo, contributo e pagamento SumUp (colonna pagamento del foglio Attività).
-      // Senza immagine: la locandina dell'11.12 porta la data dell'11 dicembre. Nessuna serata 2027-01-22 in questo file.
+      // Locandina: quella dell'11.12 con la sola data cambiata (11.12). Nessuna serata 2027-01-22 in questo file.
       id: "manga-2027-01-22",
       tipo: "workshop",
       etichetta: "Workshop",
@@ -841,6 +841,9 @@ window.BOLLA = {
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
       contributo: { it: "contributo 20€", en: "€20 contribution" },
       email: true,                  // email obbligatoria + conferma via email con il contributo (come STEREOCOOL 4.12)
+      locandina: "assets/locandine/2027-01-22-workshop-manga.jpg",   // dal Drive, Social/2027-01-22 — Workshop Manga/Locandine
+      locandinaPrima: true,
+      locandinaFormato: "4:5",
       conduttori: [
         { nome: "CHE", ruolo: { it: "autore di MURDAH SRVC", en: "author of MURDAH SRVC" },
           instagram: "murdahsrvc" }
