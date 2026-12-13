@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- pagina nascosta: non collegata dal resto del sito e fuori dai motori di ricerca.
+       Tutti i percorsi partono dalla radice del sito (base ../), così css, js e demo restano gli stessi.
+       Stessa struttura della cena del 13.11 (13nov-cucinaromantica/): data, ora e luogo nella voce di config.js. -->
+  <base href="../">
+  <title>Cucina Romantica &amp; Valerio Brunetto · Le Feste, 18 dicembre — bolla®</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Cucina Romantica &amp; Valerio Brunetto, pop-up delle feste al MONO. Venerdì 18 dicembre 2026, cucina aperta dalle 19:00, con la serata bolla®. Prenota il tuo tavolo, i posti sono limitati.">
+  <meta name="theme-color" content="#e9e7e3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cucina Romantica &amp; Valerio Brunetto · Le Feste · 18/12">
+  <meta property="og:description" content="Pop-up delle feste al MONO. Venerdì 18 dicembre dalle 19:00, con la serata bolla®. Prenota il tuo tavolo, i posti sono limitati.">
+  <meta property="og:image" content="https://bbbbolla.it/assets/locandine/2026-12-cucina-romantica-feste.jpg">
+  <meta property="og:image:width" content="1104">
+  <meta property="og:image:height" content="1456">
+  <meta property="og:url" content="https://bbbbolla.it/18dic-cucinaromantica/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=202612131900">
+</head>
+<body data-attivita="cucinaromantica-2026-12-18">
+  <header class="topbar">
+    <a href="./" class="topbar__logo" aria-label="bolla® home"><img src="assets/bolla-logo.png" alt="bolla®" width="808" height="312"></a>
+  </header>
+
+  <main class="layout ws">
+    <header class="ws__testa">
+      <p class="eyebrow">Cena · Le Feste · bolla®</p>
+      <h1 class="details__title ws__titolo">Cucina Romantica &amp; Valerio Brunetto</h1>
+      <img class="ws__locandina ws__locandina--testa" src="assets/locandine/2026-12-cucina-romantica-feste.jpg" alt="Locandina disegnata a mano: un grande fiocco verde su fondo rosso con il biglietto Cucina Romantica &amp; Valerio Brunetto x Le Feste, pop-up al MONO: 18/12 + bolla, 21/12 cena special, 29/12 + Caveau" width="1104" height="1456">
+      <dl class="facts">
+        <div><dt>Quando</dt><dd data-bind="quando"></dd></div>
+        <div><dt>Dove</dt><dd data-bind="dove"></dd></div>
+      </dl>
+    </header>
+
+    <aside class="booking" id="prenota" aria-labelledby="booking-title">
+      <div class="card">
+        <div class="card__head">
+          <h2 id="booking-title" class="card__title">Prenota il tavolo</h2>
+          <span class="badge" data-bind="demo" hidden>Demo</span>
+        </div>
+        <p class="card__date" data-bind="data"></p>
+
+        <p class="status" aria-live="polite"><span class="status__dot"></span><span class="status__label">Controllo disponibilità…</span></p>
+        <p class="card__lead">Posti limitati. Lascia nome, cognome, numero di telefono, per quante persone prenoti e a che ora: ti contattiamo solo per comunicazioni sulla cena.</p>
+
+        <form class="form" id="form" novalidate>
+          <div class="field-row">
+            <label class="field">
+              <span>Nome</span>
+              <input name="nome" autocomplete="given-name" required maxlength="60">
+            </label>
+            <label class="field">
+              <span>Cognome</span>
+              <input name="cognome" autocomplete="family-name" required maxlength="60">
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>Telefono</span>
+              <input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" pattern="[0-9+ \(\)\.\/\-]{8,30}" placeholder="+39 333 123 4567">
+            </label>
+            <label class="field">
+              <span>Persone</span>
+              <input name="persone" type="number" inputmode="numeric" min="1" max="70" step="1" value="1" required>
+            </label>
+          </div>
+          <!-- orario di prenotazione: libero, a scelta di chi prenota; finisce nella colonna note del foglio Prenotazioni e nelle email di avviso -->
+          <label class="field">
+            <span>Orario di prenotazione</span>
+            <input name="orario" type="time" required>
+          </label>
+
+          <label class="hp" aria-hidden="true">Sito web <input name="website" tabindex="-1" autocomplete="off"></label>
+
+          <p class="form__error" role="alert" hidden></p>
+          <button class="btn btn--block" type="submit">Prenota il tavolo</button>
+          <p class="form__legal">Cliccando sul bottone accetti che nome, cognome, telefono, numero di persone e orario siano usati solo per gestire la prenotazione e contattarti sulla cena: non li cediamo a terzi e li cancelliamo entro 30 giorni dalla cena. Titolare: Pietro Santoro, <a href="mailto:bollacatania@gmail.com">bollacatania@gmail.com</a>. Altre informazioni nell'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
+        </form>
+
+        <div class="result" hidden tabindex="-1"></div>
+      </div>
+    </aside>
+
+    <section class="ws__corpo">
+      <div class="prose">
+        <p>Cucina Romantica &amp; Valerio Brunetto insieme al MONO per <strong>Le Feste</strong>: un pop-up in tre date, il 18, il 21 e il 29 dicembre.</p>
+        <p>Vieni a provare i piattini firmati Cucina Romantica, che porta sempre con sé prodotti di stagione, ingredienti del territorio, erbe spontanee e tanto cuore.</p>
+        <p>Il 18 la cena è dentro la serata <a href="./">bolla®</a>: cucina aperta dalle 19 alle 23, poi Cratere Centrale live e i DJ set.</p>
+        <h2 class="menu__titolo">Il menù</h2>
+        <ul class="menu">
+          <li><strong>Arancini ricotta salata &amp; verdure selvatiche</strong> <span>4€</span></li>
+          <li><strong>Toast coppa, fontina e maio al rafano</strong> <span>7€</span></li>
+          <li><strong>Hummus di lenticchie gialle, cavolo fermentato e lenticchie croccanti</strong> <span>8€</span></li>
+          <li><strong>Baccalà mantecato, aglio nero, polenta croccante</strong> <span>12€</span></li>
+          <li><strong>Lasagne ai funghi e besciamella allo zafferano</strong> <span>14€</span></li>
+          <li><strong>Crostata ricotta e corbezzolo</strong> <span>7€</span></li>
+        </ul>
+        <h2 class="menu__titolo">Cosa beviamo?</h2>
+        <p>Valerio Brunetto consiglia <strong>TRE.MI.LA</strong>.</p>
+        <p>Tre.Mi.La è la piccola azienda vitivinicola artigianale fondata da Gloria Di Paola nel 2019, alle pendici dell’Etna. Il nome unisce i tre paesi delle sue radici: Trecastagni, Milo e Lavinaio.</p>
+        <p>Vigne lavorate a mano, nel rispetto della biodiversità: Carricante, Catarratto e Nerello Mascalese, con un obiettivo: vinificare su tutti e quattro i versanti del vulcano.</p>
+        <p><strong>Prenota il tuo tavolo: i posti sono limitati.</strong></p>
+        <p>Listening session by <a href="https://www.instagram.com/bbbbolla/" target="_blank" rel="noopener">@bbbbolla</a> &amp; <a href="https://www.instagram.com/lacasetta____/" target="_blank" rel="noopener">@lacasetta____</a>. Start ore 19:00.</p>
+        <p>Vi aspettiamo!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/bolla-logo.png" alt="bolla®" class="footer__logo" width="808" height="312" loading="lazy">
+    <nav class="social" aria-label="Contatti e social">
+      <a href="https://www.instagram.com/bbbbolla/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="pieno"/></svg>
+      </a>
+      <a href="https://www.facebook.com/people/BOLLA/61595612496320/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pieno" d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H9.2v3h2.5V21z"/></svg>
+      </a>
+      <a href="mailto:bollacatania@gmail.com" aria-label="Email: bollacatania@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+      </a>
+    </nav>
+    <p class="footer__small"><a href="privacy.html">Privacy</a> · © 2026 bolla®</p>
+  </footer>
+
+  <a href="18dic-cucinaromantica/#prenota" class="mobile-cta btn">Prenota il tavolo</a>
+
+  <script src="js/config.js?v=202612131900"></script>
+  <script src="js/demo.js?v=202612131900"></script>
+  <script src="js/cena.js?v=202612131900"></script>
+</body>
+</html>

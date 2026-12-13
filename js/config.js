@@ -500,6 +500,12 @@ window.BOLLA = {
       locandinaHero: { src: "assets/locandine/2026-12-11-serata.jpg", formato: "4:5", grande: true,
         alt: { it: "Locandina della serata dell'11 dicembre 2026 al MONO: workshop Disegna il tuo Yonkoma, Drum Circle, autoproduzione di sale aromatico e stampa artigianale; Officina Tropicale live & impro; Turkistan, Parallel, Franzuá DJ set; monAmour, cucina aperta dalle 19 alle 23",
                en: "Poster of the 11 December 2026 night at MONO: workshops Draw your own Yonkoma, Drum Circle, homemade aromatic salt and hand printing; Officina Tropicale live & impro; Turkistan, Parallel, Franzuá DJ set; monAmour, kitchen open 7–11 pm" } },
+      // locandine per Eventi passati (richiesta dell'utente, 13.12): serata, workshop di manga, Drum Circle
+      locandine: [
+        { src: "assets/locandine/2026-12-11-serata.jpg", alt: { it: "Locandina della serata dell'11 dicembre 2026", en: "Poster of the 11 December 2026 night" } },
+        { src: "assets/locandine/2026-12-11-workshop-manga.jpg", alt: { it: "Locandina del workshop di manga con CHE", en: "Poster of the manga workshop with CHE" } },
+        { src: "assets/locandine/2026-12-11-workshop-drum-circle.jpg", alt: { it: "Locandina del Drum Circle con Romina Adorno Pincha", en: "Poster of the Drum Circle with Romina Adorno Pincha" } }
+      ],
       senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
       orario: { inizio: "19:00", fine: null },   // i workshop dell'11.12 iniziano alle 19:00
       luogo: {
@@ -590,6 +596,63 @@ window.BOLLA = {
           }
         },
         { nome: "MONAMOUR", tag: { it: "Cucina dalle 19 alle 23", en: "Kitchen 7–11 pm" }, minore: true }
+      ]
+    },
+    {
+      // 18.12 (richiesta dell'utente, 13.12): locandina della serata in home e palette della home presa dalla locandina
+      // (tema "neon": fondo prugna scuro, verde fluo, magenta; css/style.css .tema-neon). Line-up dalla locandina.
+      // Pass singoli e 5€ dopo le 22:30 come l'11.12 (scelta di Claude, da confermare con l'utente).
+      id: "2026-12-18",
+      data: "2026-12-18",
+      tema: "neon",
+      passSingolo: true,
+      locandinaHero: { src: "assets/locandine/2026-12-18-serata.jpg", formato: "4:5", grande: true,
+        alt: { it: "Locandina della serata del 18 dicembre 2026 al MONO: Cratere Centrale live; Franco Corica, Franzuá, Barbarella le Mariage DJ set; workshop Come creare il tuo Ojo de Dios con Alessia Volpe e Apprendi l'arte del linoleum con Agata Vitale; Cucina Romantica, cucina aperta dalle 19 alle 23",
+               en: "Poster of the 18 December 2026 night at MONO: Cratere Centrale live; Franco Corica, Franzuá, Barbarella le Mariage DJ set; workshops Make your own Ojo de Dios with Alessia Volpe and Learn the art of linocut with Agata Vitale; Cucina Romantica, kitchen open 7–11 pm" } },
+      locandine: [
+        { src: "assets/locandine/2026-12-18-serata.jpg", alt: { it: "Locandina della serata del 18 dicembre 2026", en: "Poster of the 18 December 2026 night" } },
+        { src: "assets/locandine/2026-12-cucina-romantica-feste.jpg", alt: { it: "Locandina del pop-up delle feste di Cucina Romantica & Valerio Brunetto al MONO", en: "Poster of the Cucina Romantica & Valerio Brunetto holiday pop-up at MONO" } }
+      ],
+      senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
+      orario: { inizio: "19:00", fine: null },
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      lineup: [
+        {
+          nome: { it: "Come creare il tuo Ojo de Dios", en: "Make your own Ojo de Dios" }, ora: "19:00", tag: "Workshop",
+          note: { it: "con Alessia Volpe", en: "with Alessia Volpe" },
+          attivita: "ojodedios-2026-12-18",
+          bottone: { it: "Prenota Ojo de Dios", en: "Book Ojo de Dios" },
+          dettagli: {
+            testo: [
+              { it: "ELEMENTA — ARIA. Invisible Threads: l’antica arte dell’Ojo de Dios, oggetto rituale della cultura Wixárika, intrecciando fili di lana colorata su bastoncini di legno.",
+                en: "ELEMENTA — AIR. Invisible Threads: the ancient art of the Ojo de Dios, a ritual object of the Wixárika culture, weaving coloured wool around wooden sticks." }
+            ],
+            persone: [
+              { nome: "Alessia Volpe", ruolo: { it: "educatrice esperienziale, fondatrice di TSO", en: "experiential educator, founder of TSO" } }
+            ]
+          }
+        },
+        {
+          nome: { it: "Apprendi l’arte del linoleum", en: "Learn the art of linocut" }, ora: "19:00", tag: "Workshop",
+          note: { it: "con Agata Vitale", en: "with Agata Vitale" },
+          attivita: "linoleum-2026-12-18",
+          bottone: { it: "Prenota linoleum", en: "Book linocut" }
+        },
+        {
+          nome: "Cucina Romantica", ora: "19:00", tag: { it: "Cena · cucina aperta 19–23", en: "Dinner · kitchen open 7–11 pm" },
+          note: { it: "& Valerio Brunetto, pop-up delle feste", en: "& Valerio Brunetto, holiday pop-up" },
+          attivita: "cucinaromantica-2026-12-18",
+          bottone: { it: "Prenota il tavolo", en: "Book a table" }
+        },
+        { nome: "CRATERE CENTRALE", tag: "Live", main: true },
+        {
+          nome: "Franco Corica · Franzuá · Barbarella le Mariage", tag: "DJ set",
+          artisti: [{ nome: "Franco Corica" }, { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" }, { nome: "Barbarella le Mariage" }]
+        }
       ]
     }
   ],
@@ -901,6 +964,108 @@ window.BOLLA = {
           en: "The Lab is led by Romina Adorno Pincha, a percussionist with twenty years of experience, Drum Circle facilitator and director of BandaCircular." },
         { it: "Contributo per partecipare: 8€. Posti limitati: la prenotazione è effettiva solo dopo il pagamento con PayPal, con le indicazioni che trovi nella mail di conferma.",
           en: "Contribution to take part: €8. Limited places: your booking is confirmed only after paying with PayPal, following the instructions in the confirmation email." }
+      ]
+    },
+    // Cucina Romantica & Valerio Brunetto, pop-up delle feste al MONO (richiesta dell'utente, 13.12): tre cene con la stessa
+    // struttura della cena del 13.11 (pagina nascosta, js/cena.js, testi e menù nell'HTML, locandina col fiocco verde sul rosso
+    // + logo bolla® bianco in basso a destra (richiesta dell'utente): assets/locandine/2026-12-cucina-romantica-feste.jpg).
+    {
+      // bbbbolla.it/18dic-cucinaromantica/ — 18.12 + bolla®, menù alla carta dalla foto dell'utente
+      id: "cucinaromantica-2026-12-18",
+      tipo: "cena",
+      pagina: "18dic-cucinaromantica/",
+      etichetta: "Cena",
+      serata: "2026-12-18",
+      ora: "19:00",
+      durata: 3,
+      titolo: "Cucina Romantica & Valerio Brunetto",
+      sottotitolo: "Le Feste — pop-up al MONO",
+      bottone: { it: "Prenota il tavolo", en: "Book a table" }
+    },
+    {
+      // bbbbolla.it/21dic-cucinaromantica/ — 21.12 cena special, menù fisso di 5 portate (da definire). Nessuna serata bolla®.
+      id: "cucinaromantica-2026-12-21",
+      tipo: "cena",
+      pagina: "21dic-cucinaromantica/",
+      etichetta: "Cena special",
+      data: "2026-12-21",
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      ora: "19:00",
+      durata: 3,
+      titolo: "Cucina Romantica & Valerio Brunetto",
+      sottotitolo: "Le Feste — cena special al MONO",
+      bottone: { it: "Prenota il tavolo", en: "Book a table" }
+    },
+    {
+      // bbbbolla.it/29dic-cucinaromantica/ — 29.12 + Caveau, stesso menù del 18.12. Nessuna serata bolla®.
+      id: "cucinaromantica-2026-12-29",
+      tipo: "cena",
+      pagina: "29dic-cucinaromantica/",
+      etichetta: "Cena",
+      data: "2026-12-29",
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      ora: "19:00",
+      durata: 3,
+      titolo: "Cucina Romantica & Valerio Brunetto",
+      sottotitolo: "Le Feste — pop-up al MONO",
+      bottone: { it: "Prenota il tavolo", en: "Book a table" }
+    },
+    {
+      // bbbbolla.it/prenota.html?e=ojodedios-2026-12-18 — testo di Alessia Volpe (richiesta dell'utente, 13.12).
+      // Posti: li scrive l'utente nella colonna posti del foglio Attività. Ora 19:00 e niente contributo: da confermare.
+      id: "ojodedios-2026-12-18",
+      tipo: "workshop",
+      etichetta: "Workshop",
+      serata: "2026-12-18",
+      ora: "19:00",
+      durata: 2,
+      titolo: { it: "Come creare il tuo Ojo de Dios", en: "Make your own Ojo de Dios" },
+      sottotitolo: { it: "ELEMENTA — ARIA · Invisible Threads — con Alessia Volpe", en: "ELEMENTA — AIR · Invisible Threads — with Alessia Volpe" },
+      bottone: { it: "Prenota il workshop", en: "Book the workshop" },
+      email: true,
+      conduttori: [
+        { nome: "Alessia Volpe", ruolo: { it: "educatrice esperienziale, fondatrice di TSO", en: "experiential educator, founder of TSO" } }
+      ],
+      testo: [
+        { it: "Scopriremo l’antica arte dell’Ojo de Dios, oggetto rituale della cultura Wixárika, simbolo di protezione e visione spirituale.",
+          en: "We will discover the ancient art of the Ojo de Dios, a ritual object of the Wixárika culture and a symbol of protection and spiritual vision." },
+        { it: "Attraverso l’intreccio di fili di lana colorata su bastoncini di legno, ciascuno realizzerà la propria creazione geometrica, da affidare simbolicamente al vento.",
+          en: "By weaving coloured wool threads around wooden sticks, everyone will make their own geometric creation, to be symbolically entrusted to the wind." },
+        { it: "Un’esperienza tra arte e ritualità, per riscoprire il valore della lentezza, del gesto manuale e dei legami invisibili che ci uniscono.",
+          en: "An experience between art and ritual, to rediscover the value of slowness, of handwork and of the invisible threads that connect us." },
+        { it: "Condotto da Alessia Volpe, educatrice esperienziale e fondatrice di TSO, ideatrice di esperienze in cui arte, natura e connessioni umane si intrecciano.",
+          en: "Led by Alessia Volpe, experiential educator and founder of TSO, who creates experiences where art, nature and human connections intertwine." },
+        { it: "Ancient rituals for contemporary humans.", en: "Ancient rituals for contemporary humans." },
+        { it: "Posti limitati: è richiesta la prenotazione.", en: "Limited places: booking required." }
+      ]
+    },
+    {
+      // bbbbolla.it/prenota.html?e=linoleum-2026-12-18 — workshop di linoleum con Agata Vitale (richiesta dell'utente, 13.12).
+      // Descrizione in arrivo dall'utente: per ora testo segnaposto. Posti dal foglio Attività; ora 19:00 da confermare.
+      id: "linoleum-2026-12-18",
+      tipo: "workshop",
+      etichetta: "Workshop",
+      serata: "2026-12-18",
+      ora: "19:00",
+      durata: 2,
+      titolo: { it: "Apprendi l’arte del linoleum", en: "Learn the art of linocut" },
+      sottotitolo: { it: "con Agata Vitale", en: "with Agata Vitale" },
+      bottone: { it: "Prenota il workshop", en: "Book the workshop" },
+      email: true,
+      conduttori: [
+        { nome: "Agata Vitale", ruolo: { it: "linoleografia", en: "linocut" } }
+      ],
+      testo: [
+        { it: "Descrizione del workshop in arrivo.", en: "Workshop description coming soon." },
+        { it: "Posti limitati: è richiesta la prenotazione.", en: "Limited places: booking required." }
       ]
     }
   ],

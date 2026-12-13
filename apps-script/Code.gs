@@ -356,6 +356,52 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // serata bolla® del 18.12 (richiesta dell'utente, 13.12: locandina in home). Solo se manca: capienza 300, pass singoli
+    // come l'11.12, automazioni spente come CONFIG.nuovaSerata. Svuota la cache dello stato, così il sito la vede subito.
+    { id: 'serata-2026-12-18', fai: function () {
+      assicuraColonne_('Serate');
+      var db = carica_(['Serate']);
+      var r = trova_(db.Serate, 'id', '2026-12-18');
+      if (r) aggiorna_(db.Serate, r, { pass_singolo: 'TRUE' });
+      else {
+        var n = CONFIG.nuovaSerata;
+        appendi_('Serate', { id: '2026-12-18', titolo: 'bolla®', data: '2026-12-18', capienza: 300, aperta: 'TRUE', pass_singolo: 'TRUE',
+          promemoria: n.promemoria, solleciti: n.solleciti, regalo: n.regalo });
+      }
+      CacheService.getScriptCache().remove('stato:2026-12-18');
+    } },
+    // Cucina Romantica & Valerio Brunetto, pop-up delle feste (richiesta dell'utente, 13.12): tre cene come quella del 13.11,
+    // pagine nascoste bbbbolla.it/18dic-, 21dic-, 29dic-cucinaromantica/. 70 posti, nessun limite di persone per prenotazione
+    // (= i posti), prenotazioni fino alle 19:00 del giorno, avviso con l'elenco a Pietro e a Cucina Romantica.
+    // 21 e 29 non hanno una serata bolla®: il giorno viene dalla colonna serata (come manga 22.01).
+    { id: 'cene-cucinaromantica-2026-12', fai: function () {
+      assicuraColonne_(FOGLIO_ATTIVITA);
+      var db = carica_([FOGLIO_ATTIVITA]);
+      [['2026-12-18', '18dic', 'Cena — Cucina Romantica & Valerio Brunetto, Le Feste (+ bolla®)'],
+       ['2026-12-21', '21dic', 'Cena special — Cucina Romantica & Valerio Brunetto, Le Feste'],
+       ['2026-12-29', '29dic', 'Cena — Cucina Romantica & Valerio Brunetto, Le Feste (+ Caveau)']].forEach(function (c) {
+        var id = 'cucinaromantica-' + c[0];
+        var campi = { serata: c[0], tipo: 'cena', titolo: c[2], inizio: "'19:00", prenotazione: true, posti: 70, max_persone: 70,
+          attivo: 'TRUE', avvisa: 'pietrosantoro90@gmail.com, romanticacucina@gmail.com', link: CONFIG.sito + '/' + c[1] + '-cucinaromantica/' };
+        var e = trova_(db[FOGLIO_ATTIVITA], 'id', id);
+        if (e) aggiorna_(db[FOGLIO_ATTIVITA], e, campi);
+        else appendi_(FOGLIO_ATTIVITA, Object.assign({ id: id }, campi));
+      });
+    } },
+    // workshop del 18.12 (richiesta dell'utente, 13.12): Ojo de Dios con Alessia Volpe e linoleum con Agata Vitale,
+    // pagine prenota.html?e=<id> (link scritto dalla sveglia), una persona per prenotazione, email con conferma, avviso a Pietro.
+    // Posti VUOTI (= nessun limite) finché l'utente non scrive il numero nella colonna posti: lo decide lui.
+    // Si crea solo se manca, così non cancella i posti scritti a mano se la voce ripartisse.
+    { id: 'workshop-2026-12-18', fai: function () {
+      assicuraColonne_(FOGLIO_ATTIVITA);
+      var db = carica_([FOGLIO_ATTIVITA]);
+      [['ojodedios-2026-12-18', 'Workshop Ojo de Dios con Alessia Volpe'],
+       ['linoleum-2026-12-18', 'Workshop di linoleum con Agata Vitale']].forEach(function (w) {
+        if (trova_(db[FOGLIO_ATTIVITA], 'id', w[0])) return;
+        appendi_(FOGLIO_ATTIVITA, { id: w[0], serata: '2026-12-18', tipo: 'workshop', titolo: w[1], inizio: "'19:00",
+          prenotazione: true, posti: '', max_persone: '', attivo: 'TRUE', avvisa: 'pietrosantoro90@gmail.com', email: true, contributo: '', pagamento: '' });
+      });
+    } },
     // 38 QR di un'altra biglietteria per la serata dell'11.12 (richiesta dell'utente, 11.12), come il 4.12:
     // pass su invito confermati, rif 'qr-esterni', contano nella capienza. Esito: "QR esterni" nella pagina di stato.
     { id: 'qr-esterni-2026-12-11', fai: function () {

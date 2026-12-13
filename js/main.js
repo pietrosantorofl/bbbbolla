@@ -22,6 +22,16 @@
   // pass: false = serata senza pass gratuiti (niente scheda, niente bottoni "Prenota pass"): restano workshop e cena
   var conPass = serata.pass !== false;
 
+  // tema: palette della home presa dalla locandina della serata (es. "neon" il 18.12, css/style.css .tema-neon).
+  // Logo bolla® nero → versione colorata del tema (assets/bolla-logo-<colore>.png).
+  var TEMI = { neon: { logo: "assets/bolla-logo-verde.png", colore: "#241b27" } };
+  if (serata.tema && TEMI[serata.tema]) {
+    document.documentElement.classList.add("tema-" + serata.tema);
+    Array.prototype.forEach.call(document.querySelectorAll('img[src="assets/bolla-logo.png"]'), function (i) { i.src = TEMI[serata.tema].logo; });
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.content = TEMI[serata.tema].colore;
+  }
+
   /* ---------- helpers ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }

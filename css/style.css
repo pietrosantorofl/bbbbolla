@@ -685,3 +685,50 @@ a { color: inherit; }
 }
 /* conferma di prenotazione: il contributo per partecipare in evidenza */
 .done__contributo { font-weight: 700; }
+
+/* ============================================================
+   Tema "neon" (serata 18.12, voce tema in config.js): palette della locandina.
+   Fondo prugna scuro con aloni magenta/viola, testo e bordi verde fluo come le scritte della locandina.
+   main.js mette la classe .tema-neon su <html> e cambia il logo nero con assets/bolla-logo-verde.png.
+   ============================================================ */
+.tema-neon {
+  --paper: #241b27;
+  --paper-2: #2f2333;
+  --ink: #00f25e;
+  --muted: #d3a9d8;
+  --line: rgba(0, 242, 94, .28);
+  --pink: #e0309a;
+  --magenta: #b0278d;
+  --red: #ab1d47;
+  --orange: #952fa2;
+  --navy: #7a2aa0;
+  --ok: #00f25e;
+  --err: #ff6b8a;
+  color-scheme: dark;
+}
+.tema-neon body {
+  background:
+    radial-gradient(60vmax 50vmax at 0% 10%, rgba(176, 39, 141, .35), transparent 70%),
+    radial-gradient(55vmax 45vmax at 100% 55%, rgba(149, 47, 162, .32), transparent 70%),
+    radial-gradient(50vmax 40vmax at 20% 100%, rgba(171, 29, 71, .30), transparent 70%),
+    var(--paper);
+  background-attachment: fixed;
+}
+/* grana: sul fondo scuro schiarisce un po' invece di scurire, come la locandina */
+.tema-neon body::after { mix-blend-mode: overlay; opacity: .35; }
+.tema-neon .prose, .tema-neon .info { color: #f1e4f2; }
+.tema-neon .info { color: var(--muted); }
+.tema-neon .field input, .tema-neon .field select, .tema-neon .field textarea,
+.tema-neon .group, .tema-neon .card { background-color: var(--paper-2); color: #f6ecf7; }
+.tema-neon .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2300f25e' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+.tema-neon .field input::placeholder { color: rgba(211, 169, 216, .6); }
+.tema-neon .field input:focus, .tema-neon .field select:focus { box-shadow: 0 0 0 3px rgba(0, 242, 94, .25); }
+/* bottone pieno: verde con testo prugna; al passaggio del mouse lo sfumato magenta/viola con testo chiaro */
+.tema-neon .btn { color: var(--paper); }
+.tema-neon .btn:hover, .tema-neon .btn:focus-visible { color: #fff; }
+.tema-neon .btn--ghost { color: var(--ink); }
+.tema-neon .hero__sfera > img { filter: drop-shadow(18px 28px 40px rgba(0, 242, 94, .22)); }
+.tema-neon .notice { background: rgba(0, 242, 94, .08); }
+.tema-neon .form__error { background: rgba(255, 107, 138, .12); }
