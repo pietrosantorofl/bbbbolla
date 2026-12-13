@@ -357,6 +357,14 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // workshop di linoleum 18.12 (richiesta dell'utente, 13.12): contributo 10€ e pagamento con il link PayPal.me di Agata Vitale
+    // (colonna pagamento con URL https: la conferma mostra il bottone "Paga ora").
+    { id: 'linoleum-pagamento-2026-12-13', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'linoleum-2026-12-18');
+      if (!e) throw new Error('attività linoleum-2026-12-18 non trovata');
+      aggiorna_(db[FOGLIO_ATTIVITA], e, { contributo: '10€', pagamento: 'https://www.paypal.me/AgataVitale' });
+    } },
     // email di prenotazione confermata delle 5 attività del 18–29.12, solo a pietrosantoro90 (richiesta dell'utente, 13.12).
     // Le cene non chiedono l'email a chi prenota: per loro è solo un'anteprima di come sarebbe la conferma.
     // Esito (canale per attività) in PROVE_FESTE_ESITO, nella pagina di stato.

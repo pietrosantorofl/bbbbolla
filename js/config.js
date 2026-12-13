@@ -1060,13 +1060,15 @@ window.BOLLA = {
       titolo: { it: "Apprendi l’arte del linoleum", en: "Learn the art of linocut" },
       sottotitolo: { it: "con Agata Vitale", en: "with Agata Vitale" },
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
-      email: true,
+      contributo: { it: "contributo 10€", en: "€10 contribution" },   // richiesta dell'utente, 13.12
+      email: true,                  // conferma via email con il link PayPal di Agata (colonna pagamento del foglio Attività)
       conduttori: [
         { nome: "Agata Vitale", ruolo: { it: "linoleografia", en: "linocut" } }
       ],
       testo: [
         { it: "Descrizione del workshop in arrivo.", en: "Workshop description coming soon." },
-        { it: "Posti limitati: è richiesta la prenotazione.", en: "Limited places: booking required." }
+        { it: "Contributo per partecipare: 10€. Posti limitati: la prenotazione è effettiva solo dopo il pagamento con PayPal, con il link che trovi nella mail di conferma.",
+          en: "Contribution to take part: €10. Limited places: your booking is confirmed only after paying with PayPal, via the link in the confirmation email." }
       ]
     }
   ],
