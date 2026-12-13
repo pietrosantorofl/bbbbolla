@@ -632,7 +632,8 @@ window.BOLLA = {
                 en: "ELEMENTA — AIR. Invisible Threads: the ancient art of the Ojo de Dios, a ritual object of the Wixárika culture, weaving coloured wool around wooden sticks." }
             ],
             persone: [
-              { nome: "Alessia Volpe", ruolo: { it: "educatrice esperienziale, fondatrice di TSO", en: "experiential educator, founder of TSO" } }
+              { nome: "Alessia Volpe", foto: "assets/artisti/2026-12-18/alessia-volpe-ritratto.jpg",
+                ruolo: { it: "educatrice esperienziale, fondatrice di TSO", en: "experiential educator, founder of TSO" } }
             ]
           }
         },
@@ -1032,6 +1033,16 @@ window.BOLLA = {
       sottotitolo: { it: "ELEMENTA — ARIA · Invisible Threads — con Alessia Volpe", en: "ELEMENTA — AIR · Invisible Threads — with Alessia Volpe" },
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
       email: true,
+      // foto dell'utente (13.12): un Ojo de Dios sopra il testo, poi altri lavori e il ritratto di Alessia dopo il testo
+      locandina: "assets/artisti/2026-12-18/ojo-de-dios.jpg",
+      locandinaPrima: true,
+      locandinaFormato: "2:3",
+      fotoDopo: [
+        { src: "assets/artisti/2026-12-18/ojo-de-dios-gruppo.jpg", formato: "1008:1166",
+          alt: { it: "Ojo de Dios di lana colorata appesi a un muro al sole, con nappe e perline di legno", en: "Colourful wool Ojo de Dios hanging on a sunlit wall, with tassels and wooden beads" } },
+        { src: "assets/artisti/2026-12-18/alessia-volpe.jpg", formato: "912:902",
+          alt: { it: "Alessia Volpe sorride, con un foulard verde e azzurro tra i capelli", en: "Alessia Volpe smiling, with a green and blue scarf in her hair" } }
+      ],
       conduttori: [
         { nome: "Alessia Volpe", ruolo: { it: "educatrice esperienziale, fondatrice di TSO", en: "experiential educator, founder of TSO" } }
       ],

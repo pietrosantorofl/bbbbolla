@@ -100,6 +100,17 @@
       n.parentNode.insertBefore(img, n);
     });
   });
+  // fotoDopo: foto dopo il testo, una sotto l'altra (es. lavori e ritratto di Alessia Volpe, Ojo de Dios 18.12)
+  (function () {
+    var ultimo = $('[data-bind="testo"]');
+    (W.fotoDopo || []).forEach(function (x) {
+      var img = el("img", "ws__locandina ws__foto");
+      img.src = x.src; img.alt = L(x.alt) || ""; img.loading = "lazy";
+      if (x.formato) { var g = x.formato.split(":"); img.width = 1080; img.height = Math.round(1080 * g[1] / g[0]); }
+      ultimo.parentNode.insertBefore(img, ultimo.nextSibling);
+      ultimo = img;
+    });
+  })();
   bind("bottone", function (n) { n.textContent = L(W.bottone) || T("Prenota il tuo posto"); });
   // campo email e testi che parlano dei dati raccolti (prima che i18n.js traduca la pagina)
   bind("email", function (n) {
