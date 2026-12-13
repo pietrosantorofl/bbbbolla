@@ -983,7 +983,8 @@ window.BOLLA = {
       bottone: { it: "Prenota il tavolo", en: "Book a table" }
     },
     {
-      // bbbbolla.it/21dic-cucinaromantica/ — 21.12 cena special, menù fisso di 5 portate (da definire). Nessuna serata bolla®.
+      // bbbbolla.it/21dic-cucinaromantica/ — 21.12 cena special fuori format bolla® (locandina senza logo bolla®, richiesta dell'utente):
+      // menù di Martina Grasso alla carta o degustazione 38€. Nessuna serata bolla®.
       id: "cucinaromantica-2026-12-21",
       tipo: "cena",
       pagina: "21dic-cucinaromantica/",
