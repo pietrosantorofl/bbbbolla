@@ -243,6 +243,7 @@ function doGet(e) {
     riga('Mail invito, destinatari', 'INVITO_CONTEGGIO') +
     riga('Drum Circle, PayPal ai già prenotati', 'DRUMCIRCLE_PAYPAL_ESITO') +
     riga('Drum Circle, avviso orario 20:00', 'DRUMCIRCLE_ORARIO_ESITO') +
+    riga('Prove conferme 18–29.12 (cene e workshop)', 'PROVE_FESTE_ESITO') +
     riga('Eventi Brevo', 'EVENTI_BREVO') +
     '<p>Sveglia automatica: ' + sveglia + '</p>' +
     erroriAggiornamenti_() + colonneSfasate_(ss) + confermeInSospeso_(db) + (s ? gruppiInSospeso_(db, s.id) : '') + '</div>';
@@ -356,6 +357,22 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // email di prenotazione confermata delle 5 attività del 18–29.12, solo a pietrosantoro90 (richiesta dell'utente, 13.12).
+    // Le cene non chiedono l'email a chi prenota: per loro è solo un'anteprima di come sarebbe la conferma.
+    // Esito (canale per attività) in PROVE_FESTE_ESITO, nella pagina di stato.
+    { id: 'prove-conferme-feste-2026-12-13', fai: function () {
+      var db = carica_(['Serate', FOGLIO_ATTIVITA]);
+      var esiti = ['ojodedios-2026-12-18', 'linoleum-2026-12-18', 'cucinaromantica-2026-12-18', 'cucinaromantica-2026-12-21',
+        'cucinaromantica-2026-12-29'].map(function (id) {
+        var ev = evento_(db, id);
+        if (!ev) return id + ' non trovata';
+        try {
+          return id + ' ' + emailConfermaAttivita_(ev, { nome: 'Pietro', cognome: 'Prova', telefono: '+39 333 123 4567',
+            email: 'pietrosantoro90@gmail.com', persone: ev.maxPersone ? 2 : '' }, serata_(db, ev.serata), { prefisso: '[Prova] ' });
+        } catch (err) { return id + ' ERRORE ' + String(err.message).slice(0, 80); }
+      });
+      props.setProperty('PROVE_FESTE_ESITO', new Date().toISOString().slice(0, 16) + ' ' + esiti.join(' · '));
+    } },
     // serata bolla® del 18.12 (richiesta dell'utente, 13.12: locandina in home). Solo se manca: capienza 300, pass singoli
     // come l'11.12, automazioni spente come CONFIG.nuovaSerata. Svuota la cache dello stato, così il sito la vede subito.
     { id: 'serata-2026-12-18', fai: function () {
