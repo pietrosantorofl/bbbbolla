@@ -357,6 +357,14 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // workshop Ojo de Dios 18.12: contributo 10€ (richiesta dell'utente, 13.12). Nessun link di pagamento:
+    // la conferma dice "ti contatteremo per il pagamento del contributo".
+    { id: 'ojodedios-contributo-2026-12-13', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      var e = trova_(db[FOGLIO_ATTIVITA], 'id', 'ojodedios-2026-12-18');
+      if (!e) throw new Error('attività ojodedios-2026-12-18 non trovata');
+      aggiorna_(db[FOGLIO_ATTIVITA], e, { contributo: '10€' });
+    } },
     // workshop di linoleum 18.12 (richiesta dell'utente, 13.12): contributo 10€ e pagamento con il link PayPal.me di Agata Vitale
     // (colonna pagamento con URL https: la conferma mostra il bottone "Paga ora").
     { id: 'linoleum-pagamento-2026-12-13', fai: function () {

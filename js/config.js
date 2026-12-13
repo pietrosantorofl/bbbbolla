@@ -1032,6 +1032,7 @@ window.BOLLA = {
       titolo: { it: "Come creare il tuo Ojo de Dios", en: "Make your own Ojo de Dios" },
       sottotitolo: { it: "ELEMENTA — ARIA · Invisible Threads — con Alessia Volpe", en: "ELEMENTA — AIR · Invisible Threads — with Alessia Volpe" },
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
+      contributo: { it: "contributo 10€", en: "€10 contribution" },   // richiesta dell'utente, 13.12 (link di pagamento non dato)
       email: true,
       // foto dell'utente (13.12): un Ojo de Dios sopra il testo, poi altri lavori e il ritratto di Alessia dopo il testo
       locandina: "assets/artisti/2026-12-18/ojo-de-dios.jpg",
@@ -1056,7 +1057,7 @@ window.BOLLA = {
         { it: "Condotto da Alessia Volpe, educatrice esperienziale e fondatrice di TSO, ideatrice di esperienze in cui arte, natura e connessioni umane si intrecciano.",
           en: "Led by Alessia Volpe, experiential educator and founder of TSO, who creates experiences where art, nature and human connections intertwine." },
         { it: "Ancient rituals for contemporary humans.", en: "Ancient rituals for contemporary humans." },
-        { it: "Posti limitati: è richiesta la prenotazione.", en: "Limited places: booking required." }
+        { it: "Contributo per partecipare: 10€. Posti limitati: è richiesta la prenotazione.", en: "Contribution to take part: €10. Limited places: booking required." }
       ]
     },
     {
