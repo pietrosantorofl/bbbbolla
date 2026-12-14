@@ -246,6 +246,7 @@ function doGet(e) {
     riga('Prove conferme 18–29.12 (cene e workshop)', 'PROVE_FESTE_ESITO') +
     riga('Prenotazioni per attività (conteggio del 14.12)', 'PRENOTAZIONI_CONTEGGIO') +
     riga('Prenotazioni cena 13.11 eliminate', 'ELIMINA_CENA_1311_ESITO') +
+    riga('Archivi per serata (conteggio del 14.12)', 'ARCHIVI_CONTEGGIO') +
     riga('Eventi Brevo', 'EVENTI_BREVO') +
     '<p>Sveglia automatica: ' + sveglia + '</p>' +
     erroriAggiornamenti_() + colonneSfasate_(ss) + confermeInSospeso_(db) + (s ? gruppiInSospeso_(db, s.id) : '') + '</div>';
@@ -359,6 +360,22 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // solo lettura (richiesta dell'utente, 14.12: "pulizia dei tab da eliminare"): righe dei fogli Archivio contate per serata,
+    // per decidere con l'utente cosa cancellare oltre i 30 giorni promessi nell'informativa. Esito in ARCHIVI_CONTEGGIO.
+    { id: 'conta-archivi-2026-12-14', fai: function () {
+      var att = {};
+      carica_([FOGLIO_ATTIVITA])[FOGLIO_ATTIVITA].forEach(function (e) { att[e.id] = e.serata instanceof Date ? Utilities.formatDate(e.serata, TZ, 'yyyy-MM-dd') : String(e.serata || ''); });
+      var conta = function (righe, serata) {
+        var per = {};
+        righe.forEach(function (r) { var k = serata(r) || '?'; per[k] = (per[k] || 0) + 1; });
+        return Object.keys(per).sort().map(function (k) { return k + ' ' + per[k]; }).join(', ');
+      };
+      var ds = function (v) { return v instanceof Date ? Utilities.formatDate(v, TZ, 'yyyy-MM-dd') : String(v || ''); };
+      props.setProperty('ARCHIVI_CONTEGGIO', new Date().toISOString().slice(0, 16) +
+        ' ¦ Archivio Pass: ' + conta(leggiArchivio_('Pass'), function (r) { return ds(r.serata); }) +
+        ' ¦ Archivio Gruppi: ' + conta(leggiArchivio_('Gruppi'), function (r) { return ds(r.serata); }) +
+        ' ¦ Archivio Prenotazioni: ' + conta(leggiArchivio_('Prenotazioni'), function (r) { return att[r.attivita] || ('attività ' + r.attivita); }));
+    } },
     // eliminazione definitiva delle prenotazioni della cena Cucina Romantica del 13.11 rimaste nel foglio Prenotazioni
     // (ok esplicito dell'utente, 14.12; l'archiviazione automatica non le aveva spostate). Erano 8 righe, 27 persone.
     // La pagina della cena prometteva la cancellazione entro 30 giorni: nessuna copia in archivio. Esito in ELIMINA_CENA_1311_ESITO.
