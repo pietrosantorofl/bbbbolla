@@ -244,6 +244,7 @@ function doGet(e) {
     riga('Drum Circle, PayPal ai già prenotati', 'DRUMCIRCLE_PAYPAL_ESITO') +
     riga('Drum Circle, avviso orario 20:00', 'DRUMCIRCLE_ORARIO_ESITO') +
     riga('Prove conferme 18–29.12 (cene e workshop)', 'PROVE_FESTE_ESITO') +
+    riga('Prenotazioni per attività (conteggio del 14.12)', 'PRENOTAZIONI_CONTEGGIO') +
     riga('Eventi Brevo', 'EVENTI_BREVO') +
     '<p>Sveglia automatica: ' + sveglia + '</p>' +
     erroriAggiornamenti_() + colonneSfasate_(ss) + confermeInSospeso_(db) + (s ? gruppiInSospeso_(db, s.id) : '') + '</div>';
@@ -357,6 +358,25 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // solo lettura (richiesta dell'utente, 14.12: "prenotazioni vecchie di Cucina Romantica nel tab Prenotazioni"):
+    // righe del foglio Prenotazioni contate per attività, con la prima e l'ultima data di creazione. Niente nomi né telefoni.
+    // Serve a scegliere con l'utente cosa eliminare. Esito in PRENOTAZIONI_CONTEGGIO, nella pagina di stato.
+    { id: 'conta-prenotazioni-2026-12-14', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA, 'Prenotazioni']);
+      var per = {};
+      db.Prenotazioni.forEach(function (r) {
+        var k = String(r.attivita || '(vuota)');
+        var d = data_(r.creato);
+        var g = d && !isNaN(d) ? Utilities.formatDate(d, TZ, 'dd.MM') : '?';
+        if (!per[k]) per[k] = { n: 0, persone: 0, da: g, a: g };
+        per[k].n++; per[k].persone += Number(r.persone) || 1; per[k].a = g;
+      });
+      var out = Object.keys(per).map(function (k) {
+        var e = trova_(db[FOGLIO_ATTIVITA], 'id', k);
+        return k + ': ' + per[k].n + ' righe, ' + per[k].persone + ' persone, ' + per[k].da + '–' + per[k].a + (e ? '' : ' (attività non nel foglio)');
+      });
+      props.setProperty('PRENOTAZIONI_CONTEGGIO', new Date().toISOString().slice(0, 16) + ' totale ' + db.Prenotazioni.length + ' ¦ ' + out.join(' ¦ '));
+    } },
     // workshop Ojo de Dios 18.12: contributo 10€ (richiesta dell'utente, 13.12). Nessun link di pagamento:
     // la conferma dice "ti contatteremo per il pagamento del contributo".
     { id: 'ojodedios-contributo-2026-12-13', fai: function () {
