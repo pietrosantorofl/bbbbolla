@@ -247,6 +247,7 @@ function doGet(e) {
     riga('Prenotazioni per attività (conteggio del 14.12)', 'PRENOTAZIONI_CONTEGGIO') +
     riga('Prenotazioni cena 13.11 eliminate', 'ELIMINA_CENA_1311_ESITO') +
     riga('Archivi per serata (conteggio del 14.12)', 'ARCHIVI_CONTEGGIO') +
+    riga('Archivi 30.10, 6.11, 13.11 eliminati', 'ELIMINA_ARCHIVI_ESITO') +
     riga('Eventi Brevo', 'EVENTI_BREVO') +
     '<p>Sveglia automatica: ' + sveglia + '</p>' +
     erroriAggiornamenti_() + colonneSfasate_(ss) + confermeInSospeso_(db) + (s ? gruppiInSospeso_(db, s.id) : '') + '</div>';
@@ -360,6 +361,40 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // eliminazione definitiva delle righe d'archivio delle serate 30.10, 6.11 e 13.11, oltre i 30 giorni promessi
+    // nell'informativa (ok esplicito dell'utente, 14.12: "elimina le righe", non anonimizzare). Conteggio prima:
+    // Archivio Pass 344, Archivio Gruppi 60, Archivio Prenotazioni 77. La dashboard perde i numeri di quelle serate.
+    // Dopo, il conteggio per serata si ripete (ARCHIVI_CONTEGGIO). Esito in ELIMINA_ARCHIVI_ESITO.
+    { id: 'elimina-archivi-scaduti-2026-12-14', fai: function () {
+      var via = { '2026-10-30': true, '2026-11-06': true, '2026-11-13': true };
+      var ds = function (v) { return v instanceof Date ? Utilities.formatDate(v, TZ, 'yyyy-MM-dd') : String(v || ''); };
+      var att = {};
+      carica_([FOGLIO_ATTIVITA])[FOGLIO_ATTIVITA].forEach(function (e) { att[e.id] = ds(e.serata); });
+      var elimina = function (nome, scaduta) {
+        var sh = SpreadsheetApp.getActive().getSheetByName('Archivio ' + nome);
+        if (!sh || sh.getLastRow() < 2) return 0;
+        var righe = leggiFoglio_(sh, nome, false).filter(scaduta);
+        if (!righe.length) return 0;
+        var blocchi = [];
+        righe.forEach(function (r) {
+          var b = blocchi[blocchi.length - 1];
+          if (b && b.fine + 1 === r._riga) b.fine = r._riga; else blocchi.push({ inizio: r._riga, fine: r._riga });
+        });
+        if (sh.getMaxRows() - righe.length < 2) sh.insertRowsAfter(sh.getMaxRows(), 1);
+        blocchi.reverse().forEach(function (b) { sh.deleteRows(b.inizio, b.fine - b.inizio + 1); });
+        SpreadsheetApp.flush();
+        return righe.length;
+      };
+      var out = conLock_(function () {
+        return 'Archivio Pass ' + elimina('Pass', function (r) { return via[ds(r.serata)]; }) +
+          ', Archivio Gruppi ' + elimina('Gruppi', function (r) { return via[ds(r.serata)]; }) +
+          ', Archivio Prenotazioni ' + elimina('Prenotazioni', function (r) { return via[att[r.attivita]]; });
+      });
+      if (typeof out !== 'string') throw new Error('foglio occupato, si riprova al prossimo giro');
+      props.setProperty('ELIMINA_ARCHIVI_ESITO', new Date().toISOString().slice(0, 16) + ' righe eliminate: ' + out);
+      // conteggio dopo, per verifica
+      props.deleteProperty('fatto:conta-archivi-2026-12-14');
+    } },
     // solo lettura (richiesta dell'utente, 14.12: "pulizia dei tab da eliminare"): righe dei fogli Archivio contate per serata,
     // per decidere con l'utente cosa cancellare oltre i 30 giorni promessi nell'informativa. Esito in ARCHIVI_CONTEGGIO.
     { id: 'conta-archivi-2026-12-14', fai: function () {
