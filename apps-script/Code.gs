@@ -245,6 +245,7 @@ function doGet(e) {
     riga('Drum Circle, avviso orario 20:00', 'DRUMCIRCLE_ORARIO_ESITO') +
     riga('Prove conferme 18–29.12 (cene e workshop)', 'PROVE_FESTE_ESITO') +
     riga('Prenotazioni per attività (conteggio del 14.12)', 'PRENOTAZIONI_CONTEGGIO') +
+    riga('Prenotazioni cena 13.11 eliminate', 'ELIMINA_CENA_1311_ESITO') +
     riga('Eventi Brevo', 'EVENTI_BREVO') +
     '<p>Sveglia automatica: ' + sveglia + '</p>' +
     erroriAggiornamenti_() + colonneSfasate_(ss) + confermeInSospeso_(db) + (s ? gruppiInSospeso_(db, s.id) : '') + '</div>';
@@ -358,6 +359,29 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // eliminazione definitiva delle prenotazioni della cena Cucina Romantica del 13.11 rimaste nel foglio Prenotazioni
+    // (ok esplicito dell'utente, 14.12; l'archiviazione automatica non le aveva spostate). Erano 8 righe, 27 persone.
+    // La pagina della cena prometteva la cancellazione entro 30 giorni: nessuna copia in archivio. Esito in ELIMINA_CENA_1311_ESITO.
+    { id: 'elimina-cena-cucinaromantica-2026-11-13', fai: function () {
+      var n = conLock_(function () {
+        var sh = SpreadsheetApp.getActive().getSheetByName('Prenotazioni');
+        if (!sh || sh.getLastRow() < 2) return 0;
+        var righe = leggiFoglio_(sh, 'Prenotazioni', false).filter(function (r) { return r.attivita === 'cucinaromantica-2026-11-13'; });
+        if (!righe.length) return 0;
+        var blocchi = [];
+        righe.forEach(function (r) {
+          var b = blocchi[blocchi.length - 1];
+          if (b && b.fine + 1 === r._riga) b.fine = r._riga; else blocchi.push({ inizio: r._riga, fine: r._riga });
+        });
+        if (sh.getMaxRows() - righe.length < 2) sh.insertRowsAfter(sh.getMaxRows(), 1);
+        blocchi.reverse().forEach(function (b) { sh.deleteRows(b.inizio, b.fine - b.inizio + 1); });
+        SpreadsheetApp.flush();
+        return righe.length;
+      });
+      if (typeof n !== 'number') throw new Error('foglio occupato, si riprova al prossimo giro');
+      var resto = carica_(['Prenotazioni']).Prenotazioni.filter(function (r) { return r.attivita === 'cucinaromantica-2026-11-13'; }).length;
+      props.setProperty('ELIMINA_CENA_1311_ESITO', new Date().toISOString().slice(0, 16) + ' eliminate ' + n + ' righe, rimaste ' + resto);
+    } },
     // solo lettura (richiesta dell'utente, 14.12: "prenotazioni vecchie di Cucina Romantica nel tab Prenotazioni"):
     // righe del foglio Prenotazioni contate per attività, con la prima e l'ultima data di creazione. Niente nomi né telefoni.
     // Serve a scegliere con l'utente cosa eliminare. Esito in PRENOTAZIONI_CONTEGGIO, nella pagina di stato.
