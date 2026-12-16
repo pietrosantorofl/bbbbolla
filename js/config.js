@@ -1079,6 +1079,9 @@ window.BOLLA = {
       ],
       testo: [
         { it: "Descrizione del workshop in arrivo.", en: "Workshop description coming soon." },
+        // richiesta dell'utente, 16.12: bozzetto da portare, matrice A6 (stesso testo nella mail di conferma, NOTE_CONFERMA in Code.gs)
+        { it: "Chi partecipa è invitato a portare un bozzetto del disegno che vuole incidere: la matrice sarà in formato A6 (10,5 × 14,8 cm).",
+          en: "Participants are invited to bring a sketch of the design they want to carve: the block will be A6 size (10.5 × 14.8 cm)." },
         { it: "Contributo per partecipare: 10€. Posti limitati: la prenotazione è effettiva solo dopo il pagamento con PayPal, con il link che trovi nella mail di conferma.",
           en: "Contribution to take part: €10. Limited places: your booking is confirmed only after paying with PayPal, via the link in the confirmation email." }
       ]

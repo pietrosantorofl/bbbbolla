@@ -1304,6 +1304,12 @@ function inizioAttivita_(db, e) {
   return Utilities.parseDate(v, TZ, 'yyyy-MM-dd HH:mm');
 }
 
+// Indicazioni per chi partecipa, in evidenza nella mail di conferma dell'attività (id → testo).
+// linoleum 18.12 (richiesta dell'utente, 16.12): stesso testo della pagina prenota.html?e=linoleum-2026-12-18.
+var NOTE_CONFERMA = {
+  'linoleum-2026-12-18': 'Sei invitato a portare un bozzetto del disegno che vuoi incidere: la matrice sarà in formato A6 (10,5 × 14,8 cm).'
+};
+
 function evento_(db, id, tipo) {
   var e = trova_(db[FOGLIO_ATTIVITA], 'id', String(id || (tipo && EVENTI_PAGINE_VECCHIE[tipo]) || ''));
   if (!e) return null;
@@ -1313,7 +1319,8 @@ function evento_(db, id, tipo) {
     pagamento: /^https:\/\/\S+$/.test(String(e.pagamento || '').trim()) ? String(e.pagamento).trim() : '',
     // "paypal:<indirizzo>" nella colonna pagamento: la conferma chiede di pagare con PayPal a quell'indirizzo (Drum Circle 11.12)
     paypal: /^paypal:\s*\S+/i.test(String(e.pagamento || '').trim()) ? String(e.pagamento).trim().replace(/^paypal:\s*/i, '') : '',
-    avvisa: String(e.avvisa || '').split(/[\s,;]+/).filter(function (x) { return x.indexOf('@') > 0; }) };
+    avvisa: String(e.avvisa || '').split(/[\s,;]+/).filter(function (x) { return x.indexOf('@') > 0; }),
+    nota: NOTE_CONFERMA[e.id] || '' };
 }
 
 // Il foglio legge "20€" come numero in valuta e restituisce 20: senza simbolo si aggiunge "€" (03.12, nella mail mancava)
@@ -1614,6 +1621,10 @@ function emailConfermaAttivita_(ev, r, s, o) {
     paragrafo_(paga ? 'Abbiamo ricevuto la tua prenotazione per <strong>' + esc_(titolo) + '</strong>.'
       : 'Il tuo posto per <strong>' + esc_(titolo) + '</strong> è prenotato.') +
     tabella +
+    (ev.nota ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr>' +
+      '<td style="padding:16px 20px;border-radius:14px;background:#f3f1ec;border:1px solid #d6d3ce">' +
+      '<p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e5249a">Da portare</p>' +
+      '<p style="margin:0;font-size:16px;line-height:1.5;color:#121212">' + esc_(ev.nota) + '</p></td></tr></table>' : '') +
     (ev.contributo && !paga ? paragrafo_('<strong>Ti contatteremo a brevissimo con le indicazioni per il pagamento del contributo.</strong>') : '') +
     (s && s.capienza ? paragrafo_('Dopo, la serata bolla® continua: se non l\'hai ancora fatto, prenota anche il pass gratuito.') +
       bottone_(CONFIG.sito + '/?serata=' + encodeURIComponent(s.id) + '#prenota', 'Prenota il pass', true) : '') +
@@ -1624,6 +1635,7 @@ function emailConfermaAttivita_(ev, r, s, o) {
       'Ciao ' + r.nome + ', abbiamo ricevuto la tua prenotazione per ' + titolo + '.\n\n'
     : 'Ciao ' + r.nome + ', il tuo posto per ' + titolo + ' è prenotato.\n\n') +
     righe.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') +
+    (ev.nota ? '\n\nDA PORTARE: ' + ev.nota : '') +
     (ev.contributo && !paga ? '\n\nTi contatteremo a brevissimo con le indicazioni per il pagamento del contributo.' : '') +
     '\n\nNon puoi più venire? Rispondi a questa email: liberiamo il posto per qualcun altro.';
   return invia_(r.email, (o.prefisso || '') + (o.correzione ? 'Indirizzo PayPal corretto — ' : paga ? 'Prenotazione ricevuta, completa il pagamento — ' : 'Prenotazione confermata — ') + titolo +
