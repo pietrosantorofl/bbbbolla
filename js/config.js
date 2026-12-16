@@ -1074,8 +1074,22 @@ window.BOLLA = {
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
       contributo: { it: "contributo 10€", en: "€10 contribution" },   // richiesta dell'utente, 13.12
       email: true,                  // conferma via email con il link PayPal di Agata (colonna pagamento del foglio Attività)
+      // foto dell'utente (16.12): matrici colorate sopra il testo, poi le altre matrici in lavorazione dopo il testo
+      locandina: "assets/artisti/2026-12-18/linoleum-matrici.jpg",
+      locandinaPrima: true,
+      locandinaFormato: "3:4",
+      fotoDopo: [
+        { src: "assets/artisti/2026-12-18/linoleum-tigre.jpg", formato: "3:4",
+          alt: { it: "Matrice di linoleum con la testa di una tigre a fauci aperte, incisa a metà, e le sgorbie accanto", en: "Linoleum block with a tiger's head, jaws open, half carved, with the gouges beside it" } },
+        { src: "assets/artisti/2026-12-18/linoleum-foglia.jpg", formato: "3:4",
+          alt: { it: "Matrice di linoleum ritagliata a forma di foglia di monstera, con i trucioli e una sgorbia sul tappetino da taglio", en: "Linoleum block cut into a monstera leaf, with shavings and a gouge on the cutting mat" } },
+        { src: "assets/artisti/2026-12-18/linoleum-volto.jpg", formato: "3:4",
+          alt: { it: "Dettaglio in bianco e nero di una matrice incisa: un volto tra capelli mossi e ali", en: "Black and white detail of a carved block: a face among flowing hair and wings" } },
+        { src: "assets/artisti/2026-12-18/linoleum-sgorbia.jpg", formato: "3:4",
+          alt: { it: "Sgorbia con il manico di legno su una matrice incisa con un motivo floreale", en: "Wooden-handled gouge on a block carved with a floral pattern" } }
+      ],
       conduttori: [
-        { nome: "Agata Vitale", ruolo: { it: "linoleografia", en: "linocut" } }
+        { nome: "Agata Vitale", ruolo: { it: "linoleografia", en: "linocut" }, instagram: "l_aita" }   // richiesta dell'utente, 16.12
       ],
       testo: [
         { it: "Descrizione del workshop in arrivo.", en: "Workshop description coming soon." },
