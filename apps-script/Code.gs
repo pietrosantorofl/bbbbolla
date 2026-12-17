@@ -596,6 +596,8 @@ function aggiornamentiUnaTantum_() {
     // l'invio a tutti si aggiunge dopo l'ok sulla prova.
     // promemoria 18.12 (richiesta dell'utente, 17.12): prima la prova a Pietro e il conteggio; l'invio vero solo dopo il suo ok
     { id: 'invito-2026-12-18-prova', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
+    // invio vero (ok dell'utente, 17.12: "Solo senza pass (370)")
+    { id: 'invito-2026-12-18', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.senzaPass()); } },
     { id: 'invito-2026-12-18-prova-neon', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
     { id: 'invito-2026-12-18-conteggio', fai: function () { contaInvito_('2026-12-18', INVITO_18_12.tutti()); } },
     { id: 'invito-2026-12-11-prova', fai: function () { mailInvito_('2026-12-11', INVITO_11_12.prova('pietrosantoro90@gmail.com')); } },
