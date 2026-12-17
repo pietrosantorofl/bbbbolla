@@ -594,6 +594,9 @@ function aggiornamentiUnaTantum_() {
     // promemoria della serata dell'11.12 a tutti gli iscritti alla newsletter (richiesta dell'utente, 10.12: "mail di recap
     // verso tutti i contatti", senza link al workshop di sale aromatico). Prima solo la prova a Pietro e il conteggio:
     // l'invio a tutti si aggiunge dopo l'ok sulla prova.
+    // promemoria 18.12 (richiesta dell'utente, 17.12): prima la prova a Pietro e il conteggio; l'invio vero solo dopo il suo ok
+    { id: 'invito-2026-12-18-prova', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
+    { id: 'invito-2026-12-18-conteggio', fai: function () { contaInvito_('2026-12-18', INVITO_18_12.tutti()); } },
     { id: 'invito-2026-12-11-prova', fai: function () { mailInvito_('2026-12-11', INVITO_11_12.prova('pietrosantoro90@gmail.com')); } },
     { id: 'invito-2026-12-11-conteggio', fai: function () { contaInvito_('2026-12-11', INVITO_11_12.tutti()); } },
     // invio solo a chi non ha il pass per l'11.12 (ok dell'utente sulla prova, 10.12: 331 contatti in quel momento).
@@ -3650,6 +3653,57 @@ var INVITO_11_12 = {
   prova: function (a) { var o = INVITO_11_12.base(); o.prova = a; return o; },
   tutti: function () { return INVITO_11_12.base(); },
   senzaPass: function () { var o = INVITO_11_12.base(); o.senzaPass = true; return o; }
+};
+
+// promemoria della serata del 18.12 agli iscritti alla newsletter (richiesta dell'utente, 17.12: "mail di recap da mandare ai contatti").
+// Stessa forma compatta dell'11.12, testi dalla line-up di js/config.js (serata 2026-12-18). Orari di live (22:30) e DJ set (00:30) dall'utente, 17.12.
+var INVITO_18_12 = {
+  base: function () {
+    var ojo = CONFIG.sito + '/prenota.html?e=ojodedios-2026-12-18&da=newsletter';
+    var lino = CONFIG.sito + '/prenota.html?e=linoleum-2026-12-18&da=newsletter';
+    var cena = CONFIG.sito + '/18dic-cucinaromantica/?da=newsletter';
+    return {
+      oggetto: 'Domani a bolla®: Cratere Centrale live, workshop e il DJ set di Franco Corica, Franzuá e Barbarella le Mariage',
+      anteprima: 'Venerdì 18/12 dalle 19:00 al MONO: Ojo de Dios, linoleum, Cucina Romantica, live e DJ set fino a tardi. Pass gratuito.',
+      locandina: 'locandine/2026-12-18-serata.jpg',
+      locandinaAlt: 'Locandina di bolla® del 18 dicembre 2026',
+      titolo: 'Domani ti aspettiamo nella bolla®',
+      racconto: 'Domani, venerdì 18 dicembre, la bolla® torna al MONO. Dalle 19:00 i workshop: “Come creare il tuo Ojo de Dios” ' +
+        'con Alessia Volpe, fili di lana colorata intrecciati su bastoncini di legno, e “Apprendi l’arte del linoleum” con Agata Vitale, ' +
+        'per incidere e stampare la tua matrice (contributo 10€ ciascuno, posti limitati, su prenotazione). ' +
+        'In cucina il pop-up delle feste di Cucina Romantica & Valerio Brunetto, dalle 19 alle 23 (meglio prenotare il tavolo). ' +
+        'Alle 22:30 il live di Cratere Centrale, funk e jazz su ritmi broken beat, house e hip hop, e dalle 00:30 il DJ set di Franco Corica, ' +
+        'Franzuá e Barbarella le Mariage fino a tardi.',
+      invito: 'domani ti aspettiamo a bolla®',
+      compatta: true,
+      linkPass: CONFIG.sito + '/?da=newsletter#prenota',
+      orario: 'dalle 19:00',
+      ingresso: 'Gratuito con pass · 5€ al botteghino dopo le 22:30',
+      mappa: 'https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania',
+      instagram: 'https://www.instagram.com/bbbbolla/',
+      vibesTesto: 'Le Vibes delle serate passate',
+      programma: [
+        { ora: '19:00', nome: 'Come creare il tuo Ojo de Dios', link: ojo, nota: 'workshop con Alessia Volpe · 10€, su prenotazione' },
+        { ora: '19:00', nome: 'Apprendi l’arte del linoleum', link: lino, nota: 'workshop con Agata Vitale · 10€, su prenotazione' },
+        { ora: '19:00', nome: 'Cucina Romantica & Valerio Brunetto', link: cena, nota: 'pop-up delle feste, cucina dalle 19 alle 23' },
+        { ora: '22:30', nome: 'Cratere Centrale', link: 'https://www.instagram.com/craterecentrale/', nota: 'live' },
+        { ora: '00:30', nome: 'Franco Corica · Franzuá · Barbarella le Mariage', nota: 'DJ set',
+          artisti: [{ nome: 'Franco Corica' }, { nome: 'Franzuá', link: 'https://www.instagram.com/franzua_imagerie/' },
+            { nome: 'Barbarella le Mariage', link: 'https://www.instagram.com/barbarella_lemariage/' }] }
+      ],
+      bottoni: [
+        { titolo: 'Workshop “Come creare il tuo Ojo de Dios” · 19:00', descrizione: 'Con Alessia Volpe. ' +
+          'Contributo 10€, posti limitati.', testo: 'Prenota Ojo de Dios', href: ojo },
+        { titolo: 'Workshop “Apprendi l’arte del linoleum” · 19:00', descrizione: 'Con Agata Vitale. Porta un bozzetto: la matrice è A6. ' +
+          'Contributo 10€, posti limitati.', testo: 'Prenota il linoleum', href: lino },
+        { titolo: 'Cucina Romantica & Valerio Brunetto · 19–23', descrizione: 'Il pop-up delle feste, menù alla carta.',
+          testo: 'Prenota il tavolo', href: cena }
+      ]
+    };
+  },
+  prova: function (a) { var o = INVITO_18_12.base(); o.prova = a; return o; },
+  tutti: function () { return INVITO_18_12.base(); },
+  senzaPass: function () { var o = INVITO_18_12.base(); o.senzaPass = true; return o; }
 };
 
 // testi della mail Vibes del 30.10
