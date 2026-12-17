@@ -627,9 +627,13 @@ window.BOLLA = {
           attivita: "ojodedios-2026-12-18",
           bottone: { it: "Prenota Ojo de Dios", en: "Book Ojo de Dios" },
           dettagli: {
+            // foto in home (richiesta dell'utente, 17.12: "popola anche home per i workshop")
+            foto: { src: "assets/artisti/2026-12-18/ojo-de-dios-gruppo.jpg", w: 1008, h: 1166,
+              alt: { it: "Ojo de Dios di lana colorata intrecciati durante un workshop", en: "Ojo de Dios woven in coloured wool during a workshop" } },
             testo: [
               { it: "ELEMENTA — ARIA. Invisible Threads: l’antica arte dell’Ojo de Dios, oggetto rituale della cultura Wixárika, intrecciando fili di lana colorata su bastoncini di legno.",
-                en: "ELEMENTA — AIR. Invisible Threads: the ancient art of the Ojo de Dios, a ritual object of the Wixárika culture, weaving coloured wool around wooden sticks." }
+                en: "ELEMENTA — AIR. Invisible Threads: the ancient art of the Ojo de Dios, a ritual object of the Wixárika culture, weaving coloured wool around wooden sticks." },
+              { it: "Contributo 10€, posti limitati: è richiesta la prenotazione.", en: "€10 contribution, limited places: booking required." }
             ],
             persone: [
               { nome: "Alessia Volpe", foto: "assets/artisti/2026-12-18/alessia-volpe-ritratto.jpg",
@@ -641,7 +645,20 @@ window.BOLLA = {
           nome: { it: "Apprendi l’arte del linoleum", en: "Learn the art of linocut" }, ora: "19:00", tag: "Workshop",
           note: { it: "con Agata Vitale", en: "with Agata Vitale" },
           attivita: "linoleum-2026-12-18",
-          bottone: { it: "Prenota linoleum", en: "Book linocut" }
+          bottone: { it: "Prenota linoleum", en: "Book linocut" },
+          dettagli: {
+            // foto e testi dalla pagina del workshop (richiesta dell'utente, 17.12: "popola anche home per i workshop")
+            foto: { src: "assets/artisti/2026-12-18/linoleum-tigre.jpg", w: 900, h: 1200,
+              alt: { it: "Matrice di linoleum con la testa di una tigre a fauci aperte, incisa a metà, e le sgorbie accanto", en: "Linoleum block with a tiger's head, jaws open, half carved, with the gouges beside it" } },
+            testo: [
+              { it: "Incidi a mano la tua matrice di linoleum e stampala. Porta un bozzetto del disegno che vuoi incidere: la matrice sarà in formato A6 (10,5 × 14,8 cm).",
+                en: "Carve your own linoleum block by hand and print it. Bring a sketch of the design you want to carve: the block will be A6 size (10.5 × 14.8 cm)." },
+              { it: "Contributo 10€, posti limitati: la prenotazione è effettiva dopo il pagamento con PayPal.", en: "€10 contribution, limited places: your booking is confirmed after paying with PayPal." }
+            ],
+            persone: [
+              { nome: "Agata Vitale", ruolo: { it: "linoleografia", en: "linocut" }, instagram: "l_aita" }
+            ]
+          }
         },
         {
           nome: "Cucina Romantica", ora: "19:00", tag: { it: "Cena · cucina aperta 19–23", en: "Dinner · kitchen open 7–11 pm" },
@@ -651,7 +668,8 @@ window.BOLLA = {
         },
         {
           // bio dal press kit della band e foto dalla grafica social (richiesta dell'utente, 17.12)
-          nome: "CRATERE CENTRALE", tag: "Live", main: true, note: "funk · jazz · broken beat",
+          nome: "CRATERE CENTRALE", ora: "22:30", tag: "Live", main: true,   // orari live e DJ set: utente, 17.12
+          note: "funk · jazz · broken beat",
           artisti: [{ nome: "CRATERE CENTRALE", link: "https://www.instagram.com/craterecentrale/" }],
           dettagli: {
             foto: { src: "assets/artisti/2026-12-18/cratere-centrale.jpg", w: 720, h: 900,
@@ -667,7 +685,7 @@ window.BOLLA = {
           }
         },
         {
-          nome: "Franco Corica · Franzuá · Barbarella le Mariage", tag: "DJ set",
+          nome: "Franco Corica · Franzuá · Barbarella le Mariage", ora: "00:30", tag: "DJ set",
           // bio dalle grafiche social e dal press kit di Barbarella (richiesta dell'utente, 17.12); Instagram di Barbarella dal press kit
           artisti: [{ nome: "Franco Corica" }, { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" },
             { nome: "Barbarella le Mariage", link: "https://www.instagram.com/barbarella_lemariage/" }],
