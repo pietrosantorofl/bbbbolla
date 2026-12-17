@@ -649,10 +649,42 @@ window.BOLLA = {
           attivita: "cucinaromantica-2026-12-18",
           bottone: { it: "Prenota il tavolo", en: "Book a table" }
         },
-        { nome: "CRATERE CENTRALE", tag: "Live", main: true },
+        {
+          // bio dal press kit della band e foto dalla grafica social (richiesta dell'utente, 17.12)
+          nome: "CRATERE CENTRALE", tag: "Live", main: true, note: "funk · jazz · broken beat",
+          artisti: [{ nome: "CRATERE CENTRALE", link: "https://www.instagram.com/craterecentrale/" }],
+          dettagli: {
+            foto: { src: "assets/artisti/2026-12-18/cratere-centrale.jpg", w: 720, h: 900,
+              alt: { it: "Cratere Centrale: i quattro musicisti davanti a un muro con graffiti", en: "Cratere Centrale: the four musicians in front of a graffiti wall" } },
+            testo: [
+              { it: "Band siciliana fondata da Dario Aiello e Andrea Normanno, musicisti, DJ e producer catanesi cresciuti tra club culture, funk e jazz. Con Daniele Salamone tra piano rhodes e synth bass e Cristiano Giardini al sax, mescolano funk e jazz a ritmi broken beat, house e hip hop.",
+                en: "Sicilian band founded by Dario Aiello and Andrea Normanno, musicians, DJs and producers from Catania raised on club culture, funk and jazz. With Daniele Salamone on Rhodes and synth bass and Cristiano Giardini on sax, they blend funk and jazz with broken beat, house and hip hop." },
+              { it: "Esordio al Ricci Weekender 2019 in apertura a Motor City Drum Ensemble e Gilles Peterson, poi live in tutta Italia (Biko a Milano, Dumbo a Bologna, La Claque a Genova) accanto a Nu Genea, Joshua Idehen e James Senese & Napoli Centrale. L’EP “Cratere Centrale” (2022) e il 7” “Excursions Vol. 2” (2023), su Roots Underground Records, sono stati apprezzati da Gilles Peterson, Volcov, Jimpster e da radio come Worldwide FM e The Lot Radio.",
+                en: "They debuted at Ricci Weekender 2019 opening for Motor City Drum Ensemble and Gilles Peterson, then played across Italy (Biko in Milan, Dumbo in Bologna, La Claque in Genoa) alongside Nu Genea, Joshua Idehen and James Senese & Napoli Centrale. The EP “Cratere Centrale” (2022) and the 7” “Excursions Vol. 2” (2023), on Roots Underground Records, were praised by Gilles Peterson, Volcov, Jimpster and radio such as Worldwide FM and The Lot Radio." },
+              { it: "Dario Aiello, chitarra e synth · Andrea Normanno, batteria · Daniele Salamone, piano e synth bass · Cristiano Giardini, sax e percussioni.",
+                en: "Dario Aiello, guitar and synth · Andrea Normanno, drums · Daniele Salamone, piano and synth bass · Cristiano Giardini, sax and percussion." }
+            ]
+          }
+        },
         {
           nome: "Franco Corica · Franzuá · Barbarella le Mariage", tag: "DJ set",
-          artisti: [{ nome: "Franco Corica" }, { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" }, { nome: "Barbarella le Mariage" }]
+          // bio dalle grafiche social e dal press kit di Barbarella (richiesta dell'utente, 17.12); Instagram di Barbarella dal press kit
+          artisti: [{ nome: "Franco Corica" }, { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" },
+            { nome: "Barbarella le Mariage", link: "https://www.instagram.com/barbarella_lemariage/" }],
+          dettagli: {
+            persone: [
+              { nome: "Franco Corica", foto: "assets/artisti/2026-12-18/franco-corica.jpg",
+                ruolo: { it: "DJ e producer", en: "DJ and producer" },
+                testo: { it: "Un ampio immaginario sonoro che fonde house, techno ed electro con jazz contemporaneo e campioni dai territori inesplorati della musica dei videogiochi.",
+                  en: "A wide sonic imagination that fuses house, techno and electro with contemporary jazz and samples from the uncharted lands of video game music." } },
+              { nome: "Franzuá", instagram: "franzua_imagerie" },
+              { nome: "Barbarella le Mariage", foto: "assets/artisti/2026-12-18/barbarella-le-mariage.jpg",
+                ruolo: { it: "DJ e sound researcher", en: "DJ and sound researcher" },
+                testo: { it: "Si muove tra club culture, paesaggio sonoro e pratiche collettive, tra ambient, dub psichedelico, trip hop, downtempo e techno. Attraverso loop, stratificazioni e ritmi morbidi costruisce set che invitano ad abbandonarsi al movimento, senza prendersi troppo sul serio.",
+                  en: "She moves between club culture, soundscape and collective practices, across ambient, psychedelic dub, trip hop, downtempo and techno. With loops, layers and soft rhythms she builds sets that invite you to let go and move, without taking yourself too seriously." },
+                instagram: "barbarella_lemariage" }
+            ]
+          }
         }
       ]
     }
