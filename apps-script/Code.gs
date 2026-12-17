@@ -596,6 +596,7 @@ function aggiornamentiUnaTantum_() {
     // l'invio a tutti si aggiunge dopo l'ok sulla prova.
     // promemoria 18.12 (richiesta dell'utente, 17.12): prima la prova a Pietro e il conteggio; l'invio vero solo dopo il suo ok
     { id: 'invito-2026-12-18-prova', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
+    { id: 'invito-2026-12-18-prova-neon', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
     { id: 'invito-2026-12-18-conteggio', fai: function () { contaInvito_('2026-12-18', INVITO_18_12.tutti()); } },
     { id: 'invito-2026-12-11-prova', fai: function () { mailInvito_('2026-12-11', INVITO_11_12.prova('pietrosantoro90@gmail.com')); } },
     { id: 'invito-2026-12-11-conteggio', fai: function () { contaInvito_('2026-12-11', INVITO_11_12.tutti()); } },
@@ -3328,8 +3329,27 @@ function mailInvito_(serata, o) {
   mailATutti_(db, {
     etichetta: serata, fatti: 'INVITO_FATTI:' + serata, esito: 'INVITO_ESITO', prova: o.prova, oggetto: o.oggetto, filtro: filtro,
     testo: function (c) { return testoInvito_(c.nome, s, o, passDi[c.email_norm]); },
-    html: function (c) { return emailInvito_(c.nome, s, o, passDi[c.email_norm]); }
+    html: function (c) { return temaMail_(emailInvito_(c.nome, s, o, passDi[c.email_norm]), o.tema); }
   });
+}
+
+// o.tema (18.12, richiesta dell'utente 17.12: "nella mail la stessa palette del sito"): ricolora la mail con i colori del tema
+// del sito (css/style.css .tema-neon). Sostituisce i colori fissi di layout_, bottone_, kicker_ ecc.; senza tema la mail resta com'è.
+var TEMI_MAIL = {
+  neon: {
+    '#e9e7e3': '#1a131c',   // fondo esterno
+    '#f3f2ef': '#241b27',   // carta (--paper); è anche il testo del bottone principale
+    '#ffffff': '#2f2333',   // riquadri e bottoni secondari (--paper-2)
+    '#121212': '#00f25e',   // testo, bordi, bottone principale (--ink)
+    '#5f5b56': '#d3a9d8',   // testo secondario (--muted)
+    '#d6d3ce': '#4a3a4f',   // linee
+    '#e5249a': '#e0309a', '#f0307f': '#e0309a'   // magenta (--pink)
+  }
+};
+function temaMail_(html, tema) {
+  var t = tema && TEMI_MAIL[tema];
+  if (!t) return html;
+  return html.replace(/#(e9e7e3|f3f2ef|ffffff|121212|5f5b56|d6d3ce|e5249a|f0307f)\b/gi, function (c) { return t[c.toLowerCase()]; });
 }
 
 // o.iscrittiPrima ('yyyy-MM-dd'): solo i contatti con la prima conferma (colonna "creato") prima di quel giorno, ora italiana.
@@ -3676,6 +3696,7 @@ var INVITO_18_12 = {
         'Franzuá e Barbarella le Mariage fino a tardi.',
       invito: 'domani ti aspettiamo a bolla®',
       compatta: true,
+      tema: 'neon',   // stessa palette della home (richiesta dell'utente, 17.12)
       linkPass: CONFIG.sito + '/?da=newsletter#prenota',
       orario: 'dalle 19:00',
       ingresso: 'Gratuito con pass · 5€ al botteghino dopo le 22:30',
