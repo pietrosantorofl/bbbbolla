@@ -688,48 +688,55 @@ a { color: inherit; }
 .done__contributo { font-weight: 700; }
 
 /* ============================================================
-   Tema "neon" (serata 18.12, voce tema in config.js): palette della locandina.
-   Fondo prugna scuro con aloni magenta/viola, testo e bordi verde fluo come le scritte della locandina.
-   main.js mette la classe .tema-neon su <html> e cambia il logo nero con assets/bolla-logo-verde.png.
+   Tema "rosso" (serata 25.12, js/tema.js): palette della locandina, su tutte le pagine pubbliche.
+   Fondo rosso scuro con aloni rossi e neri, testo e bordi oro come le scritte, magenta della bolla nei dettagli.
    ============================================================ */
-.tema-neon {
-  --paper: #241b27;
-  --paper-2: #2f2333;
-  --ink: #00f25e;
-  --muted: #d3a9d8;
-  --line: rgba(0, 242, 94, .28);
-  --pink: #e0309a;
-  --magenta: #b0278d;
-  --red: #ab1d47;
-  --orange: #952fa2;
-  --navy: #7a2aa0;
-  --ok: #00f25e;
-  --err: #ff6b8a;
+.tema-rosso {
+  --paper: #4b0c0c;
+  --paper-2: #360808;
+  --ink: #f3bb62;
+  --muted: #dfa88e;
+  --line: rgba(243, 187, 98, .3);
+  --pink: #e0245e;
+  --magenta: #b3125f;
+  --red: #c4161c;
+  --orange: #e8693a;
+  --navy: #ffe0a8;
+  --ok: #f3bb62;
+  --err: #ff9a8a;
   color-scheme: dark;
 }
-.tema-neon body {
+.tema-rosso img[src$="assets/bolla-logo.png"] { content: url("../assets/bolla-logo-oro.png"); }
+.tema-rosso body {
   background:
-    radial-gradient(60vmax 50vmax at 0% 10%, rgba(176, 39, 141, .35), transparent 70%),
-    radial-gradient(55vmax 45vmax at 100% 55%, rgba(149, 47, 162, .32), transparent 70%),
-    radial-gradient(50vmax 40vmax at 20% 100%, rgba(171, 29, 71, .30), transparent 70%),
+    radial-gradient(60vmax 50vmax at 100% 60%, rgba(172, 24, 20, .8), transparent 70%),
+    radial-gradient(50vmax 40vmax at 60% 0%, rgba(158, 10, 12, .75), transparent 70%),
+    radial-gradient(55vmax 50vmax at 0% 85%, rgba(18, 6, 6, .8), transparent 70%),
     var(--paper);
   background-attachment: fixed;
 }
 /* grana: sul fondo scuro schiarisce un po' invece di scurire, come la locandina */
-.tema-neon body::after { mix-blend-mode: overlay; opacity: .35; }
-.tema-neon .prose, .tema-neon .info { color: #f1e4f2; }
-.tema-neon .info { color: var(--muted); }
-.tema-neon .field input, .tema-neon .field select, .tema-neon .field textarea,
-.tema-neon .group, .tema-neon .card { background-color: var(--paper-2); color: #f6ecf7; }
-.tema-neon .field select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2300f25e' stroke-width='1.6'/%3E%3C/svg%3E");
+.tema-rosso body::after { mix-blend-mode: overlay; opacity: .35; }
+.tema-rosso .prose, .tema-rosso .legal, .tema-rosso .lineup__more { color: #fbe9cf; }
+.tema-rosso .info { color: var(--muted); }
+.tema-rosso .field input, .tema-rosso .field select, .tema-rosso .field textarea,
+.tema-rosso .group, .tema-rosso .share__link { background-color: #260505; color: #fbe9cf; }
+.tema-rosso .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f3bb62' stroke-width='1.6'/%3E%3C/svg%3E");
 }
-.tema-neon .field input::placeholder { color: rgba(211, 169, 216, .6); }
-.tema-neon .field input:focus, .tema-neon .field select:focus { box-shadow: 0 0 0 3px rgba(0, 242, 94, .25); }
-/* bottone pieno: verde con testo prugna; al passaggio del mouse lo sfumato magenta/viola con testo chiaro */
-.tema-neon .btn { color: var(--paper); }
-.tema-neon .btn:hover, .tema-neon .btn:focus-visible { color: #fff; }
-.tema-neon .btn--ghost { color: var(--ink); }
-.tema-neon .hero__sfera > img { filter: drop-shadow(18px 28px 40px rgba(0, 242, 94, .22)); }
-.tema-neon .notice { background: rgba(0, 242, 94, .08); }
-.tema-neon .form__error { background: rgba(255, 107, 138, .12); }
+.tema-rosso .field input::placeholder { color: rgba(223, 168, 142, .7); }
+.tema-rosso .field input:focus, .tema-rosso .field select:focus { box-shadow: 0 0 0 3px rgba(243, 187, 98, .28); }
+/* bottone pieno: oro con testo rosso scuro; al passaggio del mouse lo sfumato rosso/magenta con testo chiaro */
+.tema-rosso .btn { color: var(--paper-2); }
+.tema-rosso .btn:hover, .tema-rosso .btn:focus-visible { color: #fff; }
+.tema-rosso .btn--ghost { color: var(--ink); }
+.tema-rosso .btn[disabled]:hover { color: var(--paper-2); }
+.tema-rosso .altre__list a:hover { color: #ffe0a8; }
+.tema-rosso .badge, .tema-rosso .demo-inbox { background: #7d0c0c; }
+.tema-rosso .notice { background: rgba(243, 187, 98, .1); }
+.tema-rosso .form__error { background: rgba(255, 154, 138, .14); }
+/* il biglietto col QR resta bianco (il QR si legge meglio): dentro, testo scuro */
+.tema-rosso .ticket { --muted: #7a4a40; color: #360808; }
+/* Vibes a schermo intero: comandi oro sul nero */
+.tema-rosso .vista { color: var(--ink); }
+.tema-rosso .vista__btn { color: var(--ink); border-color: var(--ink); }

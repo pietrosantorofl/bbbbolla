@@ -599,19 +599,20 @@ window.BOLLA = {
       ]
     },
     {
-      // 18.12 (richiesta dell'utente, 13.12): locandina della serata in home e palette della home presa dalla locandina
-      // (tema "neon": fondo prugna scuro, verde fluo, magenta; css/style.css .tema-neon). Line-up dalla locandina.
+      // 18.12 (richiesta dell'utente, 13.12): locandina della serata in home. Line-up dalla locandina.
       // Pass singoli e 5€ dopo le 22:30 come l'11.12 (scelta di Claude, da confermare con l'utente).
       id: "2026-12-18",
       data: "2026-12-18",
-      tema: "neon",
       passSingolo: true,
       locandinaHero: { src: "assets/locandine/2026-12-18-serata.jpg", formato: "4:5", grande: true,
         alt: { it: "Locandina della serata del 18 dicembre 2026 al MONO: Cratere Centrale live; Franco Corica, Franzuá, Barbarella le Mariage DJ set; workshop Come creare il tuo Ojo de Dios con Alessia Volpe e Apprendi l'arte del linoleum con Agata Vitale; Cucina Romantica, cucina aperta dalle 19 alle 23",
                en: "Poster of the 18 December 2026 night at MONO: Cratere Centrale live; Franco Corica, Franzuá, Barbarella le Mariage DJ set; workshops Make your own Ojo de Dios with Alessia Volpe and Learn the art of linocut with Agata Vitale; Cucina Romantica, kitchen open 7–11 pm" } },
       locandine: [
-        { src: "assets/locandine/2026-12-18-serata.jpg", alt: { it: "Locandina della serata del 18 dicembre 2026", en: "Poster of the 18 December 2026 night" } },
-        { src: "assets/locandine/2026-12-cucina-romantica-feste.jpg", alt: { it: "Locandina del pop-up delle feste di Cucina Romantica & Valerio Brunetto al MONO", en: "Poster of the Cucina Romantica & Valerio Brunetto holiday pop-up at MONO" } }
+        { src: "assets/locandine/2026-12-18-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 18 dicembre 2026", en: "Poster of the 18 December 2026 night" } },
+        { src: "assets/locandine/2026-12-cucina-romantica-feste.jpg", alt: { it: "Locandina del pop-up delle feste di Cucina Romantica & Valerio Brunetto al MONO", en: "Poster of the Cucina Romantica & Valerio Brunetto holiday pop-up at MONO" } },
+        // i due workshop non avevano una locandina: qui la foto della loro pagina
+        { src: "assets/artisti/2026-12-18/ojo-de-dios.jpg", alt: { it: "Workshop Come creare il tuo Ojo de Dios con Alessia Volpe", en: "Workshop Make your own Ojo de Dios with Alessia Volpe" } },
+        { src: "assets/artisti/2026-12-18/linoleum-matrici.jpg", alt: { it: "Workshop Apprendi l’arte del linoleum con Agata Vitale", en: "Workshop Learn the art of linocut with Agata Vitale" } }
       ],
       senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
       orario: { inizio: "19:00", fine: null },
@@ -701,6 +702,58 @@ window.BOLLA = {
                 testo: { it: "Si muove tra club culture, paesaggio sonoro e pratiche collettive, tra ambient, dub psichedelico, trip hop, downtempo e techno. Attraverso loop, stratificazioni e ritmi morbidi costruisce set che invitano ad abbandonarsi al movimento, senza prendersi troppo sul serio.",
                   en: "She moves between club culture, soundscape and collective practices, across ambient, psychedelic dub, trip hop, downtempo and techno. With loops, layers and soft rhythms she builds sets that invite you to let go and move, without taking yourself too seriously." },
                 instagram: "barbarella_lemariage" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      // 25.12 (richiesta dell'utente, 22.12): locandina della serata; la palette di tutto il sito è in js/tema.js.
+      // Mancano (chiesti all'utente): orari, ingresso, pass gratuiti sì/no, bio di Bluemarina.
+      // Con i pass: togliere pass: false e ingresso: false, mettere passSingolo: true e creare la serata nel foglio Serate.
+      id: "2026-12-25",
+      data: "2026-12-25",
+      pass: false,
+      ingresso: false,
+      locandinaHero: { src: "assets/locandine/2026-12-25-serata.jpg", formato: "4:5", grande: true,
+        alt: { it: "Locandina della serata del 25 dicembre 2026 al MONO: Electro Hamad live; Bluemarina DJ set; Dario Aiello e Franzuá DJ set. Al centro la bolla con gli auguri di Natale in calligrafia araba",
+               en: "Poster of the 25 December 2026 night at MONO: Electro Hamad live; Bluemarina DJ set; Dario Aiello and Franzuá DJ set. In the centre, the bubble with Christmas greetings in Arabic calligraphy" } },
+      locandine: [
+        { src: "assets/locandine/2026-12-25-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 25 dicembre 2026", en: "Poster of the 25 December 2026 night" } }
+      ],
+      orario: null,
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      lineup: [
+        {
+          // bio e foto dall'utente (22.12)
+          nome: "Electro Hamad", tag: "Live", main: true,
+          dettagli: {
+            foto: { src: "assets/artisti/2026-12-25/electro-hamad.jpg", w: 960, h: 1200,
+              alt: { it: "Electro Hamad di profilo, in camicia bianca, con il suo oud", en: "Electro Hamad in profile, in a white shirt, holding his oud" } },
+            testo: [
+              { it: "Cantautore, produttore e polistrumentista giordano-palestinese attivo anche in Italia.",
+                en: "Jordanian-Palestinian singer-songwriter, producer and multi-instrumentalist, also active in Italy." },
+              { it: "La sua musica parte dai maqam, i sistemi melodici della tradizione araba, e li unisce ai ritmi della techno e ai suoni acid, creando paesaggi sonori ipnotici. Accanto all’elettronica suona dal vivo strumenti tradizionali come l’oud, il saz e il buzuq.",
+                en: "His music starts from the maqamat, the melodic systems of the Arab tradition, and joins them with techno rhythms and acid sounds, creating hypnotic soundscapes. Alongside electronics, he plays traditional instruments live, such as the oud, the saz and the buzuq." }
+            ]
+          }
+        },
+        { nome: "Bluemarina", tag: "DJ set" },
+        {
+          nome: "Dario Aiello · Franzuá", tag: "DJ set",
+          artisti: [{ nome: "Dario Aiello", link: "https://www.instagram.com/darioaiello77/" },
+            { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" }],
+          dettagli: {
+            persone: [
+              { nome: "Dario Aiello", foto: "assets/artisti/2026-11-27/dario-aiello.webp",
+                ruolo: { it: "DJ e produttore", en: "DJ and producer" },
+                testo: { it: "DJ e produttore, ha dato vita a Selva Cosmica, collettivo aperto e in continua evoluzione che fa da ponte sonoro tra Sicilia e Colombia: ritmi ancestrali del Sud del mondo che si rivestono di elettronica e dub techno. Nei suoi set si muove tra elettronica, dub e downtempo.",
+                  en: "DJ and producer, he started Selva Cosmica, an open, ever-evolving collective that builds a sonic bridge between Sicily and Colombia: ancestral rhythms of the Global South dressed in electronics and dub techno. His sets move between electronic music, dub and downtempo." } },
+              { nome: "Franzuá", instagram: "franzua_imagerie" }
             ]
           }
         }
