@@ -733,7 +733,9 @@ window.BOLLA = {
         indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
         mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
       },
+      // orari aggiornati dall'utente (22.12, pomeriggio)
       lineup: [
+        { nome: "Franzuá", ora: "21:00", tag: "DJ set", link: "https://www.instagram.com/franzua_imagerie/" },
         {
           // bio e foto dall'utente (22.12)
           nome: "Electro Hamad", ora: "22:30", tag: "Live", main: true,
@@ -750,7 +752,7 @@ window.BOLLA = {
         },
         {
           // bio (PDF) e foto dall'utente (22.12); Instagram dal link nel PDF; traduzione inglese nostra
-          nome: "Bluemarina", ora: "00:30", tag: "DJ set",
+          nome: "Bluemarina", ora: "00:00", tag: "DJ set",
           artisti: [{ nome: "Bluemarina", link: "https://www.instagram.com/bluemarina_._/" }],
           dettagli: {
             foto: { src: "assets/artisti/2026-12-25/bluemarina.jpg", w: 960, h: 1200,
@@ -768,16 +770,14 @@ window.BOLLA = {
           }
         },
         {
-          nome: "Dario Aiello · Franzuá", ora: "00:30", tag: "DJ set",
-          artisti: [{ nome: "Dario Aiello", link: "https://www.instagram.com/darioaiello77/" },
-            { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" }],
+          nome: "Dario Aiello", ora: "02:30", tag: "DJ set",
+          artisti: [{ nome: "Dario Aiello", link: "https://www.instagram.com/darioaiello77/" }],
           dettagli: {
             persone: [
               { nome: "Dario Aiello", foto: "assets/artisti/2026-11-27/dario-aiello.webp",
                 ruolo: { it: "DJ e produttore", en: "DJ and producer" },
                 testo: { it: "DJ e produttore, ha dato vita a Selva Cosmica, collettivo aperto e in continua evoluzione che fa da ponte sonoro tra Sicilia e Colombia: ritmi ancestrali del Sud del mondo che si rivestono di elettronica e dub techno. Nei suoi set si muove tra elettronica, dub e downtempo.",
-                  en: "DJ and producer, he started Selva Cosmica, an open, ever-evolving collective that builds a sonic bridge between Sicily and Colombia: ancestral rhythms of the Global South dressed in electronics and dub techno. His sets move between electronic music, dub and downtempo." } },
-              { nome: "Franzuá", instagram: "franzua_imagerie" }
+                  en: "DJ and producer, he started Selva Cosmica, an open, ever-evolving collective that builds a sonic bridge between Sicily and Colombia: ancestral rhythms of the Global South dressed in electronics and dub techno. His sets move between electronic music, dub and downtempo." } }
             ]
           }
         }
