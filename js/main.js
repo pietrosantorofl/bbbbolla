@@ -55,7 +55,7 @@
   setText("dataBreve", dataBreve);
   setText("dataLunga", dataLunga);
   setText("anno", new Date().getFullYear());
-  document.title = C.rassegna.nome + " — " + dataBreve + (conPass ? T(" · Pass gratuiti") : "");
+  document.title = C.rassegna.nome + " — " + dataBreve + (conPass ? T(serata.passRidotto ? " · Pass ridotto" : " · Pass gratuiti") : "");
 
   bind("quando", function (n) {
     n.textContent = dataLunga.charAt(0).toUpperCase() + dataLunga.slice(1);
@@ -79,7 +79,14 @@
     // ingresso: false = niente riga Ingresso (es. finché non si sa)
     if (serata.ingresso === false) { n.parentNode.hidden = true; return; }
     // ingresso: testo = la riga così com'è (es. serata senza pass: gratis fino a mezzanotte, poi a pagamento)
-    if (serata.ingresso) { n.textContent = L(serata.ingresso); return; }
+    // oppure una lista di testi, uno per riga (es. 25.12: gratuito fino alle 22, poi 10€ o ridotto con pass)
+    if (serata.ingresso) {
+      [].concat(serata.ingresso).forEach(function (t, i) {
+        if (i) n.appendChild(document.createElement("br")); else n.textContent = "";
+        n.appendChild(document.createTextNode(L(t)));
+      });
+      return;
+    }
     if (!serata.senzaPass) return;
     n.textContent = L(serata.senzaPass);
     n.appendChild(document.createElement("br"));
@@ -317,7 +324,7 @@
   });
 
   // il testo unico parla dei pass: senza pass non serve
-  bind("info", function (n) { if (!conPass) { n.hidden = true; return; } n.textContent = L(serata.passSingolo && C.infoUtiliSingolo || C.infoUtili); });
+  bind("info", function (n) { if (!conPass) { n.hidden = true; return; } n.textContent = L(serata.passRidotto && C.infoUtiliRidotto || serata.passSingolo && C.infoUtiliSingolo || C.infoUtili); });
 
   bind("altreSerate", function (n) {
     var altre = future.filter(function (s) { return s.id !== serata.id; });
@@ -382,8 +389,10 @@
     unisciti: { titolo: T("Entra nel gruppo"), lead: "", bottone: T("Entra nel gruppo"), cta: T("Entra nel gruppo") },
     invito: { titolo: T("Pass su invito"), lead: "", bottone: T("Richiedi il pass"), cta: T("Richiedi il pass") },
     singolo: {
-      titolo: T("Pass gratuito"),
-      lead: T("Il pass è gratuito e personale: registrati e ti arriva via email con il QR."),
+      // passRidotto: il pass dà il prezzo ridotto invece dell'ingresso gratuito (es. 25.12)
+      titolo: T(serata.passRidotto ? "Pass ridotto" : "Pass gratuito"),
+      lead: serata.passRidotto ? L(serata.passRidotto) + " " + T("Registrati: il pass ti arriva via email con il QR.")
+        : T("Il pass è gratuito e personale: registrati e ti arriva via email con il QR."),
       bottone: T("Richiedi il pass"),
       cta: T("Richiedi il pass")
     },
@@ -408,7 +417,7 @@
   function attivaAttesa() {
     inAttesa = true;
     titolo.textContent = T("Lista d'attesa");
-    lead.textContent = T("I pass gratuiti sono esauriti. Lascia nome ed email: se si libera un posto ti scriviamo noi.") +
+    lead.textContent = T(serata.passRidotto ? "I pass sono esauriti. Lascia nome ed email: se si libera un posto ti scriviamo noi." : "I pass gratuiti sono esauriti. Lascia nome ed email: se si libera un posto ti scriviamo noi.") +
       (serata.senzaPass ? T(" Senza pass: {prezzo}.", { prezzo: L(serata.senzaPass) }) : "");
     var cognome = form.cognome;
     cognome.required = false;

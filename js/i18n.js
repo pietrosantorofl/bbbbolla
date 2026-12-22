@@ -37,6 +37,11 @@
     "Location in arrivo": "Venue to be announced",
     "Locandina in arrivo": "Poster coming soon",
     " · Pass gratuiti": " · Free passes",
+    " · Pass ridotto": " · Discount pass",
+    "Pass ridotto": "Discount pass",
+    "Registrati: il pass ti arriva via email con il QR.": "Sign up and the pass reaches you by email with the QR code.",
+    "I pass sono esauriti. Lascia nome ed email: se si libera un posto ti scriviamo noi.":
+      "Passes are sold out. Leave your name and email: if a spot opens up, we'll write to you.",
     /* scheda pass */
     "Pass gratuito": "Free pass",
     "Controllo disponibilità…": "Checking availability…",
@@ -239,7 +244,7 @@
 
   // testi con link (data-i18n-html="id")
   var EN_HTML = {
-    legale: "By clicking the button you accept the <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">privacy notice</a> and subscribe to the bolla® newsletter, required for the free pass. Your email will not be shared with third parties and you can unsubscribe at any time.",
+    legale: "By clicking the button you accept the <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">privacy notice</a> and subscribe to the bolla® newsletter, required for the pass. Your email will not be shared with third parties and you can unsubscribe at any time.",
     legaleWorkshop: "By clicking the button you accept the <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">privacy notice</a>. We only use your number for messages about the workshop and never share it with third parties.",
     legaleEvento: "By clicking the button you accept the <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">privacy notice</a>. We only use your number for messages about this event and never share it with third parties.",
     legaleEventoEmail: "By clicking the button you accept the <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">privacy notice</a>. We only use your number and email for messages about this event: we don't sign you up to the newsletter and never share them with third parties."

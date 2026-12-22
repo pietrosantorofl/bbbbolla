@@ -709,19 +709,25 @@ window.BOLLA = {
     },
     {
       // 25.12 (richiesta dell'utente, 22.12): locandina della serata; la palette di tutto il sito è in js/tema.js.
-      // Mancano (chiesti all'utente): orari, ingresso, pass gratuiti sì/no, bio di Bluemarina.
-      // Con i pass: togliere pass: false e ingresso: false, mettere passSingolo: true e creare la serata nel foglio Serate.
+      // Orari e prezzi dall'utente (22.12). Il pass qui non dà l'ingresso gratuito ma il ridotto: 5€ invece di 10€ dalle 22:00
+      // (passRidotto: cambia i testi della scheda in js/main.js). Manca la bio di Bluemarina (chiesta all'utente).
       id: "2026-12-25",
       data: "2026-12-25",
-      pass: false,
-      ingresso: false,
+      passSingolo: true,
+      passRidotto: { it: "Con il pass entri a 5€ invece di 10€ dalle 22:00 in poi. Fino alle 22:00 l'ingresso è gratuito per tutti.",
+        en: "With the pass you pay €5 instead of €10 from 10 pm. Until 10 pm entry is free for everyone." },
+      ingresso: [
+        { it: "Gratuito fino alle 22:00", en: "Free until 10 pm" },
+        { it: "Dalle 22:00: 10€, ridotto 5€ con pass", en: "From 10 pm: €10, or €5 with a pass" }
+      ],
+      senzaPass: { it: "gratuito fino alle 22:00, poi 10€", en: "free until 10 pm, then €10" },
       locandinaHero: { src: "assets/locandine/2026-12-25-serata.jpg", formato: "4:5", grande: true,
         alt: { it: "Locandina della serata del 25 dicembre 2026 al MONO: Electro Hamad live; Bluemarina DJ set; Dario Aiello e Franzuá DJ set. Al centro la bolla con gli auguri di Natale in calligrafia araba",
                en: "Poster of the 25 December 2026 night at MONO: Electro Hamad live; Bluemarina DJ set; Dario Aiello and Franzuá DJ set. In the centre, the bubble with Christmas greetings in Arabic calligraphy" } },
       locandine: [
         { src: "assets/locandine/2026-12-25-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 25 dicembre 2026", en: "Poster of the 25 December 2026 night" } }
       ],
-      orario: null,
+      orario: { inizio: "20:00", fine: null },   // apertura porte
       luogo: {
         nome: "MONO",
         indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
@@ -730,7 +736,7 @@ window.BOLLA = {
       lineup: [
         {
           // bio e foto dall'utente (22.12)
-          nome: "Electro Hamad", tag: "Live", main: true,
+          nome: "Electro Hamad", ora: "22:30", tag: "Live", main: true,
           dettagli: {
             foto: { src: "assets/artisti/2026-12-25/electro-hamad.jpg", w: 960, h: 1200,
               alt: { it: "Electro Hamad di profilo, in camicia bianca, con il suo oud", en: "Electro Hamad in profile, in a white shirt, holding his oud" } },
@@ -742,9 +748,9 @@ window.BOLLA = {
             ]
           }
         },
-        { nome: "Bluemarina", tag: "DJ set" },
+        { nome: "Bluemarina", ora: "00:30", tag: "DJ set" },
         {
-          nome: "Dario Aiello · Franzuá", tag: "DJ set",
+          nome: "Dario Aiello · Franzuá", ora: "00:30", tag: "DJ set",
           artisti: [{ nome: "Dario Aiello", link: "https://www.instagram.com/darioaiello77/" },
             { nome: "Franzuá", link: "https://www.instagram.com/franzua_imagerie/" }],
           dettagli: {
@@ -1209,6 +1215,11 @@ window.BOLLA = {
   infoUtili: {
     it: "Ingresso gratuito con pass personale, per gruppi da 3 persone oppure su invito. I posti sono limitati e il pass non garantisce l'ingresso a capienza raggiunta: arriva presto.",
     en: "Free entry with a personal pass, for groups of 3 or by invitation. Places are limited and the pass doesn't guarantee entry once the venue is full: come early."
+  },
+  /* serate con passRidotto: il pass dà il prezzo ridotto, non l'ingresso gratuito */
+  infoUtiliRidotto: {
+    it: "Il pass è personale: ognuno chiede il suo. I pass sono limitati e non garantiscono l'ingresso a capienza raggiunta: arriva presto.",
+    en: "The pass is personal: everyone gets their own. Passes are limited and don't guarantee entry once the venue is full: come early."
   },
   /* stesso testo per le serate con passSingolo: true (niente gruppi) */
   infoUtiliSingolo: {

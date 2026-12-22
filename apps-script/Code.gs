@@ -11,7 +11,7 @@
  *
  * Fogli (creati da setup()):
  *   Serate  id | titolo | data | capienza | aperta | orario | luogo | senza_pass | chiusura_pass | chiusura_gruppi |
- *           promemoria | solleciti | regalo | pass_singolo   (vedi "Serate e automazioni";
+ *           promemoria | solleciti | regalo | pass_singolo | ingresso   (vedi "Serate e automazioni";
  *           pass_singolo TRUE = niente gruppi: ognuno chiede il suo pass dal sito, azione singolo)
  *   Inviti  token | etichetta | serata | max | scadenza | attivo | creato   (ogni invito vale per tutte le serate:
  *           la colonna serata non conta più; max = pass per serata)
@@ -75,7 +75,7 @@ var CONFIG = {
 var TZ = 'Europe/Rome';
 var COLONNE = {
   Serate: ['id', 'titolo', 'data', 'capienza', 'aperta', 'orario', 'luogo', 'senza_pass', 'chiusura_pass', 'chiusura_gruppi',
-    'promemoria', 'solleciti', 'regalo', 'pass_singolo'],
+    'promemoria', 'solleciti', 'regalo', 'pass_singolo', 'ingresso'],
   Inviti: ['token', 'etichetta', 'serata', 'max', 'scadenza', 'attivo', 'creato'],
   Gruppi: ['id', 'serata', 'creato', 'scadenza', 'capogruppo', 'stato', 'completato', 'confermati'],
   Pass: ['creato', 'serata', 'tipo', 'rif', 'nome', 'cognome', 'email', 'email_norm', 'chiave', 'codice', 'stato', 'confermato', 'checkin', 'newsletter', 'checkin_da', 'fonte'],
@@ -361,6 +361,22 @@ function aggiornamentiUnaTantum_() {
   var props = PropertiesService.getScriptProperties();
   var fatti = props.getProperties();
   [
+    // serata bolla® del 25.12 (richiesta dell'utente, 22.12): porte 20:00, gratis fino alle 22:00, poi 10€ o 5€ con pass.
+    // Pass singoli e capienza 300 come il 18.12, automazioni spente come CONFIG.nuovaSerata. Colonna nuova: ingresso.
+    { id: 'serata-2026-12-25', fai: function () {
+      assicuraColonne_('Serate');
+      var db = carica_(['Serate']);
+      var campi = { pass_singolo: 'TRUE', orario: 'dalle 20:00', senza_pass: 'gratuito fino alle 22:00, poi 10€',
+        ingresso: 'Gratuito fino alle 22:00 · dalle 22:00 10€, ridotto 5€ con pass' };
+      var r = trova_(db.Serate, 'id', '2026-12-25');
+      if (r) aggiorna_(db.Serate, r, campi);
+      else {
+        var n = CONFIG.nuovaSerata;
+        appendi_('Serate', Object.assign({ id: '2026-12-25', titolo: 'bolla®', data: '2026-12-25', capienza: 300, aperta: 'TRUE',
+          promemoria: n.promemoria, solleciti: n.solleciti, regalo: n.regalo }, campi));
+      }
+      CacheService.getScriptCache().remove('stato:2026-12-25');
+    } },
     // 85 QR di un'altra biglietteria per la serata del 18.12 (richiesta dell'utente, 18.12), come l'11.12:
     // pass su invito confermati, rif 'qr-esterni', contano nella capienza. Esito: "QR esterni" nella pagina di stato.
     { id: 'qr-esterni-2026-12-18', fai: function () {
@@ -2897,7 +2913,7 @@ function emailAttesa_(r, s) {
   var corpo =
     kicker_('Lista d\'attesa') +
     titolo_('Ciao ' + esc_(r.nome) + ', sei in lista') +
-    paragrafo_('I pass gratuiti per la serata del ' + data + ' sono esauriti, ma ti abbiamo messo in lista d\'attesa. ' +
+    paragrafo_((s.ingresso ? 'I pass' : 'I pass gratuiti') + ' per la serata del ' + data + ' sono esauriti, ma ti abbiamo messo in lista d\'attesa. ' +
       'Se si libera un posto ti scriviamo noi a questo indirizzo.') +
     dettagli_(s, data) +
     nota_('Non serve fare altro. Questa email non è un pass e non dà diritto all\'ingresso.');
@@ -3808,6 +3824,7 @@ function emailVibes_(nome, s, o) {
    Serate e automazioni
    Ogni serata è una riga del foglio Serate (menu bolla® → Nuova serata…). Colonne facoltative, vuote = valore di CONFIG:
      orario, luogo, senza_pass        testi delle email (senza_pass "-" = nessun ingresso senza pass)
+     ingresso                         riga "Ingresso" delle email al posto di "<senza_pass> · Gratuito con pass" (es. pass ridotto)
      chiusura_pass, chiusura_gruppi   HH:mm del giorno della serata
    Automazioni, vuote = spente. Una o più ore separate da virgola; ognuna parte una volta sola:
      promemoria  email a chi non ha ancora confermato il pass di gruppo                     es. "-2 14:00"
@@ -4267,7 +4284,8 @@ function serata_(db, id) {
     senzaPass: testo(s.senza_pass, CONFIG.senzaPass),
     chiusuraPass: ora_(s.chiusura_pass) || CONFIG.chiusuraPass,
     chiusuraGruppi: ora_(s.chiusura_gruppi) || CONFIG.chiusuraGruppi,
-    pass_singolo: s.pass_singolo
+    pass_singolo: s.pass_singolo,
+    ingresso: testo(s.ingresso, '')   // riga "Ingresso" delle email così com'è, se il pass non dà l'ingresso gratuito (es. 25.12: ridotto)
   };
 }
 
