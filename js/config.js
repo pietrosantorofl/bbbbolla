@@ -710,7 +710,7 @@ window.BOLLA = {
     {
       // 25.12 (richiesta dell'utente, 22.12): locandina della serata; la palette di tutto il sito è in js/tema.js.
       // Orari e prezzi dall'utente (22.12). Il pass qui non dà l'ingresso gratuito ma il ridotto: 5€ invece di 10€ dalle 22:00
-      // (passRidotto: cambia i testi della scheda in js/main.js). Manca la bio di Bluemarina (chiesta all'utente).
+      // (passRidotto: cambia i testi della scheda in js/main.js).
       id: "2026-12-25",
       data: "2026-12-25",
       passSingolo: true,
@@ -748,7 +748,25 @@ window.BOLLA = {
             ]
           }
         },
-        { nome: "Bluemarina", ora: "00:30", tag: "DJ set" },
+        {
+          // bio (PDF) e foto dall'utente (22.12); Instagram dal link nel PDF; traduzione inglese nostra
+          nome: "Bluemarina", ora: "00:30", tag: "DJ set",
+          artisti: [{ nome: "Bluemarina", link: "https://www.instagram.com/bluemarina_._/" }],
+          dettagli: {
+            foto: { src: "assets/artisti/2026-12-25/bluemarina.jpg", w: 960, h: 1200,
+              alt: { it: "Bluemarina, capelli neri con la frangia, guarda in camera con una mano davanti al viso", en: "Bluemarina, black hair with a fringe, looks at the camera with a hand in front of her face" } },
+            testo: [
+              { it: "Bluemarina è una DJ e designer nata sulle rive dello Stretto di Messina, oggi con base a Roma. Il territorio in cui è cresciuta è un luogo di passaggio e attraversamento, plasmato da correnti, venti e flussi migratori. Da questo paesaggio parte la sua ricerca sonora che, prendendo il mare come dispositivo simbolico e politico, si orienta verso le culture che si incontrano ai margini.",
+                en: "Bluemarina is a DJ and designer born on the shores of the Strait of Messina and now based in Rome. The land she grew up in is a place of passage and crossing, shaped by currents, winds and migration. Her sonic research starts from this landscape: taking the sea as a symbolic and political device, it turns towards the cultures that meet at the margins." },
+              { it: "I suoi set seguono una logica istintiva, mai troppo prevedibile, che va da derive ipnotiche a decelerazioni ritmiche, attraversano tempi e intensità differenti, ma mantenendo sempre uno scambio energetico con il dancefloor per favorire il benessere collettivo della festa.",
+                en: "Her sets follow an instinctive, never too predictable logic, from hypnotic drifts to rhythmic slowdowns. They cross different tempos and intensities, always keeping an exchange of energy with the dancefloor for the collective wellbeing of the party." },
+              { it: "La sua selezione è un piccolo atlante fuori controllo: elettronica obliqua, trame percussive, psichedelia, bassline profonde, broken beats e suggestioni mediterranee convivono con naturalezza. Il suo approccio curatoriale è guidato dalla curiosità e dal gusto per le deviazioni, guarda al suono come a un territorio da esplorare, contaminare e, quando serve, sabotare.",
+                en: "Her selection is a small atlas out of control: oblique electronics, percussive textures, psychedelia, deep basslines, broken beats and Mediterranean echoes live together naturally. Her curatorial approach is guided by curiosity and a taste for detours: she sees sound as a territory to explore, contaminate and, when needed, sabotage." },
+              { it: "È DJ resident del Magick Bar di Roma e da un paio d’anni porta avanti “Gospel delle Sirene”, un progetto di ricerca sonora e un archivio in continua evoluzione, nato raccogliendo registrazioni ambientali e testimonianze dei pescatori dello Stretto.",
+                en: "She is a resident DJ at Magick Bar in Rome and for a couple of years has been running “Gospel delle Sirene”, a sound research project and ever-evolving archive, born from collecting field recordings and accounts from the fishermen of the Strait." }
+            ]
+          }
+        },
         {
           nome: "Dario Aiello · Franzuá", ora: "00:30", tag: "DJ set",
           artisti: [{ nome: "Dario Aiello", link: "https://www.instagram.com/darioaiello77/" },
