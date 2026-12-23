@@ -641,6 +641,9 @@ function aggiornamentiUnaTantum_() {
     // verso tutti i contatti", senza link al workshop di sale aromatico). Prima solo la prova a Pietro e il conteggio:
     // l'invio a tutti si aggiunge dopo l'ok sulla prova.
     // promemoria 18.12 (richiesta dell'utente, 17.12): prima la prova a Pietro e il conteggio; l'invio vero solo dopo il suo ok
+    // invito 25.12 (richiesta dell'utente, 23.12): solo la prova a Pietro e il conteggio; l'invio vero si aggiunge dopo il suo ok
+    { id: 'invito-2026-12-25-prova', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
+    { id: 'invito-2026-12-25-conteggio', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-18-prova', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
     // invio vero (ok dell'utente, 17.12: "Solo senza pass (370)")
     { id: 'invito-2026-12-18', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.senzaPass()); } },
@@ -3392,6 +3395,16 @@ var TEMI_MAIL = {
     '#5f5b56': '#d3a9d8',   // testo secondario (--muted)
     '#d6d3ce': '#4a3a4f',   // linee
     '#e5249a': '#e0309a', '#f0307f': '#e0309a'   // magenta (--pink)
+  },
+  // 25.12: rosso e oro della locandina (.tema-rosso)
+  rosso: {
+    '#e9e7e3': '#260505',   // fondo esterno
+    '#f3f2ef': '#4b0c0c',   // carta (--paper); è anche il testo del bottone principale
+    '#ffffff': '#360808',   // riquadri e bottoni secondari (--paper-2)
+    '#121212': '#f3bb62',   // testo, bordi, bottone principale (--ink)
+    '#5f5b56': '#dfa88e',   // testo secondario (--muted)
+    '#d6d3ce': '#7d4526',   // linee
+    '#e5249a': '#ffe0a8', '#f0307f': '#ffe0a8'   // accenti: oro chiaro, il magenta sul rosso si legge male
   }
 };
 function temaMail_(html, tema) {
@@ -3434,9 +3447,9 @@ function contaInvito_(serata, o) {
 
 function testoInvito_(nome, s, o, pass) {
   if (o.compatta) {
-    return (pass ? 'Il tuo pass: ' + linkPass_(pass.chiave) : 'Prenota il pass gratuito: ' + (o.linkPass || CONFIG.sito + '/#prenota') +
-      (o.notaPass ? ' (' + o.notaPass.titolo + ' ' + o.notaPass.testo + ')' : '')) + ' — ' +
-      o.bottoni.map(function (b) { return b.testo + ': ' + b.href; }).join(' — ') + '\n\n' +
+    return (pass ? 'Il tuo pass: ' + linkPass_(pass.chiave) : (o.passTesto || 'Prenota il pass gratuito') + ': ' + (o.linkPass || CONFIG.sito + '/#prenota') +
+      (o.notaPass ? ' (' + o.notaPass.titolo + ' ' + o.notaPass.testo + ')' : '')) +
+      o.bottoni.map(function (b) { return ' — ' + b.testo + ': ' + b.href; }).join('') + '\n\n' +
       'Ciao ' + nome + ',\n' + o.racconto + '\n\n' + giorno_(fineSerata_(s)) + ', ' + o.orario + ', ' + s.luogo + '. Ingresso: ' +
       o.ingresso.charAt(0).toLowerCase() + o.ingresso.slice(1) + '.';
   }
@@ -3471,7 +3484,7 @@ function emailInvito_(nome, s, o, pass) {
   if (o.compatta) {
     var corpoCompatto =
       // o.linkPass (11.12): link del pass con la fonte (?da=newsletter); senza, quello di sempre
-      (pass ? bottone_(linkPass_(pass.chiave), 'Apri il tuo pass') : bottone_(o.linkPass || CONFIG.sito + '/#prenota', 'Prenota il pass gratuito')) +
+      (pass ? bottone_(linkPass_(pass.chiave), 'Apri il tuo pass') : bottone_(o.linkPass || CONFIG.sito + '/#prenota', o.passTesto || 'Prenota il pass gratuito')) +
       (!pass && o.notaPass ? notaPass_(o.notaPass) + '<div style="height:16px;line-height:16px">&nbsp;</div>' : '') +
       o.bottoni.map(function (b) { return bottone_(b.href, esc_(b.testo), true); }).join('') +
       (pass ? nota_('Hai già il pass per questa serata: all\'ingresso mostra il QR.') : '') +
@@ -3773,6 +3786,39 @@ var INVITO_18_12 = {
   prova: function (a) { var o = INVITO_18_12.base(); o.prova = a; return o; },
   tutti: function () { return INVITO_18_12.base(); },
   senzaPass: function () { var o = INVITO_18_12.base(); o.senzaPass = true; return o; }
+};
+
+// invito alla serata del 25.12 (richiesta dell'utente, 23.12). Forma compatta del 18.12, palette rosso/oro della locandina.
+// Il pass qui è un ridotto (5€ invece di 10€ dalle 22:00), non un ingresso gratuito: o.passTesto cambia il bottone.
+var INVITO_25_12 = {
+  base: function () {
+    return {
+      oggetto: 'La sera di Natale a bolla®: Electro Hamad live, Bluemarina, Franzuá e Dario Aiello',
+      anteprima: 'Venerdì 25/12 dalle 20:00 al MONO. Ingresso gratuito fino alle 22:00, poi 10€ o 5€ con pass.',
+      locandina: 'locandine/2026-12-25-serata.jpg',
+      locandinaAlt: 'Locandina di bolla® del 25 dicembre 2026',
+      titolo: 'La sera di Natale ti aspettiamo nella bolla®',
+      racconto: 'Venerdì 25 dicembre la bolla® torna al MONO, porte aperte dalle 20:00. Alle 21:00 il DJ set di Franzuá. ' +
+        'Alle 22:30 il live di Electro Hamad, cantautore, produttore e polistrumentista giordano-palestinese: maqam arabi, ritmi techno e suoni acid, ' +
+        'con strumenti tradizionali come oud, saz e buzuq. ' +
+        'A mezzanotte il DJ set di Bluemarina, nata sulle rive dello Stretto di Messina e resident del Magick Bar di Roma, ' +
+        'e dalle 02:30 quello di Dario Aiello. ' +
+        'Fino alle 22:00 l’ingresso è gratuito per tutti. Se arrivi dopo, con il pass entri a 5€ invece di 10€: ' +
+        'puoi chiederlo sul sito fino alle 22:00 del 25 dicembre.',
+      invito: 'ti aspettiamo a bolla®',
+      compatta: true,
+      tema: 'rosso',
+      passTesto: 'Prenota il pass ridotto',
+      linkPass: CONFIG.sito + '/?da=newsletter#prenota',
+      orario: 'dalle 20:00',
+      ingresso: 'Gratuito fino alle 22:00 · poi 10€, ridotto 5€ con pass',
+      programma: [],
+      bottoni: []
+    };
+  },
+  prova: function (a) { var o = INVITO_25_12.base(); o.prova = a; return o; },
+  tutti: function () { return INVITO_25_12.base(); },
+  senzaPass: function () { var o = INVITO_25_12.base(); o.senzaPass = true; return o; }
 };
 
 // testi della mail Vibes del 30.10
