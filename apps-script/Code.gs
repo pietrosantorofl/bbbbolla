@@ -1657,7 +1657,8 @@ function emailConfermaAttivita_(ev, r, s, o) {
   var quando = ev.inizio ? giorno_(ev.inizio) + ' ' + Utilities.formatDate(ev.inizio, TZ, 'yyyy') + ', ore ' + Utilities.formatDate(ev.inizio, TZ, 'HH:mm') : '';
   var righe = [['Cosa', titolo]];
   if (quando) righe.push(['Quando', quando]);
-  if (s && s.luogo) righe.push(['Dove', s.luogo]);
+  // attività senza serata nel foglio Serate (es. Songwriting Circles 5.01, manga 22.01): il luogo solito, CONFIG.luogo (24.12)
+  righe.push(['Dove', (s && s.luogo) || CONFIG.luogo]);
   if (ev.contributo) righe.push(['Contributo', ev.contributo + ' per partecipare']);
   righe.push(['Telefono', r.telefono]);
   var persone = ev.maxPersone ? Number(r.persone) || 1 : 1;
