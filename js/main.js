@@ -187,6 +187,19 @@
     $(".programma", box).hidden = true;
   });
 
+  // collaborazione: { nome, src, w, h, alt, link } = grafica di chi organizza la serata con noi, intera, sopra la line-up
+  bind("collaborazione", function (n) {
+    var c = serata.collaborazione;
+    if (!c) return;
+    n.appendChild(el("figcaption", "section-title", T("In collaborazione con") + " " + c.nome));
+    var img = el("img", "collab__img");
+    img.src = c.src; img.alt = L(c.alt) || ""; img.width = c.w; img.height = c.h; img.loading = "lazy";
+    var box = n;
+    if (c.link) { box = el("a"); box.href = c.link; box.target = "_blank"; box.rel = "noopener"; n.appendChild(box); }
+    box.appendChild(img);
+    n.hidden = false;
+  });
+
   // locandina: a sinistra il programma in ordine di orario (gli orari sono nella line-up), a destra food & beverage
   bind("lineupHero", function (n) {
     // programmaPubblico: false = nella locandina solo sfera e date

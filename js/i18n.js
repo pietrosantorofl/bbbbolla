@@ -25,6 +25,7 @@
     "Prenota il pass": "Get your pass",
     "Leggi il manifesto": "Read the manifesto",
     "Prossimo appuntamento": "Next event",
+    "In collaborazione con": "In collaboration with",
     /* dettagli serata */
     "Quando": "When",
     "Dove": "Where",

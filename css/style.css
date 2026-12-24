@@ -179,6 +179,11 @@ a { color: inherit; }
 .locandina__img--video { width: min(calc(100vw - 40px), calc(min(86svh, 760px) * 480 / 608)); height: auto; aspect-ratio: 480 / 608; object-fit: cover; background: #efeee6; }
 .hero__stage[hidden], .programma[hidden] { display: none; }
 
+/* collaborazione: grafica di chi organizza la serata con noi, nella colonna dei dettagli sopra la line-up */
+.collab { margin: 0; }
+.collab[hidden] { display: none; }
+.collab__img { display: block; width: min(420px, calc(100% - 6px)); height: auto; border: 1.5px solid var(--ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--ink); }
+
 /* ---------- hero: sfera con logo ---------- */
 .hero {
   max-width: var(--wrap);

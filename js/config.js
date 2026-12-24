@@ -725,8 +725,12 @@ window.BOLLA = {
         alt: { it: "Locandina della serata del 25 dicembre 2026 al MONO: Electro Hamad live; Bluemarina DJ set; Dario Aiello e Franzuá DJ set. Al centro la bolla con gli auguri di Natale in calligrafia araba",
                en: "Poster of the 25 December 2026 night at MONO: Electro Hamad live; Bluemarina DJ set; Dario Aiello and Franzuá DJ set. In the centre, the bubble with Christmas greetings in Arabic calligraphy" } },
       locandine: [
-        { src: "assets/locandine/2026-12-25-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 25 dicembre 2026", en: "Poster of the 25 December 2026 night" } }
+        { src: "assets/locandine/2026-12-25-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 25 dicembre 2026", en: "Poster of the 25 December 2026 night" } },
+        { src: "assets/locandine/2026-12-25-bellifreschi.jpg", intera: true, sfondo: "#ff9df0", alt: { it: "Grafica rosa e blu della serata del 25.12.26 al MONO: BELLIFRESCHI, Costa e Normanno", en: "Pink and blue artwork for the 25.12.26 night at MONO: BELLIFRESCHI, Costa and Normanno" } }
       ],
+      // serata in collaborazione con BELLIFRESCHI (richiesta dell'utente, 24.12): grafica sopra la line-up
+      collaborazione: { nome: "BELLIFRESCHI", src: "assets/locandine/2026-12-25-bellifreschi.jpg", w: 1080, h: 1440,
+        alt: { it: "Grafica rosa e blu della serata del 25.12.26 al MONO: BELLIFRESCHI, Costa e Normanno", en: "Pink and blue artwork for the 25.12.26 night at MONO: BELLIFRESCHI, Costa and Normanno" } },
       orario: { inizio: "20:00", fine: null },   // apertura porte
       luogo: {
         nome: "MONO",
