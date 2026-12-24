@@ -609,10 +609,8 @@ window.BOLLA = {
                en: "Poster of the 18 December 2026 night at MONO: Cratere Centrale live; Franco Corica, Franzuá, Barbarella le Mariage DJ set; workshops Make your own Ojo de Dios with Alessia Volpe and Learn the art of linocut with Agata Vitale; Cucina Romantica, kitchen open 7–11 pm" } },
       locandine: [
         { src: "assets/locandine/2026-12-18-serata.jpg", formato: "4:5", alt: { it: "Locandina della serata del 18 dicembre 2026", en: "Poster of the 18 December 2026 night" } },
-        { src: "assets/locandine/2026-12-cucina-romantica-feste.jpg", alt: { it: "Locandina del pop-up delle feste di Cucina Romantica & Valerio Brunetto al MONO", en: "Poster of the Cucina Romantica & Valerio Brunetto holiday pop-up at MONO" } },
-        // i due workshop non avevano una locandina: qui la foto della loro pagina
-        { src: "assets/artisti/2026-12-18/ojo-de-dios.jpg", alt: { it: "Workshop Come creare il tuo Ojo de Dios con Alessia Volpe", en: "Workshop Make your own Ojo de Dios with Alessia Volpe" } },
-        { src: "assets/artisti/2026-12-18/linoleum-matrici.jpg", alt: { it: "Workshop Apprendi l’arte del linoleum con Agata Vitale", en: "Workshop Learn the art of linocut with Agata Vitale" } }
+        { src: "assets/locandine/2026-12-cucina-romantica-feste.jpg", alt: { it: "Locandina del pop-up delle feste di Cucina Romantica & Valerio Brunetto al MONO", en: "Poster of the Cucina Romantica & Valerio Brunetto holiday pop-up at MONO" } }
+        // le foto dei due workshop sono state tolte da qui (richiesta dell'utente, 24.12)
       ],
       senzaPass: { it: "5€ al botteghino dopo le 22:30", en: "€5 at the box office after 10:30 pm" },
       orario: { inizio: "19:00", fine: null },
