@@ -650,6 +650,8 @@ function aggiornamentiUnaTantum_() {
     { id: 'invito-2026-12-25-prova-4', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
     // invio vero (ok dell'utente, 24.12: "Invia ai 479")
     { id: 'invito-2026-12-25', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.senzaPass()); } },
+    // invito-2026-12-25-lista (24.12): inviato ai collaboratori con mailInvitoLista_; indirizzi tolti da qui, il repository è pubblico.
+    // Chi ha prenotato un workshop NON è incluso: privacy.html e il modulo dicono che quell'email non si usa per la newsletter.
     { id: 'invito-2026-12-25-conteggio-2', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-25-conteggio', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-18-prova', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
@@ -3406,6 +3408,47 @@ function mailInvito_(serata, o) {
     testo: function (c) { return testoInvito_(c.nome, s, o, passDi[c.email_norm]); },
     html: function (c) { return temaMail_(emailInvito_(c.nome, s, o, passDi[c.email_norm]), o.tema); }
   });
+}
+
+// La stessa mail d'invito a una lista di indirizzi scelti a mano (es. collaboratori), anche se non iscritti alla newsletter.
+// Salta chi l'ha già ricevuta con mailInvito_ e chi si è disiscritto. Ogni indirizzo è segnato prima dell'invio: niente doppioni.
+function mailInvitoLista_(serata, o, indirizzi) {
+  var brevo = chiaveBrevo_();
+  if (!brevo) throw new Error('Brevo non collegato');
+  var db = carica_(['Serate', 'Pass', 'Gruppi', 'Contatti']);
+  var s = serata_(db, serata);
+  if (!s) throw new Error('serata ' + serata + ' non trovata');
+  var props = PropertiesService.getScriptProperties();
+  var k = 'INVITO_LISTA:' + serata;
+  var gia = {}, no = {}, passDi = {}, contatto = {};
+  leggiElenco_(props, 'INVITO_FATTI:' + serata).concat(leggiElenco_(props, k)).forEach(function (e) { if (e.charAt(0) !== '!') gia[e] = true; });
+  db.Contatti.forEach(function (c) { if (c.email_norm) { contatto[c.email_norm] = c; if (!vero_(c.newsletter)) no[c.email_norm] = true; } });
+  db.Pass.forEach(function (r) {
+    if (!r.email_norm) return;
+    if (!vero_(r.newsletter)) no[r.email_norm] = true;
+    if (r.serata === s.id && passVivo_(db, r)) passDi[r.email_norm] = r;
+  });
+  var inviate = [], doppie = [], disiscritti = [], errori = [];
+  indirizzi.forEach(function (a) {
+    var n = normEmail_(a);
+    if (gia[n]) { doppie.push(a); return; }
+    if (no[n]) { disiscritti.push(a); return; }
+    gia[n] = true;
+    scriviElenco_(props, k, leggiElenco_(props, k).concat(n));
+    var nome = (contatto[n] && contatto[n].nome) || '';
+    // senza nome: "Ciao,"
+    var pulisci = function (t) { return nome ? t : t.replace('Ciao ,', 'Ciao,'); };
+    try {
+      inviaBrevo_(brevo, a, o.oggetto, pulisci(testoInvito_(nome, s, o, passDi[n])), temaMail_(pulisci(emailInvito_(nome, s, o, passDi[n])), o.tema));
+      inviate.push(a);
+    } catch (err) {
+      console.error('Invito non inviato a ' + a + ': ' + err);
+      errori.push(a);
+    }
+  });
+  accoda_('INVITO_ESITO', new Date().toISOString().slice(0, 16) + ' ' + serata + ' lista: ' + inviate.length + ' inviate, ' + errori.length +
+    ' non riuscite (' + errori.join(', ') + '), ' + doppie.length + ' già ricevuta (' + doppie.join(', ') + '), ' +
+    disiscritti.length + ' disiscritti (' + disiscritti.join(', ') + ')');
 }
 
 // o.tema (18.12, richiesta dell'utente 17.12: "nella mail la stessa palette del sito"): ricolora la mail con i colori del tema
