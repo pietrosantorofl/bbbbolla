@@ -745,3 +745,54 @@ a { color: inherit; }
 /* Vibes a schermo intero: comandi oro sul nero */
 .tema-rosso .vista { color: var(--ink); }
 .tema-rosso .vista__btn { color: var(--ink); border-color: var(--ink); }
+
+/* ============================================================
+   Tema "notte" (Songwriting Circles 5.01.2027, js/tema.js → PAGINE): palette della grafica, solo per quella pagina.
+   Fondo petrolio con luce arancio a destra, titoli e bordi corallo, testi carta chiara.
+   ============================================================ */
+.tema-notte {
+  --paper: #0f303b;
+  --paper-2: #08202a;
+  --ink: #f69680;
+  --muted: #a8c6c6;
+  --line: rgba(246, 150, 128, .3);
+  --pink: #1c8088;
+  --magenta: #14586a;
+  --red: #c2481c;
+  --orange: #c8541c;
+  --navy: #ffd2c4;
+  --ok: #f69680;
+  --err: #ffb199;
+  color-scheme: dark;
+}
+.tema-notte img[src$="assets/bolla-logo.png"] { content: url("../assets/bolla-logo-corallo.png"); }
+.tema-notte body {
+  background:
+    radial-gradient(60vmax 50vmax at 100% 60%, rgba(196, 84, 28, .45), transparent 70%),
+    radial-gradient(50vmax 40vmax at 60% 0%, rgba(38, 124, 134, .42), transparent 70%),
+    radial-gradient(55vmax 50vmax at 0% 85%, rgba(4, 14, 20, .85), transparent 70%),
+    var(--paper);
+  background-attachment: fixed;
+}
+/* grana come nella grafica */
+.tema-notte body::after { mix-blend-mode: overlay; opacity: .35; }
+.tema-notte .prose, .tema-notte .legal, .tema-notte .lineup__more { color: #ecebe2; }
+.tema-notte .info { color: var(--muted); }
+.tema-notte .field input, .tema-notte .field select, .tema-notte .field textarea,
+.tema-notte .group, .tema-notte .share__link { background-color: #061921; color: #ecebe2; }
+.tema-notte .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f69680' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+.tema-notte .field input::placeholder { color: rgba(168, 198, 198, .7); }
+.tema-notte .field input:focus, .tema-notte .field select:focus { box-shadow: 0 0 0 3px rgba(246, 150, 128, .28); }
+/* bottone pieno: corallo con testo petrolio; al passaggio del mouse lo sfumato petrolio/arancio con testo chiaro */
+.tema-notte .btn { color: var(--paper-2); }
+.tema-notte .btn:hover, .tema-notte .btn:focus-visible { color: #fff; }
+.tema-notte .btn--ghost { color: var(--ink); }
+.tema-notte .btn[disabled]:hover { color: var(--paper-2); }
+.tema-notte .altre__list a:hover { color: #ffd2c4; }
+.tema-notte .badge, .tema-notte .demo-inbox { background: #17616c; }
+.tema-notte .notice { background: rgba(246, 150, 128, .1); }
+.tema-notte .form__error { background: rgba(255, 177, 153, .14); }
+/* il biglietto col QR resta bianco (il QR si legge meglio): dentro, testo scuro */
+.tema-notte .ticket { --muted: #3f5d63; color: #08202a; }
