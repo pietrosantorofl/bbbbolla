@@ -1044,6 +1044,9 @@ window.BOLLA = {
       bottone: { it: "Prenota il workshop", en: "Book the workshop" },
       contributo: { it: "partecipazione gratuita", en: "free of charge" },
       email: true,
+      locandina: "assets/locandine/2027-01-05-songwriting-circles.jpg",   // versione "notte" (scelta dell'utente), dal Drive, Social/2027-01-05 — …/Locandine
+      locandinaPrima: true,
+      locandinaFormato: "4:5",
       conduttori: [
         { nome: "Reiwa Pia", ruolo: { it: "cantautrice, producer e music educator", en: "singer-songwriter, producer and music educator" } }
       ],
