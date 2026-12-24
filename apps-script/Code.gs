@@ -647,6 +647,7 @@ function aggiornamentiUnaTantum_() {
     { id: 'invito-2026-12-25-prova-2', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
     // terza prova: oggetto dell'utente, bottone anche sopra la locandina, grafica BELLIFRESCHI dopo il secondo bottone (24.12)
     { id: 'invito-2026-12-25-prova-3', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
+    { id: 'invito-2026-12-25-prova-4', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
     { id: 'invito-2026-12-25-conteggio-2', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-25-conteggio', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-18-prova', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
@@ -3498,7 +3499,7 @@ function emailInvito_(nome, s, o, pass) {
   if (o.compatta) {
     // o.linkPass (11.12): link del pass con la fonte (?da=newsletter); senza, quello di sempre
     var bottonePass = pass ? bottone_(linkPass_(pass.chiave), 'Apri il tuo pass')
-      : bottone_(o.linkPass || CONFIG.sito + '/#prenota', o.passTesto || 'Prenota il pass gratuito');
+      : bottone_(o.linkPass || CONFIG.sito + '/#prenota', o.passTesto ? '<span style="font-size:14px;white-space:nowrap">' + esc_(o.passTesto) + '</span>' : 'Prenota il pass gratuito');
     var corpoCompatto =
       bottonePass +
       (o.collaborazione ? collaborazione_(o.collaborazione) : '') +
@@ -3825,7 +3826,7 @@ var INVITO_25_12 = {
       invito: 'ti aspettiamo a bolla®',
       compatta: true,
       tema: 'rosso',
-      passTesto: 'Prenota il pass ridotto',
+      passTesto: 'PASS RIDOTTO - RISPARMIA 5€',   // testo dell'utente, 24.12
       linkPass: CONFIG.sito + '/?da=newsletter#prenota',
       orario: 'dalle 20:00',
       ingresso: 'Gratuito fino alle 22:00 · poi 10€, ridotto 5€ con pass',
