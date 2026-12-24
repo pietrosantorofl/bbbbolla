@@ -287,8 +287,8 @@
       T("Ti aspettiamo {data} alle {ora} al {luogo}. Se serve ti chiamiamo al {telefono}.",
         { data: dataLunga, ora: W.ora, luogo: luogo.nome, telefono: dati.telefono })));
     if (dati.email) result.appendChild(el("p", "done__text", T("Ti abbiamo mandato la conferma a {email}: se non la trovi, controlla nello spam.", { email: dati.email })));
-    // contributo per partecipare (es. Psi.mposio 27.11): ricordato nella conferma, in grassetto
-    if (contributo) result.appendChild(el("p", "done__text done__contributo",
+    // contributo per partecipare (es. Psi.mposio 27.11): ricordato nella conferma, in grassetto; non per gli eventi gratuiti (senza cifra)
+    if (/\d/.test(contributo)) result.appendChild(el("p", "done__text done__contributo",
       T("{contributo} per partecipare.", { contributo: contributo.charAt(0).toUpperCase() + contributo.slice(1) })));
     var cal = el("button", "btn btn--ghost btn--small", T("Aggiungi al calendario"));
     cal.type = "button";
