@@ -625,6 +625,15 @@ function aggiornamentiUnaTantum_() {
       if (!e) throw new Error('attività manga-2026-12-11 non trovata');
       aggiorna_(db[FOGLIO_ATTIVITA], e, { attivo: 'FALSE' });
     } },
+    // workshop Songwriting Circles con Reiwa Pia, martedì 5.01.2027 (richiesta dell'utente, 24.12): 19:30, MONO, 40 posti, gratuito.
+    // Pagina prenota.html?e=songwriting-2027-01-05
+    { id: 'songwriting-2027-01-05', fai: function () {
+      var db = carica_([FOGLIO_ATTIVITA]);
+      if (trova_(db[FOGLIO_ATTIVITA], 'id', 'songwriting-2027-01-05')) return;
+      appendi_(FOGLIO_ATTIVITA, { id: 'songwriting-2027-01-05', serata: '2027-01-05', tipo: 'workshop',
+        titolo: 'Songwriting Circles con Reiwa Pia', inizio: "'19:30", prenotazione: true, posti: 40, max_persone: '', attivo: 'TRUE',
+        avvisa: 'pietrosantoro90@gmail.com', email: true });
+    } },
     // copia del workshop di manga per venerdì 22.01.2027 (richiesta dell'utente, 11.12): pagina prenota.html?e=manga-2027-01-22,
     // stessi valori dell'11.12 (19:00, 40 posti, email con conferma, contributo 20€, pagamento SumUp, avviso a Pietro e a CHE).
     // Nessuna serata 2027-01-22 nel foglio Serate: il giorno viene dalla colonna serata.

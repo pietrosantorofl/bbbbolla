@@ -1026,6 +1026,45 @@ window.BOLLA = {
       ]
     },
     {
+      // bbbbolla.it/prenota.html?e=songwriting-2027-01-05 — Songwriting Circles con Reiwa Pia (testi dell'utente, 24.12; inglese nostro).
+      // Ora, luogo, 40 posti (foglio Attività) e partecipazione gratuita: dati dell'utente, 24.12.
+      id: "songwriting-2027-01-05",
+      tipo: "workshop",
+      etichetta: "Workshop",
+      data: "2027-01-05",
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      ora: "19:30",
+      durata: 2,
+      titolo: "Songwriting Circles",
+      sottotitolo: { it: "Hai una canzone in tasca. Ancora non lo sai. — con Reiwa Pia", en: "You have a song in your pocket. You just don’t know it yet. — with Reiwa Pia" },
+      bottone: { it: "Prenota il workshop", en: "Book the workshop" },
+      contributo: { it: "partecipazione gratuita", en: "free of charge" },
+      email: true,
+      conduttori: [
+        { nome: "Reiwa Pia", ruolo: { it: "cantautrice, producer e music educator", en: "singer-songwriter, producer and music educator" } }
+      ],
+      testo: [
+        { it: "Due ore di songwriting senza filtri con Reiwa Pia, aperte a tutti, musicisti e non.",
+          en: "Two hours of unfiltered songwriting with Reiwa Pia, open to everyone, musicians or not." },
+        { it: "Partiremo dagli oggetti che ci portiamo dietro ogni giorno, uno scontrino, un mazzo di chiavi, un accendino, per trasformarli in parole, melodie e ritornelli.",
+          en: "We will start from the things we carry with us every day, a receipt, a bunch of keys, a lighter, and turn them into words, melodies and choruses." },
+        { it: "Attraverso attività creative, scrittura istintiva e improvvisazione, daremo vita a nuove canzoni.",
+          en: "Through creative activities, instinctive writing and improvisation, we will bring new songs to life." },
+        { it: "Non serve saper cantare, suonare o conoscere la teoria musicale. Nessuna audizione, nessun giudizio, nessuna nota sbagliata. Solo la voglia di divertirsi, conoscere nuove persone e fare musica insieme.",
+          en: "You don’t need to sing, play or know music theory. No auditions, no judgement, no wrong notes. Just the wish to have fun, meet new people and make music together." },
+        { it: "Tornerai a casa con l’inizio di una canzone che, prima di quella sera, non esisteva.",
+          en: "You will go home with the beginning of a song that did not exist before that night." },
+        { it: "Dress code: tasche piene e occhiali da sole. Obbligatori. :P",
+          en: "Dress code: full pockets and sunglasses. Mandatory. :P" },
+        { it: "Reiwa Pia è una cantautrice, producer e music educator catanese. Laureata in Songwriting a Londra, con un Master in Film Scoring, affianca alla propria attività artistica quella di produzione e formazione musicale. Dopo diversi anni all’estero, torna a Catania con il desiderio di creare nuovi spazi di incontro, sperimentazione e condivisione attraverso la musica.",
+          en: "Reiwa Pia is a singer-songwriter, producer and music educator from Catania. With a degree in Songwriting in London and a Master’s in Film Scoring, she combines her own artistic work with music production and teaching. After several years abroad, she is back in Catania with the wish to create new spaces for meeting, experimenting and sharing through music." }
+      ]
+    },
+    {
       // bbbbolla.it/prenota.html?e=manga-2027-01-22 — copia del workshop di manga dell'11.12, riproposto venerdì 22.01.2027
       // (richiesta dell'utente, 11.12): stessi testi, ora, luogo, contributo e pagamento SumUp (colonna pagamento del foglio Attività).
       // Locandina: quella dell'11.12 con la sola data cambiata (11.12). Nessuna serata 2027-01-22 in questo file.
