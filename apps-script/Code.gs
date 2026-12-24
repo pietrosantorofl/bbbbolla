@@ -643,6 +643,9 @@ function aggiornamentiUnaTantum_() {
     // promemoria 18.12 (richiesta dell'utente, 17.12): prima la prova a Pietro e il conteggio; l'invio vero solo dopo il suo ok
     // invito 25.12 (richiesta dell'utente, 23.12): solo la prova a Pietro e il conteggio; l'invio vero si aggiunge dopo il suo ok
     { id: 'invito-2026-12-25-prova', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
+    // seconda prova con BELLIFRESCHI (richiesta dell'utente, 24.12)
+    { id: 'invito-2026-12-25-prova-2', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
+    { id: 'invito-2026-12-25-conteggio-2', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-25-conteggio', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-18-prova', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
     // invio vero (ok dell'utente, 17.12: "Solo senza pass (370)")
@@ -3466,6 +3469,13 @@ function notaPass_(n) {
     '<strong>' + esc_(n.titolo) + '</strong> ' + esc_(n.testo) + '</td></tr></table>';
 }
 
+// o.collaborazione { titolo, src, alt } (25.12): grafica di chi organizza la serata con noi, sotto i dettagli
+function collaborazione_(c) {
+  return kicker_(esc_(c.titolo)) +
+    '<a href="' + CONFIG.sito + '/?da=newsletter"><img src="' + CONFIG.sito + '/assets/' + c.src + '" width="470" alt="' + esc_(c.alt) +
+    '" style="display:block;width:100%;max-width:470px;height:auto;margin:10px 0 0;border:0;border-radius:14px"></a>';
+}
+
 function emailInvito_(nome, s, o, pass) {
   var a = function (href, t) { return '<a href="' + href + '" style="color:#121212;text-decoration:underline">' + t + '</a>'; };
   var luogo = String(s.luogo).split(',')[0];
@@ -3493,7 +3503,8 @@ function emailInvito_(nome, s, o, pass) {
       titolo_(o.titolo) +
       paragrafo_('Ciao ' + esc_(nome) + ',') +
       paragrafo_(o.racconto) +
-      dettagli;
+      dettagli +
+      (o.collaborazione ? collaborazione_(o.collaborazione) : '');
     return layout_({ banner: o.locandina, bannerAlt: o.locandinaAlt, anteprima: o.anteprima, corpo: corpoCompatto, s: { titolo: '' }, newsletter: true });
   }
   var corpo =
@@ -3793,12 +3804,12 @@ var INVITO_18_12 = {
 var INVITO_25_12 = {
   base: function () {
     return {
-      oggetto: 'La sera di Natale a bolla®: Electro Hamad live, Bluemarina, Franzuá e Dario Aiello',
+      oggetto: 'La sera di Natale a bolla® con BELLIFRESCHI: Electro Hamad live, Bluemarina, Franzuá e Dario Aiello',
       anteprima: 'Venerdì 25/12 dalle 20:00 al MONO. Ingresso gratuito fino alle 22:00, poi 10€ o 5€ con pass.',
       locandina: 'locandine/2026-12-25-serata.jpg',
       locandinaAlt: 'Locandina di bolla® del 25 dicembre 2026',
       titolo: 'La sera di Natale ti aspettiamo nella bolla®',
-      racconto: 'Venerdì 25 dicembre la bolla® torna al MONO, porte aperte dalle 20:00. Alle 21:00 il DJ set di Franzuá. ' +
+      racconto: 'Venerdì 25 dicembre la bolla® torna al MONO, in collaborazione con BELLIFRESCHI. Porte aperte dalle 20:00. Alle 21:00 il DJ set di Franzuá. ' +
         'Alle 22:30 il live di Electro Hamad, cantautore, produttore e polistrumentista giordano-palestinese: maqam arabi, ritmi techno e suoni acid, ' +
         'con strumenti tradizionali come oud, saz e buzuq. ' +
         'A mezzanotte il DJ set di Bluemarina, nata sulle rive dello Stretto di Messina e resident del Magick Bar di Roma, ' +
@@ -3812,6 +3823,9 @@ var INVITO_25_12 = {
       linkPass: CONFIG.sito + '/?da=newsletter#prenota',
       orario: 'dalle 20:00',
       ingresso: 'Gratuito fino alle 22:00 · poi 10€, ridotto 5€ con pass',
+      // grafica della collaborazione in fondo, intera
+      collaborazione: { titolo: 'In collaborazione con BELLIFRESCHI', src: 'locandine/2026-12-25-bellifreschi.jpg',
+        alt: 'Grafica rosa e blu della serata del 25.12.26 al MONO: BELLIFRESCHI, Costa e Normanno' },
       programma: [],
       bottoni: []
     };
