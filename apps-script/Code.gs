@@ -648,6 +648,8 @@ function aggiornamentiUnaTantum_() {
     // terza prova: oggetto dell'utente, bottone anche sopra la locandina, grafica BELLIFRESCHI dopo il secondo bottone (24.12)
     { id: 'invito-2026-12-25-prova-3', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
     { id: 'invito-2026-12-25-prova-4', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
+    // invio vero (ok dell'utente, 24.12: "Invia ai 479")
+    { id: 'invito-2026-12-25', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.senzaPass()); } },
     { id: 'invito-2026-12-25-conteggio-2', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-25-conteggio', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-18-prova', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
@@ -3314,6 +3316,19 @@ function mailVibes_(serata, o) {
   });
 }
 
+// Elenco di indirizzi nelle proprietà dello script, a blocchi di 150: una proprietà tiene al massimo 9 KB (circa 350 indirizzi).
+// Chiavi: k, k:2, k:3… Il primo blocco ha la stessa chiave di prima, quindi gli elenchi vecchi si leggono ancora.
+function leggiElenco_(props, k) {
+  var righe = [], v;
+  for (var i = 1; (v = props.getProperty(i === 1 ? k : k + ':' + i)); i++) righe = righe.concat(v.split('\n').filter(Boolean));
+  return righe;
+}
+function scriviElenco_(props, k, righe) {
+  for (var i = 1, da = 0; da < righe.length || i === 1; i++, da += 150) {
+    props.setProperty(i === 1 ? k : k + ':' + i, righe.slice(da, da + 150).join('\n'));
+  }
+}
+
 /* Una mail a tutti gli iscritti alla newsletter (Contatti con newsletter TRUE, tranne chi in un pass ha detto no), solo con Brevo.
  * m.prova = un indirizzo: parte solo a quello, con "[Prova]" nell'oggetto e il nome Pietro.
  * Gli indirizzi già fatti restano nella proprietà m.fatti ("!" = provato e non riuscito, non si riprova): niente doppioni,
@@ -3332,7 +3347,7 @@ function mailATutti_(db, m) {
   }
 
   var fatti = {};
-  (props.getProperty(m.fatti) || '').split('\n').forEach(function (e) { if (e) fatti[e.replace(/^!/, '')] = e; });
+  leggiElenco_(props, m.fatti).forEach(function (e) { if (e) fatti[e.replace(/^!/, '')] = e; });
   var noPass = {};
   db.Pass.forEach(function (r) { if (r.email_norm && !vero_(r.newsletter)) noPass[r.email_norm] = true; });
   var lista = db.Contatti.filter(function (c) {
@@ -3341,7 +3356,8 @@ function mailATutti_(db, m) {
 
   var inizio = Date.now();
   var inviate = 0, errori = 0, diFila = [];
-  var salva = function () { props.setProperty(m.fatti, Object.keys(fatti).map(function (k) { return fatti[k]; }).join('\n')); };
+  var salva = function () { scriviElenco_(props, m.fatti, Object.keys(fatti).map(function (k) { return fatti[k]; })); };
+  salva();   // se l'elenco non si può scrivere ci si ferma qui, prima di inviare
   try {
     for (var i = 0; i < lista.length; i++) {
       // Apps Script si ferma a 6 minuti: oltre i 4 si riprende al giro dopo
