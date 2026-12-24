@@ -645,6 +645,8 @@ function aggiornamentiUnaTantum_() {
     { id: 'invito-2026-12-25-prova', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
     // seconda prova con BELLIFRESCHI (richiesta dell'utente, 24.12)
     { id: 'invito-2026-12-25-prova-2', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
+    // terza prova: oggetto dell'utente, bottone anche sopra la locandina, grafica BELLIFRESCHI dopo il secondo bottone (24.12)
+    { id: 'invito-2026-12-25-prova-3', fai: function () { mailInvito_('2026-12-25', INVITO_25_12.prova('pietrosantoro90@gmail.com')); } },
     { id: 'invito-2026-12-25-conteggio-2', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-25-conteggio', fai: function () { contaInvito_('2026-12-25', INVITO_25_12.tutti()); } },
     { id: 'invito-2026-12-18-prova', fai: function () { mailInvito_('2026-12-18', INVITO_18_12.prova('pietrosantoro90@gmail.com')); } },
@@ -2968,6 +2970,8 @@ function layout_(o) {
   '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9e7e3;font-family:Helvetica,Arial,sans-serif;color:#121212">' +
     '<tr><td align="center" style="padding:28px 12px">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#f3f2ef;border:1.5px solid #121212;border-radius:22px;overflow:hidden">' +
+        // o.sopra (25.12): riga sopra il banner, es. il bottone del pass
+        (o.sopra ? '<tr><td style="padding:20px 24px 12px">' + o.sopra + '</td></tr>' : '') +
         '<tr><td style="padding:0;line-height:0"><a href="' + CONFIG.sito + '"><img src="' + img + '" width="520" alt="' + esc_(o.bannerAlt || 'bolla®') + '" style="display:block;width:100%;max-width:520px;height:auto;border:0"></a></td></tr>' +
         '<tr><td style="padding:28px 24px 8px">' + o.corpo + '</td></tr>' +
         '<tr><td style="padding:8px 24px 28px">' +
@@ -3469,9 +3473,9 @@ function notaPass_(n) {
     '<strong>' + esc_(n.titolo) + '</strong> ' + esc_(n.testo) + '</td></tr></table>';
 }
 
-// o.collaborazione { titolo, src, alt } (25.12): grafica di chi organizza la serata con noi, sotto i dettagli
+// o.collaborazione { titolo, src, alt } (25.12): grafica di chi organizza la serata con noi, sotto il bottone del pass
 function collaborazione_(c) {
-  return kicker_(esc_(c.titolo)) +
+  return '<div style="height:20px;line-height:20px">&nbsp;</div>' + kicker_(esc_(c.titolo)) +
     '<a href="' + CONFIG.sito + '/?da=newsletter"><img src="' + CONFIG.sito + '/assets/' + c.src + '" width="470" alt="' + esc_(c.alt) +
     '" style="display:block;width:100%;max-width:470px;height:auto;margin:10px 0 0;border:0;border-radius:14px"></a>';
 }
@@ -3492,9 +3496,12 @@ function emailInvito_(nome, s, o, pass) {
   // o.compatta (27.11, richiesta dell'utente 25.11): sotto la locandina subito il bottone del pass e quello della prenotazione,
   // poi la spiegazione con i dettagli, e basta: niente programma, riquadri e link in fondo
   if (o.compatta) {
+    // o.linkPass (11.12): link del pass con la fonte (?da=newsletter); senza, quello di sempre
+    var bottonePass = pass ? bottone_(linkPass_(pass.chiave), 'Apri il tuo pass')
+      : bottone_(o.linkPass || CONFIG.sito + '/#prenota', o.passTesto || 'Prenota il pass gratuito');
     var corpoCompatto =
-      // o.linkPass (11.12): link del pass con la fonte (?da=newsletter); senza, quello di sempre
-      (pass ? bottone_(linkPass_(pass.chiave), 'Apri il tuo pass') : bottone_(o.linkPass || CONFIG.sito + '/#prenota', o.passTesto || 'Prenota il pass gratuito')) +
+      bottonePass +
+      (o.collaborazione ? collaborazione_(o.collaborazione) : '') +
       (!pass && o.notaPass ? notaPass_(o.notaPass) + '<div style="height:16px;line-height:16px">&nbsp;</div>' : '') +
       o.bottoni.map(function (b) { return bottone_(b.href, esc_(b.testo), true); }).join('') +
       (pass ? nota_('Hai già il pass per questa serata: all\'ingresso mostra il QR.') : '') +
@@ -3503,9 +3510,8 @@ function emailInvito_(nome, s, o, pass) {
       titolo_(o.titolo) +
       paragrafo_('Ciao ' + esc_(nome) + ',') +
       paragrafo_(o.racconto) +
-      dettagli +
-      (o.collaborazione ? collaborazione_(o.collaborazione) : '');
-    return layout_({ banner: o.locandina, bannerAlt: o.locandinaAlt, anteprima: o.anteprima, corpo: corpoCompatto, s: { titolo: '' }, newsletter: true });
+      dettagli;
+    return layout_({ banner: o.locandina, bannerAlt: o.locandinaAlt, anteprima: o.anteprima, corpo: corpoCompatto, sopra: o.passSopra ? bottonePass : '', s: { titolo: '' }, newsletter: true });
   }
   var corpo =
     kicker_(Utilities.formatDate(fineSerata_(s), TZ, 'dd.MM') + ' · ' + esc_(luogo)) +
@@ -3804,7 +3810,7 @@ var INVITO_18_12 = {
 var INVITO_25_12 = {
   base: function () {
     return {
-      oggetto: 'La sera di Natale a bolla® con BELLIFRESCHI: Electro Hamad live, Bluemarina, Franzuá e Dario Aiello',
+      oggetto: 'Natale in Bolla con Electro Hamad, Bluemarina, BELLIFRESCHI, Franzuá e Dario',
       anteprima: 'Venerdì 25/12 dalle 20:00 al MONO. Ingresso gratuito fino alle 22:00, poi 10€ o 5€ con pass.',
       locandina: 'locandine/2026-12-25-serata.jpg',
       locandinaAlt: 'Locandina di bolla® del 25 dicembre 2026',
@@ -3823,7 +3829,8 @@ var INVITO_25_12 = {
       linkPass: CONFIG.sito + '/?da=newsletter#prenota',
       orario: 'dalle 20:00',
       ingresso: 'Gratuito fino alle 22:00 · poi 10€, ridotto 5€ con pass',
-      // grafica della collaborazione in fondo, intera
+      passSopra: true,   // bottone del pass anche sopra la locandina
+      // grafica della collaborazione intera, subito dopo il bottone del pass sotto la locandina
       collaborazione: { titolo: 'In collaborazione con BELLIFRESCHI', src: 'locandine/2026-12-25-bellifreschi.jpg',
         alt: 'Grafica rosa e blu della serata del 25.12.26 al MONO: BELLIFRESCHI, Costa e Normanno' },
       programma: [],
