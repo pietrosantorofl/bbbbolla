@@ -782,6 +782,8 @@ window.BOLLA = {
             ]
           }
         },
+        // in parallelo a Bluemarina (richiesta dell'utente, 25.12)
+        { nome: "BELLIFRESCHI", ora: "00:00", tag: "DJ set" },
         {
           nome: "Dario Aiello", ora: "02:30", tag: "DJ set",
           artisti: [{ nome: "Dario Aiello", link: "https://www.instagram.com/darioaiello77/" }],
