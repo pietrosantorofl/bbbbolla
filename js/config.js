@@ -783,7 +783,7 @@ window.BOLLA = {
           }
         },
         // in parallelo a Bluemarina (richiesta dell'utente, 25.12)
-        { nome: "BELLIFRESCHI", ora: "00:00", tag: "DJ set" },
+        { nome: "BELLIFRESCHI", ora: "00:00", tag: "DJ set", note: { it: "in cava fino alle 5:00", en: "in the cava until 5 am" } },
         {
           nome: "Dario Aiello", ora: "02:30", tag: "DJ set",
           artisti: [{ nome: "Dario Aiello", link: "https://www.instagram.com/darioaiello77/" }],
