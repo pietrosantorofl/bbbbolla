@@ -1,1 +1,36 @@
+# Sistema ed editor
 .DS_Store
+*.swp
+*.swo
+*~
+
+# Documenti privati e di altro lavoro: mai nel repo pubblico del sito
+/*.docx
+/*.xlsx
+/*.pptx
+/*.zip
+/Evidenze_Test_Piattaforma_HR_20261123/
+/Test_esplorativi_20261124/
+/giustificativi/
+
+# Progetti ed esperimenti locali separati: non fanno parte di bbbbolla.it
+/bolla-app/
+/mono-app/
+/harness/
+/instagram-mcp/
+/prelinger_clips.py
+
+# Cache e dipendenze
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# Segreti e configurazioni locali
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.clasprc.json
+
