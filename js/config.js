@@ -612,12 +612,10 @@ window.BOLLA = {
         { src: "assets/locandine/2026-12-cucina-romantica-feste.jpg", alt: { it: "Locandina del pop-up delle feste di Cucina Romantica & Valerio Brunetto al MONO", en: "Poster of the Cucina Romantica & Valerio Brunetto holiday pop-up at MONO" } }
         // le foto dei due workshop sono state tolte da qui (richiesta dell'utente, 24.12)
       ],
-      // Vibes: 4 video dell'utente (24.12), non ricompressi
+      // Vibes: video dell'utente (24.12), non ricompressi; il secondo del live tolto su sua richiesta (28.12)
       vibes: [
         { tipo: "video", src: "assets/vibes/2026-12-18/live.mp4", poster: "assets/vibes/2026-12-18/live.jpg", formato: "464:848",
           alt: { it: "Il live di Cratere Centrale: tastiere, sax, chitarra e percussioni tra le bolle", en: "Cratere Centrale live: keyboards, sax, guitar and percussion among the bubbles" } },
-        { tipo: "video", src: "assets/vibes/2026-12-18/live-2.mp4", poster: "assets/vibes/2026-12-18/live-2.jpg", formato: "464:848",
-          alt: { it: "Cratere Centrale sul palco, tra luci blu e viola", en: "Cratere Centrale on stage, in blue and purple light" } },
         { tipo: "video", src: "assets/vibes/2026-12-18/dj-set.mp4", poster: "assets/vibes/2026-12-18/dj-set.jpg", formato: "464:848",
           alt: { it: "Il DJ set in console, davanti al muro in pietra", en: "The DJ set at the decks, by the stone wall" } },
         { tipo: "video", src: "assets/vibes/2026-12-18/cortile.mp4", poster: "assets/vibes/2026-12-18/cortile.jpg", formato: "464:848",
