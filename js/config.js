@@ -24,6 +24,25 @@ var BIO_GAIA_CENTAMORE = [
     en: "Today she teaches and choreographs in Sicily, working with the Danzamica school in Trecastagni and running contemporary dance and movement classes." }
 ];
 
+/* Songwriting Circles 5.01.2027 (testi dell'utente, 24.12): nella line-up della home e nella pagina di prenotazione */
+var TESTO_SONGWRITING = [
+  { it: "Due ore di songwriting senza filtri con Reiwa Pia, aperte a tutti, musicisti e non.",
+    en: "Two hours of unfiltered songwriting with Reiwa Pia, open to everyone, musicians or not." },
+  { it: "Partiremo dagli oggetti che ci portiamo dietro ogni giorno, uno scontrino, un mazzo di chiavi, un accendino, per trasformarli in parole, melodie e ritornelli.",
+    en: "We will start from the things we carry with us every day, a receipt, a bunch of keys, a lighter, and turn them into words, melodies and choruses." },
+  { it: "Attraverso attività creative, scrittura istintiva e improvvisazione, daremo vita a nuove canzoni.",
+    en: "Through creative activities, instinctive writing and improvisation, we will bring new songs to life." },
+  { it: "Non serve saper cantare, suonare o conoscere la teoria musicale. Nessuna audizione, nessun giudizio, nessuna nota sbagliata. Solo la voglia di divertirsi, conoscere nuove persone e fare musica insieme.",
+    en: "You don’t need to sing, play or know music theory. No auditions, no judgement, no wrong notes. Just the wish to have fun, meet new people and make music together." },
+  { it: "Tornerai a casa con l’inizio di una canzone che, prima di quella sera, non esisteva.",
+    en: "You will go home with the beginning of a song that did not exist before that night." },
+  { it: "Dress code: tasche piene e occhiali da sole. Obbligatori. :P",
+    en: "Dress code: full pockets and sunglasses. Mandatory. :P" }
+];
+var BIO_REIWA_PIA =
+  { it: "Reiwa Pia è una cantautrice, producer e music educator catanese. Laureata in Songwriting a Londra, con un Master in Film Scoring, affianca alla propria attività artistica quella di produzione e formazione musicale. Dopo diversi anni all’estero, torna a Catania con il desiderio di creare nuovi spazi di incontro, sperimentazione e condivisione attraverso la musica.",
+    en: "Reiwa Pia is a singer-songwriter, producer and music educator from Catania. With a degree in Songwriting in London and a Master’s in Film Scoring, she combines her own artistic work with music production and teaching. After several years abroad, she is back in Catania with the wish to create new spaces for meeting, experimenting and sharing through music." };
+
 window.BOLLA = {
   /* URL della Web App di Google Apps Script (vedi apps-script/README).
      Lascia stringa vuota per la modalità DEMO (prenotazioni finte, solo nel browser). */
@@ -795,6 +814,35 @@ window.BOLLA = {
           }
         }
       ]
+    },
+    {
+      // 5.01.2027 (richiesta dell'utente, 31.12): Songwriting Circles, senza pass: si prenota il workshop.
+      // Home con la grafica di sempre: sfera bolla® e palette di base (js/tema.js).
+      id: "2027-01-05",
+      data: "2027-01-05",
+      pass: false,
+      locandine: [
+        { src: "assets/locandine/2027-01-05-songwriting-circles.jpg", formato: "4:5", alt: { it: "Locandina di Songwriting Circles con Reiwa Pia, 5 gennaio 2027", en: "Poster of Songwriting Circles with Reiwa Pia, 5 January 2027" } }
+      ],
+      orario: { inizio: "19:30", fine: null },
+      ingresso: { it: "Partecipazione gratuita, su prenotazione", en: "Free of charge, booking required" },
+      luogo: {
+        nome: "MONO",
+        indirizzo: "Via Gornalunga, 12, 95129 Catania CT",
+        mappa: "https://www.google.com/maps/search/?api=1&query=MONO+Via+Gornalunga+12+95129+Catania"
+      },
+      lineup: [
+        {
+          nome: "Songwriting Circles", ora: "19:30", tag: "Workshop", main: true,
+          note: { it: "con Reiwa Pia", en: "with Reiwa Pia" },
+          attivita: "songwriting-2027-01-05",
+          dettagli: {
+            foto: { src: "assets/locandine/2027-01-05-songwriting-circles.jpg", w: 1080, h: 1350, alt: { it: "Locandina di Songwriting Circles con Reiwa Pia", en: "Poster of Songwriting Circles with Reiwa Pia" } },
+            titolo: { it: "Hai una canzone in tasca. Ancora non lo sai.", en: "You have a song in your pocket. You just don’t know it yet." },
+            testo: TESTO_SONGWRITING.concat([BIO_REIWA_PIA])
+          }
+        }
+      ]
     }
   ],
 
@@ -1050,22 +1098,7 @@ window.BOLLA = {
       conduttori: [
         { nome: "Reiwa Pia", ruolo: { it: "cantautrice, producer e music educator", en: "singer-songwriter, producer and music educator" } }
       ],
-      testo: [
-        { it: "Due ore di songwriting senza filtri con Reiwa Pia, aperte a tutti, musicisti e non.",
-          en: "Two hours of unfiltered songwriting with Reiwa Pia, open to everyone, musicians or not." },
-        { it: "Partiremo dagli oggetti che ci portiamo dietro ogni giorno, uno scontrino, un mazzo di chiavi, un accendino, per trasformarli in parole, melodie e ritornelli.",
-          en: "We will start from the things we carry with us every day, a receipt, a bunch of keys, a lighter, and turn them into words, melodies and choruses." },
-        { it: "Attraverso attività creative, scrittura istintiva e improvvisazione, daremo vita a nuove canzoni.",
-          en: "Through creative activities, instinctive writing and improvisation, we will bring new songs to life." },
-        { it: "Non serve saper cantare, suonare o conoscere la teoria musicale. Nessuna audizione, nessun giudizio, nessuna nota sbagliata. Solo la voglia di divertirsi, conoscere nuove persone e fare musica insieme.",
-          en: "You don’t need to sing, play or know music theory. No auditions, no judgement, no wrong notes. Just the wish to have fun, meet new people and make music together." },
-        { it: "Tornerai a casa con l’inizio di una canzone che, prima di quella sera, non esisteva.",
-          en: "You will go home with the beginning of a song that did not exist before that night." },
-        { it: "Dress code: tasche piene e occhiali da sole. Obbligatori. :P",
-          en: "Dress code: full pockets and sunglasses. Mandatory. :P" },
-        { it: "Reiwa Pia è una cantautrice, producer e music educator catanese. Laureata in Songwriting a Londra, con un Master in Film Scoring, affianca alla propria attività artistica quella di produzione e formazione musicale. Dopo diversi anni all’estero, torna a Catania con il desiderio di creare nuovi spazi di incontro, sperimentazione e condivisione attraverso la musica.",
-          en: "Reiwa Pia is a singer-songwriter, producer and music educator from Catania. With a degree in Songwriting in London and a Master’s in Film Scoring, she combines her own artistic work with music production and teaching. After several years abroad, she is back in Catania with the wish to create new spaces for meeting, experimenting and sharing through music." }
-      ]
+      testo: TESTO_SONGWRITING.concat([BIO_REIWA_PIA])
     },
     {
       // bbbbolla.it/prenota.html?e=manga-2027-01-22 — copia del workshop di manga dell'11.12, riproposto venerdì 22.01.2027
